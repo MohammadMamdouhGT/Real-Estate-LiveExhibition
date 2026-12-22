@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"/>
+<title>Gulf Terminal · Dubai · Live exhibition</title><style>/*css*/
+/*inside*/</style></head>
+<body>
+<svg style="position:absolute" width="0" height="0"><defs>
+<symbol id="mark" viewBox="0 0 56 52"><path fill="currentColor" stroke="none" d="M1 22 27 2l27 20-2 4L27 9 3 26zm5 9 7-5v18H6zm11-8 8-6v27h-8zm12-7 8 6v22h-8zm12 10 8 5v13h-8zM4 47h47v3H4z"/></symbol>
+<symbol id="glass" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="flight" viewBox="0 0 24 24"><path d="m3 10 18-7-7 18-3-8-8-3zm8 3L21 3"/></symbol>
+<symbol id="music" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5zM16 10l5 5m0-5-5 5"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="city" viewBox="0 0 24 24"><path d="M1 21h22M3 21V11h4v10m2 0V6h2V3h2v3h2v15m2 0V9h4v12M12 3V1"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m6 3 14 9-14 9Z"/></symbol>
+<symbol id="walk" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m5 13 2-4 5-2 4 5h4M12 8l-2 6 5 3v5M10 14l-2 5-4 2"/></symbol>
+<symbol id="route" viewBox="0 0 24 24"><circle cx="5" cy="17" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.5 17H17a2.75 2.75 0 1 0 0-5.5H7a2.75 2.75 0 1 1 0-5.5h9.5"/></symbol>
+<symbol id="gallery" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m4 18 5-5 4 3 4-5 4 4"/><circle cx="9" cy="8" r="1.5"/></symbol>
+<symbol id="exit" viewBox="0 0 24 24"><path d="M11 3H4v18h7M9 12h12m-5-5 5 5-5 5"/></symbol>
+<symbol id="model" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7L12 2Zm0 20V12L3 7m18 0-9 5"/></symbol>
+</defs></svg>
+<div id="stage"></div><div id="gradient"></div>
+<header>
+<button id="home" title="Hall 1"><svg><use href="#mark"/></svg><span>GULF TERMINAL<small id="brand">REAL ESTATE EXHIBITION</small></span></button>
+<div id="halls"><button id="one"></button><button id="two"></button><button id="insideBrowse"><svg><use href="#glass"/></svg><span></span></button></div><div id="actions"><button id="character"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 6 0 0 1 16 0v3"/></svg><img id="currentPortrait" alt="" hidden><span></span></button><button id="status" aria-label="Live catalogue"><i></i><span></span></button><button id="lang">عربي</button>
+<button id="sound" title="Sound"><svg><use href="#muted"/></svg></button>
+<button id="full" title="Full screen"><svg><use href="#expand"/></svg></button></div>
+</header>
+<div id="guide"></div><button id="stopGuide" hidden></button>
+<div id="bottom">
+<button id="radar" title="Hall map"><canvas width="300" height="300" id="map"></canvas><span><svg><use href="#pin"/></svg><b id="where">Hall 1</b></span></button>
+<div id="mainbar">
+<div id="tip"></div>
+<nav>
+<button id="browse"><svg><use href="#glass"/></svg><span></span></button>
+<button id="tour"><svg><use href="#route"/></svg><span></span></button>
+<button id="deck"><svg><use href="#city"/></svg><span></span></button>
+<button id="fly"><svg><use href="#flight"/></svg><span></span></button>
+</nav></div>
+<button id="miso" title="Miso"><i></i><span>Miso</span></button>
+</div>
+<button id="joystick" aria-label="Walk"><i></i></button>
+<button id="skip"></button>
+<div id="detail" hidden>
+<div class="title"><small id="count"></small><h1 id="title"></h1></div>
+<div id="controls"><button id="enter"><svg><use href="#walk"/></svg><span></span></button><button id="viewProjects"><svg><use href="#gallery"/></svg><span></span></button><button id="return"><svg><use href="#exit"/></svg><span></span></button><button id="movie"><svg><use href="#play"/></svg><span></span></button>
+<button id="prev" title="Previous"><svg><use href="#next"/></svg></button><button id="nextBtn" title="Next"><svg><use href="#next"/></svg></button></div>
+</div>
+<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" id="credit">© OpenStreetMap contributors</a>
+<dialog id="directory"><button class="close">×</button>
+<small id="hallLabel"></small><h2 id="listTitle"></h2>
+<div id="search"><input id="query" type="search" autocomplete="off"><div id="filters"><button></button><button></button><button></button></div></div><div id="index"><div id="plans"></div><div id="results"></div></div><div id="catalogueBar"><p id="sample"></p><button id="check"></button><button id="disconnect"></button></div></dialog>
+<div id="inside" hidden>
+<div id="boothChip"><img id="boothLogo" alt=""><div><small id="insideNum"></small><strong id="insideName"></strong></div></div>
+<div id="insideActions">
+<button id="insideProjects"><svg><use href="#gallery"/></svg><span></span></button>
+<button id="insideModel"><svg><use href="#model"/></svg><span></span></button>
+<button id="closer"><svg><use href="#walk"/></svg><span></span></button>
+<button id="leave"><svg><use href="#exit"/></svg><span></span></button>
+</div></div>
+<div id="player" hidden dir="ltr"><video id="kioskVideo" playsinline muted preload="auto"></video><div class="playerBar">
+<button id="videoToggle"></button>
+<input id="videoSeek" type="range" min="0" max="1" step=".02" value="0">
+<span id="videoTime"></span>
+<button id="videoAudio"><svg><use href="#muted"/></svg></button>
+<button id="videoExpand"><svg><use href="#expand"/></svg></button>
+<button id="videoClose" aria-label="Close">×</button></div><button id="videoProjects"></button></div>
+<dialog id="portfolio" aria-labelledby="company"><button class="close" aria-label="Close">×</button>
+<div class="profile"><img id="companyLogo" alt=""><div><small id="projectLabel"></small><h2 id="company"></h2></div></div>
+<div id="projectTabs"><button id="projectTab"><svg><use href="#gallery"/></svg><span></span></button><button id="modelTab"><svg><use href="#model"/></svg><span></span></button></div>
+<div id="projectPanel">
+<div id="property"><img id="cover" alt=""><div class="projectTitle"><div><small id="position"></small><h3 id="projectName"></h3><span id="location"></span></div><button id="watch"><svg><use href="#play"/></svg><span></span></button></div></div>
+<div id="choices"></div>
+</div>
+<div id="modelPanel" hidden><div id="stage3D"></div><p id="modelTip"></p></div>
+<div id="projectFooter"><p id="offerNote"></p><button id="showOnWall"></button></div>
+</dialog>
+<dialog id="photoViewer"><button class="close" aria-label="Close">×</button><img id="fullCover" alt=""></dialog>
+<dialog id="cinema"><button class="close">×</button><p id="filmLabel"></p><video id="filmVideo" playsinline controls muted></video></dialog>
+<button id="update" hidden></button><div id="load"><svg><use href="#mark"/></svg><h2>GULF TERMINAL</h2><p id="loading">Opening both halls · 38 booths…</p></div>
+<script src="/app.js"></script>
+</body></html>

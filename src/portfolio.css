@@ -1,0 +1,190 @@
+#portfolio {
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+.profile img {
+  flex: none;
+}
+#portfolio .profile h2 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+#property {
+  background: radial-gradient(ellipse at 52% 36%, #284959, #081723);
+  margin-bottom: 14px;
+}
+#property:after {
+  background: linear-gradient(transparent 24%, #06172738 42%, #041423eb 98%);
+}
+#imageStatus {
+  position: absolute;
+  inset-inline: 0;
+  top: 28%;
+  text-align: center;
+  color: #b9cbd5;
+  font-size: 14px;
+}
+#projectEmpty {
+  color: #b9cbd5;
+  margin: 38px auto;
+  text-align: center;
+  font-weight: 500;
+}
+.photoControls {
+  position: absolute;
+  inset-inline-end: 14px;
+  top: 14px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  background: #071925df;
+  backdrop-filter: blur(10px);
+  border: 1px solid #ffffff42;
+  border-radius: 40px;
+  font-size: 13px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.photoControls button {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font:
+    26px/1 Arial,
+    sans-serif;
+  padding-bottom: 3px;
+  color: var(--gold);
+}
+.photoControls button:hover {
+  background: #ffffff20;
+}
+#photoViewer .photoControls {
+  inset-inline: 0;
+  margin: auto;
+  width: fit-content;
+  top: auto;
+  bottom: 14px;
+}
+#fullCover {
+  width: 94vw;
+  height: 91dvh;
+  object-fit: contain;
+  touch-action: pan-y;
+}
+.projectTitle > div {
+  min-width: 0;
+  flex: 1;
+}
+.projectTitle h3,
+#choices b,
+#choices i {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+#location {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+#choices {
+  position: relative;
+  grid-auto-rows: 78px;
+  max-height: 168px;
+  overflow: auto;
+  scrollbar-color: #465f6f transparent;
+  scrollbar-width: thin;
+  padding: 1px;
+}
+#choices img {
+  flex: none;
+}
+#choices span {
+  min-width: 0;
+}
+#choices i {
+  -webkit-line-clamp: 1;
+}
+#companyPanel {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 20px 0;
+  user-select: text;
+}
+#companyPanel p,
+#companyPanel dd {
+  white-space: pre-line;
+  font-weight: 500;
+}
+#companyPanel dl {
+  display: grid;
+  grid-template-columns: minmax(90px, 32%) 1fr;
+  margin: 0 0 16px;
+}
+#companyPanel dt,
+#companyPanel dd {
+  border-bottom: 1px solid #ffffff12;
+  padding: 9px 0;
+  margin: 0;
+}
+#companyPanel dt {
+  color: #bed3df;
+  padding-inline-end: 12px;
+}
+#companyVideo {
+  color: var(--gold);
+  padding: 10px 17px;
+  border-radius: 28px;
+  background: #d8b58112;
+  border: 1px solid #d8b58170;
+}
+#companyVideo:hover {
+  background: #d8b58125;
+}
+#projectTabs[hidden] ~ #modelPanel {
+  margin-top: 20px;
+}
+@media (max-width: 670px) {
+  #projectTabs {
+    gap: 0;
+    justify-content: space-between;
+  }
+  #projectTabs button {
+    white-space: normal;
+    padding: 10px 6px;
+    font-size: 12px;
+  }
+  #projectTabs svg {
+    display: none;
+  }
+  #choices {
+    grid-auto-rows: 110px;
+    max-height: 228px;
+  }
+  #choices button {
+    text-align: center;
+  }
+  #companyPanel {
+    font-size: 13px;
+  }
+  #projectName {
+    font-size: 23px;
+  }
+  #location {
+    font-size: 13px;
+  }
+  .photoControls {
+    inset-inline-end: 8px;
+    top: 8px;
+  }
+}
+@media (max-width: 420px) {
+  #watch span {
+    display: none;
+  }
+}

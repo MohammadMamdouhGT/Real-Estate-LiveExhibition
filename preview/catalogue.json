@@ -1,0 +1,2513 @@
+{
+  "total": 38,
+  "slots": [
+    {
+      "id": 7001,
+      "name": "SODIC",
+      "ar": "سوديك",
+      "logo": "logos/sodic.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 111,
+      "yearsOfExperience": 0,
+      "offersCount": 3,
+      "maxDiscountPercent": 12.5,
+      "details": [],
+      "projects": [
+        {
+          "id": 11,
+          "key": "7001-11-0",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 12,
+          "key": "7001-12-1",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 13,
+          "key": "7001-13-2",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7002,
+      "name": "Talaat Moustafa Group (TMG) Holding",
+      "ar": "مجموعة طلعت مصطفى",
+      "logo": "logos/talaat-moustafa-group-tmg-holding.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 122,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 21,
+          "key": "7002-21-0",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 22,
+          "key": "7002-22-1",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 23,
+          "key": "7002-23-2",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7003,
+      "name": "Palm Hills Developments",
+      "ar": "بالم هيلز للتعمير",
+      "logo": "logos/palm-hills-developments.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 133,
+      "yearsOfExperience": 0,
+      "offersCount": 2,
+      "maxDiscountPercent": 20,
+      "details": [],
+      "projects": [
+        {
+          "id": 31,
+          "key": "7003-31-0",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 32,
+          "key": "7003-32-1",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 33,
+          "key": "7003-33-2",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7004,
+      "name": "Mountain View",
+      "ar": "ماونتن فيو",
+      "logo": "logos/mountain-view.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 144,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 41,
+          "key": "7004-41-0",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 42,
+          "key": "7004-42-1",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 43,
+          "key": "7004-43-2",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7005,
+      "name": "Tatweer Misr",
+      "ar": "تطوير مصر",
+      "logo": "logos/tatweer-misr.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 155,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 51,
+          "key": "7005-51-0",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 52,
+          "key": "7005-52-1",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 53,
+          "key": "7005-53-2",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7006,
+      "name": "Madinet Masr",
+      "ar": "مدينة مصر",
+      "logo": "logos/madinet-masr.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 166,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 61,
+          "key": "7006-61-0",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 62,
+          "key": "7006-62-1",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 63,
+          "key": "7006-63-2",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7007,
+      "name": "Orascom Development Egypt",
+      "ar": "أوراسكوم للتنمية مصر",
+      "logo": "logos/orascom-development-egypt.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 177,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 71,
+          "key": "7007-71-0",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 72,
+          "key": "7007-72-1",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 73,
+          "key": "7007-73-2",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7008,
+      "name": "Hassan Allam Properties",
+      "ar": "حسن علام العقارية",
+      "logo": "logos/hassan-allam-properties.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 188,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 81,
+          "key": "7008-81-0",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 82,
+          "key": "7008-82-1",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 83,
+          "key": "7008-83-2",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7009,
+      "name": "Misr Italia Properties",
+      "ar": "مصر إيطاليا العقارية",
+      "logo": "logos/misr-italia-properties.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 199,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 91,
+          "key": "7009-91-0",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 92,
+          "key": "7009-92-1",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 93,
+          "key": "7009-93-2",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7010,
+      "name": "City Edge Developments",
+      "ar": "سيتي إيدج",
+      "logo": "logos/city-edge-developments.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 210,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 101,
+          "key": "7010-101-0",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 102,
+          "key": "7010-102-1",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 103,
+          "key": "7010-103-2",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7011,
+      "name": "Hyde Park",
+      "ar": "هايد بارك",
+      "logo": "logos/hyde-park.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 221,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 111,
+          "key": "7011-111-0",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 112,
+          "key": "7011-112-1",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 113,
+          "key": "7011-113-2",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7012,
+      "name": "Al Ahly Sabbour Developments",
+      "ar": "الأهلي صبور",
+      "logo": "logos/al-ahly-sabbour-developments.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 232,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 121,
+          "key": "7012-121-0",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 122,
+          "key": "7012-122-1",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 123,
+          "key": "7012-123-2",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7013,
+      "name": "La Vista Developments",
+      "ar": "لافيستا للتطوير العقاري",
+      "logo": "logos/la-vista-developments.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 243,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 131,
+          "key": "7013-131-0",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 132,
+          "key": "7013-132-1",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 133,
+          "key": "7013-133-2",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7014,
+      "name": "Dorra Group",
+      "ar": "درة",
+      "logo": "logos/dorra-group.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 254,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 141,
+          "key": "7014-141-0",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 142,
+          "key": "7014-142-1",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 143,
+          "key": "7014-143-2",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7015,
+      "name": "Inertia Egypt",
+      "ar": "إنرشيا مصر",
+      "logo": "logos/inertia-egypt.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 265,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 151,
+          "key": "7015-151-0",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 152,
+          "key": "7015-152-1",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 153,
+          "key": "7015-153-2",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7016,
+      "name": "Mabany Edris",
+      "ar": "مباني إدريس",
+      "logo": "logos/mabany-edris.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 276,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 161,
+          "key": "7016-161-0",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 162,
+          "key": "7016-162-1",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 163,
+          "key": "7016-163-2",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7017,
+      "name": "Wadi Degla Developments",
+      "ar": "وادي دجلة للتنمية",
+      "logo": "logos/wadi-degla-developments.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 287,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 171,
+          "key": "7017-171-0",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 172,
+          "key": "7017-172-1",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 173,
+          "key": "7017-173-2",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7018,
+      "name": "The Waterway Developments",
+      "ar": "ذا واتر واي",
+      "logo": "logos/the-waterway-developments.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 298,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 181,
+          "key": "7018-181-0",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 182,
+          "key": "7018-182-1",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 183,
+          "key": "7018-183-2",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7019,
+      "name": "Morshedy Group",
+      "ar": "معمار المرشدي",
+      "logo": "logos/morshedy-group.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 309,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 191,
+          "key": "7019-191-0",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 192,
+          "key": "7019-192-1",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 193,
+          "key": "7019-193-2",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7020,
+      "name": "Arkan Palm Development",
+      "ar": "أركان بالم",
+      "logo": "logos/arkan-palm-development.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 320,
+      "yearsOfExperience": 0,
+      "offersCount": 1,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 201,
+          "key": "7020-201-0",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 202,
+          "key": "7020-202-1",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 203,
+          "key": "7020-203-2",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7021,
+      "name": "Nile Developments",
+      "ar": "نايل للتطوير العقاري",
+      "logo": "logos/nile-developments.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 331,
+      "yearsOfExperience": 0,
+      "offersCount": 2,
+      "maxDiscountPercent": 15,
+      "details": [],
+      "projects": [
+        {
+          "id": 211,
+          "key": "7021-211-0",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 212,
+          "key": "7021-212-1",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 213,
+          "key": "7021-213-2",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7022,
+      "name": "IL Cazar Developments",
+      "ar": "إل كازار",
+      "logo": "logos/il-cazar-developments.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 342,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 221,
+          "key": "7022-221-0",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 222,
+          "key": "7022-222-1",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 223,
+          "key": "7022-223-2",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7023,
+      "name": "IWAN Developments",
+      "ar": "إيوان للتطوير العقاري",
+      "logo": "logos/iwan-developments.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 353,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 231,
+          "key": "7023-231-0",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 232,
+          "key": "7023-232-1",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 233,
+          "key": "7023-233-2",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7024,
+      "name": "People & Places",
+      "ar": "بيبول آند بليسيز",
+      "logo": "logos/people-places.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 364,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 241,
+          "key": "7024-241-0",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 242,
+          "key": "7024-242-1",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 243,
+          "key": "7024-243-2",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7025,
+      "name": "M Squared",
+      "ar": "إم سكويرد",
+      "logo": "logos/m-squared.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 375,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 251,
+          "key": "7025-251-0",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 252,
+          "key": "7025-252-1",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 253,
+          "key": "7025-253-2",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7026,
+      "name": "Tameer",
+      "ar": "تعمير",
+      "logo": "logos/tameer.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 386,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 261,
+          "key": "7026-261-0",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 262,
+          "key": "7026-262-1",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 263,
+          "key": "7026-263-2",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7027,
+      "name": "Taj Misr Developments",
+      "ar": "تاج مصر",
+      "logo": "logos/taj-misr-developments.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 397,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 271,
+          "key": "7027-271-0",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 272,
+          "key": "7027-272-1",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 273,
+          "key": "7027-273-2",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7028,
+      "name": "Living Yards Developments",
+      "ar": "ليفينج ياردز",
+      "logo": "logos/living-yards-developments.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 408,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 281,
+          "key": "7028-281-0",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 282,
+          "key": "7028-282-1",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 283,
+          "key": "7028-283-2",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7029,
+      "name": "Better Home",
+      "ar": "بيتر هوم",
+      "logo": "logos/better-home.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 419,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 291,
+          "key": "7029-291-0",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 292,
+          "key": "7029-292-1",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 293,
+          "key": "7029-293-2",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7030,
+      "name": "Madaar Development",
+      "ar": "مدار للتطوير العقاري",
+      "logo": "logos/madaar-development.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 430,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 301,
+          "key": "7030-301-0",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 302,
+          "key": "7030-302-1",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 303,
+          "key": "7030-303-2",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7031,
+      "name": "AlKarma Developments",
+      "ar": "الكرمة",
+      "logo": "logos/alkarma-developments.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 441,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 311,
+          "key": "7031-311-0",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 312,
+          "key": "7031-312-1",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 313,
+          "key": "7031-313-2",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7032,
+      "name": "Naia Developments",
+      "ar": "نايا",
+      "logo": "logos/naia-developments.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 452,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 321,
+          "key": "7032-321-0",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 322,
+          "key": "7032-322-1",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 323,
+          "key": "7032-323-2",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7033,
+      "name": "Pyramids Developments",
+      "ar": "بيراميدز",
+      "logo": "logos/pyramids-developments.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 463,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 331,
+          "key": "7033-331-0",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 332,
+          "key": "7033-332-1",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 333,
+          "key": "7033-333-2",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7034,
+      "name": "Gates Development",
+      "ar": "جيتس",
+      "logo": "logos/gates-development.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 474,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 341,
+          "key": "7034-341-0",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 342,
+          "key": "7034-342-1",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 343,
+          "key": "7034-343-2",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7035,
+      "name": "IGI Real Estate",
+      "ar": "آي جي آي العقارية",
+      "logo": "logos/igi-real-estate.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 485,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 351,
+          "key": "7035-351-0",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 352,
+          "key": "7035-352-1",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 353,
+          "key": "7035-353-2",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7036,
+      "name": "Menassat Developments",
+      "ar": "منصات",
+      "logo": "logos/menassat-developments.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 496,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 361,
+          "key": "7036-361-0",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 362,
+          "key": "7036-362-1",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 363,
+          "key": "7036-363-2",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7037,
+      "name": "Upwyde Developments",
+      "ar": "أب وايد",
+      "logo": "logos/upwyde-developments.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 507,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 371,
+          "key": "7037-371-0",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 372,
+          "key": "7037-372-1",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 373,
+          "key": "7037-373-2",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    },
+    {
+      "id": 7038,
+      "name": "EGYGAB",
+      "ar": "إيجي جاب",
+      "logo": "logos/egygab.png",
+      "description": "Local demo company profile. Activity and project counts are sample data.",
+      "descriptionAr": "ملف تجريبي للشركة. بيانات النشاط وعدد المشروعات أمثلة توضيحية.",
+      "projectCount": 3,
+      "userCount": 518,
+      "yearsOfExperience": 0,
+      "offersCount": 0,
+      "maxDiscountPercent": 0,
+      "details": [],
+      "projects": [
+        {
+          "id": 381,
+          "key": "7038-381-0",
+          "name": "Resort · Demo",
+          "ar": "المنتجع التجريبي",
+          "place": "North Coast",
+          "placeAr": "الساحل الشمالي",
+          "cover": "projects/resort.jpg",
+          "photos": [
+            "projects/resort.jpg"
+          ],
+          "video": "resort.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 382,
+          "key": "7038-382-1",
+          "name": "Courtyard · Demo",
+          "ar": "الفناء · نموذج تجريبي",
+          "place": "New Cairo",
+          "placeAr": "القاهرة الجديدة",
+          "cover": "projects/courtyard.jpg",
+          "photos": [
+            "projects/courtyard.jpg"
+          ],
+          "video": "courtyard.mp4",
+          "unitId": 0,
+          "extra": null
+        },
+        {
+          "id": 383,
+          "key": "7038-383-2",
+          "name": "Waterfront · Demo",
+          "ar": "الواجهة البحرية · نموذج تجريبي",
+          "place": "Alexandria",
+          "placeAr": "الإسكندرية",
+          "cover": "projects/waterfront.jpg",
+          "photos": [
+            "projects/waterfront.jpg"
+          ],
+          "video": "waterfront.mp4",
+          "unitId": 0,
+          "extra": null
+        }
+      ],
+      "kiosk": {
+        "video": "projects/exhibition-intro.mp4",
+        "cover": "projects/exhibition-intro.jpg",
+        "fallback": true
+      }
+    }
+  ]
+}
