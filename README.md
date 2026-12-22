@@ -1,0 +1,56 @@
+# Gulf Terminal Live
+
+This is a separate browser walkthrough of the Dubai exhibition. The included build runs without Unity. It reads the production catalogue used by Real Estate Booths. The original project and the earlier walkthroughs are independent.
+
+## Choose a tour
+
+**Preview** works without an account. Run the launcher and choose **Tour all 38 booths with sample data**. It opens a separate, labeled demonstration with 38 companies and 114 sample projects. The optional standalone file **Gulf Terminal - Tour Preview.html** opens directly in a desktop browser. Build it with `node tools/preview.mjs` from a clone. Neither preview requests production data.
+
+**Live** uses your own authorized Flutter session. The 38 booths stay walkable even if the API supplies fewer companies.
+
+## Open on Windows
+
+1. If you received the ZIP file, extract the whole folder. Double-click **Start Gulf Live.cmd**. Leave its console open while visiting the halls. It uses the Codex desktop Node runtime on this PC, or Node.js 22.12 or later on PATH.
+2. Open [the local exhibition](http://127.0.0.1:47338/) if your browser did not open automatically. Use an up-to-date browser with WebGL 2.
+3. For live data, enter your authorized Gulf Terminal **Flutter session token** in the masked field. A raw token or a value beginning with `Bearer ` works. This is the same access token used by the Unity real API playtest. It is not your account password. Request a current session token from your Flutter or backend team if you do not have one. Keep credentials out of chat, the command line and project files.
+4. Open **Directory** to see the number of companies, projects and company films supplied by the API. Use **Refresh** to check now. Choose **Load changes** to reopen the halls with new data. To change the token, choose **Sign out**.
+5. Close the server window to stop the exhibition. The local server also shuts down after an hour without requests. Reopen the launcher to start again.
+
+## Choose a character and visit the booths
+
+- Choose **Solo view** for first person or select a portrait under **Men** or **Women**. The six characters use the supplied visitor rigs, badges and animations. Press **C** or use **Character** to switch while walking. Hold **Shift** for a faster walk with your chosen character.
+- The camera follows from behind and moves to eye level in tight spaces or for a screen close-up. The tour starts with the Gate 1 flight. You can skip the flight.
+- A full hall has 35 independently moving visitors. Twelve to 35 walkers appear per hall according to occupancy. Receptionists work at assigned booths and the two forums. Some stationary guests talk in pairs.
+- The booths use the saved counter, seating, letter removal and display edits from the supplied Unity assets plus custom signs, banners, screen housings and interactive WebGL controls. Collision boxes approximate curved furniture. The company banner at 15 and 34 sits 35 cm farther back to clear the walking path. The aisle stone uses diffuse light and soft shading without a mirror pass.
+
+
+- Walk with WASD or the arrow keys. Drag to look around. Use the touch joystick on a phone-sized layout.
+- Select **Hall 1** or **Hall 2**, or press **1** or **2**. Open **Directory** with **E** and search by company, project, place, design or booth number. Select **Enter**, **Guide me** or **Overview**.
+- Press **P** inside a booth to browse its projects. Click the wall to inspect a project. Tap a photo to enlarge it. Use the arrows or swipe through photos and choose **Go to display** to see the selection in the booth. Nearby screens advance every eight seconds.
+- Select the entrance kiosk to play its film. The **Company** tab displays supplied profile details and the company video when available. A project's **Play film** button appears when the project has its own video URL. Videos start muted.
+- The model tables show illustrative architectural miniatures from the booth designs. They are separate from the API's property photos and videos.
+- The language control switches between English and Arabic. Names and descriptions use the alternate text when supplied.
+
+## What the catalogue controls
+
+The server sends authenticated GET requests to `https://gulfterminal.com/APi3DShow/api/Companies/v1/GetCompanies`. It uses the first 38 entries in response order and Unity's compact placement rules within each group of 19. For example, a two-company response occupies booths 02 and 03. Both halls stay walkable. Unassigned booths have no company profile or film. The guided tour prioritizes assigned booths.
+
+Each project's gallery combines the cover, image URLs and published unit covers. For short galleries, an on-demand GET to `https://gulfterminal.com/APi3DShow/api/Companies/v1/UnitTypes/{id}` can add one matching photo. If no company film URL is supplied, the kiosk identifies and plays the shared exhibition intro. Missing or inaccessible media may leave an unavailable image or video. No demo companies or invented projects fill gaps.
+
+The viewer checks for updates every minute while visible. A failed refresh keeps the current view. A session can expire on the API, or after 20 minutes without local session requests. Sign in again with a current token if prompted.
+
+## Local connection
+
+The server listens on 127.0.0.1 only. The app keeps the token in server memory and gives the browser an opaque, HTTP-only session cookie. The local sign-in sends the token to the server on this PC. Only the two production API endpoints receive it upstream. The viewer performs no production writes, visit reporting or Flutter events. It does not read the Unity Editor's saved credentials.
+
+Catalogue media is streamed separately without authorization headers or cookies. The viewer supports public HTTPS media on standard ports with a public IPv4 address. Legacy HTTP links on gulfterminal.com are upgraded to HTTPS. Third-party HTTP links, private hosts, direct IP addresses and unsupported media types are skipped. Video playback and seeking depend on browser codecs and server range support. Live mode requires an internet connection and valid API access.
+
+## Source and validation
+
+The bundled files in **dist** are ready to use. The **server** folder contains the catalogue mapping, HTTPS transport and local session service. The **src** folder contains the interface and 3D experience. Prepared art and libraries are in **assets** and **vendor**. Fixed demo content is under **preview**. The optional art conversion scripts require the original Unity asset folder and additional tooling such as sharp. The included build and normal source rebuild work without them.
+
+Run `"Start Gulf Live.cmd" --test` from this folder in Command Prompt to check booth paths, media mapping, placement, refresh, logout and session isolation with synthetic data. The tests make no production requests. To rebuild with Node.js 22.12 or later, run `npm install`, `npm test` and `npm run build`. Use `npm start` for a console server. Open the loopback address above.
+
+## Credits
+
+Exhibition art, characters, audio and the fallback film come from the supplied project. The skyline image is a view from the earlier Dubai walkthrough. Street and building geometry in src/district/city.json uses [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) data under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Poly Haven supplied the CC0 textures [Marble 01](https://polyhaven.com/a/marble_01), [Wood Table 001](https://polyhaven.com/a/wood_table_001) and [Granite Tile 02](https://polyhaven.com/a/granite_tile_02). Three.js and Manrope license notices are included in vendor. The preview assets are for demonstration. Company names and marks belong to their respective owners.
