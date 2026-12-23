@@ -8,8 +8,13 @@
 <meta property="og:image" content="https://mohammadmamdouhgt.github.io/Real-Estate-LiveExhibition/assets/skyline.jpg?v=2">
 <meta property="og:image:alt" content="Dubai skyline seen from the virtual exhibition terrace">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="revision" content="608c7be919b30a11a2562ad2e1c33b908a94ff18">
+<meta name="revision" content="0553a9d53dbe964ff19c724c88ff168188e27548">
 <title>Live Real Estate Exhibition</title>
+<meta name="theme-color" content="#0b1924">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Live Real Estate Exhibition">
 <link rel="icon" type="image/png" href="./assets/exhibition.png">
 <link rel="apple-touch-icon" href="./assets/exhibition.png">
 <style>@font-face {
@@ -162,6 +167,36 @@ nav {
   border-radius: 28px;
   font-size: 15px;
   padding: 0 18px;
+}
+#pace {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 12px);
+  padding: 0 16px;
+  height: 44px;
+  gap: 7px;
+  color: white;
+  white-space: nowrap;
+  font-size: 13px;
+  border-radius: 24px;
+  background: var(--glass);
+  border: 1px solid #fff3;
+  backdrop-filter: blur(13px);
+}
+#pace svg {
+  color: var(--gold);
+  stroke-width: 2.1;
+}
+#pace:hover { border-color: var(--gold); }
+#pace[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--gold);
+}
+#pace[aria-pressed="true"] svg { color: inherit; }
+.focus #pace, .watching #pace { display: none; }
+@media (max-width: 545px), (max-height: 470px) {
+  #pace { padding: 0; width: 44px; }
+  #pace span { display: none; }
 }
 #bottom,
 #detail {
@@ -333,16 +368,6 @@ nav button:hover,
 [hidden] {
   display: none !important;
 }
-#credit {
-  color: white;
-  text-decoration: none;
-  text-shadow: 0 1px 4px #0009;
-  position: fixed;
-  bottom: 4px;
-  right: 10px;
-  font-size: 9px;
-  opacity: 0.85;
-}
 small {
   font-size: 12px;
   font-weight: 800;
@@ -468,30 +493,46 @@ video {
 }
 #load {
   display: grid;
-  place-content: center;
+  grid-template-rows: minmax(0, 1fr);
+  justify-items: center;
   z-index: 100;
-  padding: 18px;
+  overflow: hidden;
+  padding: max(5.5vh, calc(env(safe-area-inset-top, 0px) + 12px)) 18px
+    max(8vh, calc(env(safe-area-inset-bottom, 0px) + 16px));
+  background: #08192b;
+}
+/* Frame the Forum between the title and progress meter. */
+#load::before {
+  content: '';
+  position: absolute;
+  inset: -4% 0;
+  z-index: -1;
   background:
-    radial-gradient(ellipse at 50% 43%, #041c2ead 0%, #05172a6b 50%, #020c1eda 100%),
-    linear-gradient(180deg, #04132b99, #0928384f 55%, #031524a6),
-    #08192b url('./assets/skyline.jpg?v=2') center / cover;
+    linear-gradient(180deg, #020c1cf2, #061a30bc 27%, #06142235 46%, #06142221 60%, #031529cf 83%, #020c1cff),
+    url('./assets/exhibition-hall.jpg') center / cover no-repeat;
+}
+@media (orientation: portrait) {
+  #load::before { background-position: center, 22% center; }
 }
 #splash {
+  display: flex;
+  flex-direction: column;
   text-align: center;
   text-shadow: 0 2px 18px #031324cc;
   width: min(430px, 86vw);
 }
+#loadMeter { margin-top: auto; }
 #splash .exhibitionLogo {
-  width: clamp(88px, 16vh, 138px);
+  width: clamp(60px, 14vh, 124px);
   margin-inline: auto;
   box-shadow: 0 10px 56px #03133280, 0 0 48px #5cdff443;
 }
 #splash h1 {
-  font-size: clamp(24px, 7vw, 44px);
+  font-size: clamp(24px, min(7vw, 5.7vh), 44px);
   letter-spacing: -.035em;
   font-weight: 750;
   line-height: 1.2;
-  margin: clamp(10px, 2.5vh, 22px) 0 clamp(28px, 6vh, 56px);
+  margin: clamp(8px, 2vh, 18px) 0 10px;
 }
 #splash h1 span {
   display: block;
@@ -662,9 +703,6 @@ video {
     top: 65px;
     font-size: 12px;
     padding: 8px 13px;
-  }
-  #credit {
-    font-size: 8px;
   }
 }
 @media (max-width: 740px), (max-height: 470px) {
@@ -1069,18 +1107,39 @@ h1 {
   display: none;
 }
 #videoProjects {
-  color: var(--ink);
-  background: var(--gold);
-  font-size: 14px;
-  border-radius: 30px;
-  padding: 11px 21px;
-  margin: 10px auto 0;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  min-height: 44px;
+  min-width: min(154px, 70vw);
+  border-radius: 99px;
+}
+#videoProjects canvas {
+  display: block;
+  pointer-events: none;
+  width: 100%;
+  height: auto;
+  border-radius: 99px;
+}
+#videoProjects:hover {
+  filter: brightness(1.12);
 }
 #player.large #videoProjects {
   display: none;
 }
 #player:not(.large) {
-  bottom: calc(5.7% + env(safe-area-inset-bottom));
+  inset: 0;
+  width: 100%;
+  transform: none;
+  pointer-events: none;
+}
+#player:not(.large) .playerBar {
+  position: absolute;
+  width: min(536px, 96vw);
+  bottom: calc(clamp(8px, 3vh, 32px) + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: auto;
 }
 @media (max-width: 1080px) {
   #insideBrowse span {
@@ -1088,9 +1147,12 @@ h1 {
   }
 }
 @media (max-height: 520px) {
-  #videoProjects {
+  .watching #halls {
     display: none;
   }
+}
+@media (max-height: 380px) {
+  .watching header { display: none; }
 }
 #controls #enter,
 #insideProjects,
@@ -1221,10 +1283,6 @@ h1 {
 }
 #player {
   position: fixed;
-  bottom: calc(138px + env(safe-area-inset-bottom));
-  width: min(536px, 93vw);
-  left: 50%;
-  transform: translateX(-50%);
   z-index: 4;
 }
 #player.large {
@@ -1513,9 +1571,6 @@ h1 {
     padding: 10px 14px;
     gap: 7px;
   }
-  #player {
-    bottom: 173px;
-  }
   .indoors #joystick {
     bottom: 110px;
   }
@@ -1684,9 +1739,6 @@ h1 {
   }
   #insideActions svg {
     display: none;
-  }
-  #player {
-    bottom: 93px;
   }
   .indoors #joystick {
     bottom: 18px;
@@ -2412,10 +2464,483 @@ h1 {
     display: none;
   }
 }
+
+/* The toolbar leaves a separate landing area for both thumbs. */
+html, body { overscroll-behavior: none; }
+body {
+  --edge: max(clamp(18px, 3.2vw, 58px), calc(env(safe-area-inset-left, 0px) + 6px),
+    calc(env(safe-area-inset-right, 0px) + 6px));
+  -webkit-user-select: none;
+}
+#actions { gap: 7px; }
+#actions #character { position: relative; }
+#actions #character .swap {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  padding: 2px;
+  top: -2px;
+  inset-inline-start: 29px;
+  border: 1px solid #152934;
+  background: var(--gold);
+  color: var(--ink);
+  stroke-width: 1.9;
+  border-radius: 50%;
+}
+#currentPortrait[hidden] + .swap { display: none; }
+#actions #sound[aria-pressed=true], #chooseVisitor #visitSound[aria-pressed=true] {
+  color: #76e3dd;
+  border-color: #72e4dd94;
+}
+#chooseVisitor #visitSound { flex: none; width: 38px; padding: 0; }
+#skip { bottom: calc(25px + env(safe-area-inset-bottom, 0px)); }
+/* Keep the source of the WebGL video texture in the inline layout on iOS. */
+#player:not(.large) #kioskVideo {
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  left: 50%;
+  top: 50%;
+  width: 2px;
+  height: 2px;
+  opacity: .01;
+}
+#player .playerBar { max-width: calc(100vw - 2 * var(--edge)); }
+#tourSettings[open], #chooseVisitor[open], #directory[open], #floorMap[open] {
+  max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 18px);
+  top: env(safe-area-inset-top, 0px);
+  bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (min-width: 941px) and (min-height: 541px) {
+  [dir=rtl] #bottom #radar { margin-inline-start: auto; }
+}
+#tourSettings {
+  width: min(458px, 94vw);
+  padding: clamp(18px, 4vw, 28px);
+  background: linear-gradient(155deg, #183749, #0b1e2e 60%);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+#tourSettings .close { top: 16px; inset-inline: auto 16px; }
+#tourSettings h2 { margin: 0 0 20px; font-size: 26px; line-height: 1.35; }
+.settingsTabs, .settingChoice, .mixRow { display: flex; align-items: center; gap: 10px; }
+.settingsTabs {
+  background: #05152294;
+  padding: 5px;
+  border-radius: 99px;
+  margin-bottom: 12px;
+}
+.settingsTabs button { border-radius: inherit; height: 42px; flex: 1; }
+.settingsTabs button[aria-pressed=true] { color: var(--ink); background: var(--gold); }
+.settingsTabs svg { width: 19px; }
+.settingChoice, .mixRow {
+  justify-content: space-between;
+  min-height: 50px;
+  font-size: 14px;
+  border-bottom: 1px solid #fff1;
+}
+.mixRow { display: grid; grid-template-columns: 32% 1fr 43px; }
+.mixRow output { color: var(--gold); text-align: end; font-variant-numeric: tabular-nums; }
+.mixRow input {
+  min-width: 0;
+  width: 100%;
+  height: 36px;
+  margin: 0;
+  cursor: pointer;
+  touch-action: none;
+  accent-color: #78dfd8;
+}
+.settingChoice input {
+  appearance: none;
+  width: 43px;
+  height: 25px;
+  flex: none;
+  margin: 0;
+  padding: 3px;
+  border-radius: 30px;
+  background: #526671;
+  cursor: pointer;
+}
+.settingChoice input:before {
+  content: '';
+  display: block;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: white;
+  transition: margin-inline-start .16s;
+}
+.settingChoice input:checked { background: #19847f; }
+.settingChoice input:checked:before { margin-inline-start: 18px; }
+#languageChoice { padding: 8px 14px; border-radius: 26px; background: #ffffff16; color: var(--gold); }
+#settingsHint, .mapCredit { color: #c0d5df; font-size: 13px; line-height: 1.65; }
+#settingsHint { margin: 17px 0; }
+.mapCredit a { color: #9de6f1; display: inline-block; margin-inline: 4px; }
+
+/* Transparent balloon and a distinct return control when Miso is airborne. */
+body #miso {
+  position: fixed;
+  width: 76px;
+  height: 76px;
+  margin: 0;
+  bottom: calc(54px + env(safe-area-inset-bottom, 0px));
+  right: var(--edge);
+  border: 1px solid #b9f7ffcb;
+  background: radial-gradient(circle at 38% 30%, #eaffff26 0%, #60d9ff0d 48%, #42bce844 76%, #c2f8ff7a 99%);
+  box-shadow: inset 1px 2px 6px #ffffff9c, inset -4px -5px 11px #6febff6b, 0 8px 20px #00172645;
+  animation: balloonFloat 3.6s ease-in-out infinite;
+}
+#miso:before, #miso:after { content: ''; position: absolute; pointer-events: none; }
+#miso:before {
+  inset: 4%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse 18% 7% at 47% 9%, #fff9 10%, transparent 100%),
+    radial-gradient(circle at 23% 22%, #fffc 2%, transparent 5%);
+  transform: rotate(-24deg);
+  border-bottom: 2px solid #87eeff8c;
+}
+#miso:after { inset: -2px; border-radius: 50%; border: 2px solid #c3faff; opacity: 0; }
+#miso i { width: 92%; height: 92%; filter: drop-shadow(0 2px 3px #10253b7a); }
+#miso span { bottom: -17px; font-size: 11px; padding: 3px 11px; }
+body #miso.on { background: #112736b8; border-color: var(--gold); animation: none; }
+#miso.on i, #miso:not(.on) svg { display: none; }
+body #miso.on:after { animation: balloonPop .38s ease-out; }
+#miso svg { height: 48%; width: 48%; color: var(--gold); }
+body:is(.film,.focus,.clean,.watching) #miso { display: none; }
+body.indoors #miso { bottom: calc(133px + env(safe-area-inset-bottom, 0px)); }
+@keyframes balloonFloat { 0%,100% { transform: translateY(3px); } 50% { transform: translateY(-4px); } }
+@keyframes balloonPop { from { opacity: .95; } to { transform: scale(1.55); opacity: 0; } }
+
+@media (max-width: 1490px) {
+  #actions #character { width: 44px; padding: 0; }
+  #character span, #status span { display: none; }
+  #actions #status { width: 36px; height: 36px; padding: 0; }
+}
+@media (max-width: 1240px), (max-height: 540px) {
+  #halls { top: calc(100% + 10px); }
+  #guide, #stopGuide, #update { top: calc(142px + env(safe-area-inset-top, 0px)); }
+  #actions #status[data-state='preview'] { display: none; }
+}
+@media (max-width: 1000px), (max-height: 570px) {
+  #actions { gap: 5px; }
+  #actions #character, #actions button { width: 40px; height: 40px; }
+  #actions #character .swap { inset-inline-start: 25px; }
+  #guide, #stopGuide, #update { top: calc(116px + env(safe-area-inset-top, 0px)); }
+  body #miso { width: 62px; height: 62px; bottom: calc(41px + env(safe-area-inset-bottom, 0px)); }
+  body.indoors #miso { bottom: calc(161px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 780px), (max-height: 540px) {
+  #home span, #actions #status, #actions #lang { display: none; }
+  #pace { width: 42px; height: 42px; padding: 0; }
+  #pace span { display: none; }
+  #bottom #mainbar { left: 50%; transform: translateX(-50%); }
+  #mainbar nav button { width: 44px; height: 42px; }
+  #mainbar nav span { display: none; }
+  #query { font-size: 16px; }
+  #guide, #stopGuide { max-width: 82vw; }
+  #tourSettings .mixRow { font-size: 13px; }
+}
+@media (max-width: 480px) {
+  body #miso { bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
+  body.indoors #miso { bottom: calc(183px + env(safe-area-inset-bottom, 0px)); }
+  #actions #character, #actions button { height: 44px; width: 44px; }
+  #actions { gap: 4px; }
+  #actions #character .swap { inset-inline-start: 28px; }
+  #actions svg { width: 20px; }
+  #chooseVisitor #visitBrand { display: none; }
+  #chooseVisitor .visitHead .exhibitionLogo { margin-inline-end: auto; }
+  #guide, #stopGuide, #update { top: calc(124px + env(safe-area-inset-top, 0px)); }
+  .indoors #boothChip { margin-inline: 0; margin-left: 72px; max-width: calc(100vw - 118px); }
+  [dir='rtl'] .indoors #boothChip { margin-left: 72px; }
+  #inside { bottom: calc(15px + env(safe-area-inset-bottom, 0px)); }
+  .indoors #halls #insideBrowse { display: none; }
+}
+@media (max-width: 365px) {
+  #actions #character, #actions button { width: 39px; height: 39px; }
+  #actions #character .swap { inset-inline-start: 24px; }
+  #halls button { padding-inline: 9px; }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #inside { left: calc(var(--edge) + 82px); bottom: calc(13px + env(safe-area-inset-bottom, 0px)); }
+  body.indoors #miso { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+  #guide, #stopGuide { max-width: 50vw; font-size: 12px; }
+  #halls button { min-height: 30px; }
+  #insideActions { min-width: 0; }
+  #boothChip { min-width: 0; }
+  #insideActions button { padding: 7px; }
+  #insideActions button span { font-size: 11px; }
+  dialog:not(#floorMap) { max-width: calc(100vw - 2 * var(--edge)); }
+}
+@media (max-height: 380px) and (orientation: landscape) {
+  body #miso { width: 52px; height: 52px; }
+  #guide, #stopGuide { top: calc(110px + env(safe-area-inset-top, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body #miso, body #miso.on:after { animation: none; }
+}
+
+/* The minimap stays north-up in both languages. Leave room for the thumbstick. */
+#radar {
+  width: clamp(174px, 15.8vw, 222px);
+  height: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0;
+  margin-bottom: 0;
+  padding: 1px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0b1c2bf5;
+  border: 1px solid #e6cf9975;
+  box-shadow: 0 6px 26px #01101f66;
+}
+#radar canvas {
+  grid-column: 1 / -1;
+  min-width: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 6 / 5;
+  border-radius: 0;
+  background: #0b1c2b;
+}
+#radar span {
+  position: static;
+  padding: 6px 9px;
+  border: 0;
+  background: none;
+  font-size: 12px;
+}
+#radar span svg { color: #66ffdf; }
+#radar > svg {
+  width: 15px;
+  height: 15px;
+  margin-inline-end: 12px;
+  color: var(--gold);
+}
+#radar:hover { background: #1f435a; }
+.indoors:not(.watching,.clean,.focus,.film) #bottom { display: flex; }
+.indoors #mainbar { display: none; }
+.indoors #radar { bottom: 90px; }
+@media (pointer: coarse), (max-width: 940px) {
+  #radar {
+    position: absolute;
+    left: 0;
+    bottom: 110px;
+    width: 152px;
+  }
+  .indoors #radar { bottom: 198px; }
+}
+@media (max-width: 740px) {
+  #radar {
+    width: 139px;
+    bottom: 84px;
+    border-radius: 13px;
+  }
+  #radar span { font-size: 11px; padding: 4px 7px; }
+  .indoors #radar { bottom: 169px; }
+}
+@media (max-height: 540px) {
+  #radar, .indoors #radar {
+    width: 128px;
+    bottom: 92px;
+    position: absolute;
+    left: 0;
+  }
+}
+@media (max-height: 370px) {
+  #radar, .indoors #radar { width: 109px; bottom: 82px; }
+}
+/* Use one reference point for the joystick and the map. This also keeps the
+   left-hand controls clear of iPhone sensor housings in either orientation. */
+@media (pointer: coarse) {
+  #radar, #joystick {
+    --stick-size: 92px;
+    --stick-y: 19px;
+  }
+  .indoors :is(#radar, #joystick) { --stick-y: 110px; }
+  body :is(#radar, #joystick), body.indoors :is(#radar, #joystick) {
+    position: fixed;
+    left: max(18px, calc(env(safe-area-inset-left, 0px) + 6px));
+  }
+  body #joystick, body.indoors #joystick {
+    width: var(--stick-size);
+    height: var(--stick-size);
+    bottom: calc(var(--stick-y) + env(safe-area-inset-bottom, 0px));
+  }
+  body #radar, body.indoors #radar {
+    bottom: calc(var(--stick-y) + var(--stick-size) + 14px + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (pointer: coarse) and (max-width: 740px) {
+  #radar, #joystick { --stick-size: 74px; }
+  .indoors :is(#radar, #joystick) { --stick-y: 103px; }
+}
+@media (pointer: coarse) and (max-width: 480px) and (orientation: portrait) {
+  #radar, #joystick { --stick-y: 90px; }
+}
+@media (pointer: coarse) and (max-height: 540px) and (orientation: landscape) {
+  #radar, #joystick { --stick-size: 74px; }
+  .indoors :is(#radar, #joystick) { --stick-y: 19px; }
+}
+#floorMap {
+  --map-edge: max(18px, calc(env(safe-area-inset-left, 0px) + 6px), calc(env(safe-area-inset-right, 0px) + 6px));
+  width: min(1090px, 96vw, max(755px, calc(220dvh - 510px)));
+  max-width: calc(100vw - 2 * var(--map-edge));
+  max-height: 96dvh;
+  padding: 22px;
+  background: #102739;
+  border-color: #577184;
+  overscroll-behavior: contain;
+}
+#floorMap .close {
+  position: static;
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+.mapHead, .mapFoot, .mapDestination, .mapActions, .mapLocation {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mapHead { margin-bottom: 17px; }
+#floorMapTitle {
+  margin: 0 0 5px;
+  font-size: clamp(19px, 2.5vw, 27px);
+  font-weight: 750;
+  line-height: 1.2;
+}
+.mapLocation {
+  color: #c5e6eb;
+  gap: 8px;
+  font-size: 13px;
+}
+.mapLocation::before, .mapHere::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: #66ffdf;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #66ffdf25;
+}
+.mapDirectory, .mapActions button, .mapTabs button {
+  font-size: 14px;
+  height: 43px;
+  padding: 0 16px;
+  border-radius: 28px;
+  border: 1px solid #ffffff42;
+  white-space: nowrap;
+}
+.mapDirectory { margin-inline-start: auto; }
+.mapDirectory svg, .mapActions svg { width: 17px; height: 17px; color: var(--gold); }
+.mapDirectory:hover, .mapActions button:enabled:hover { background: #ffffff17; }
+.mapTabs { display: none; }
+.mapFloors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.mapFloors h3 {
+  font-size: 13px;
+  font-weight: 750;
+  color: #c7dce9;
+  margin: 0 0 8px;
+}
+.mapFloor {
+  position: relative;
+  border-radius: 14px;
+  background: #0b1c2b;
+  border: 1px solid #7995ab57;
+  aspect-ratio: 6 / 5;
+}
+.mapFloor canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
+.mapFloor button {
+  position: absolute;
+  min-width: 34px;
+  min-height: 34px;
+  transform: translate(-50%, -50%);
+  border-radius: 5px;
+}
+.mapFloor button:hover, .mapFloor button:focus-visible {
+  outline: 2px solid var(--gold);
+  background: #fff2;
+}
+.mapFoot {
+  margin-top: 15px;
+  justify-content: space-between;
+  min-height: 58px;
+}
+.mapDestination, .mapDestination > div { min-width: 0; }
+.mapDestination small { font-size: 12px; letter-spacing: .5px; }
+.mapDestination strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 3px;
+  font-size: 17px;
+}
+.mapDestination img {
+  width: 60px;
+  height: 49px;
+  background: #fff;
+  border-radius: 9px;
+  object-fit: contain;
+  padding: 3px;
+}
+.mapActions { gap: 7px; }
+.mapActions button:disabled { opacity: 0.44; cursor: default; }
+.mapActions button:last-child { background: var(--gold); color: var(--ink); border-color: transparent; }
+.mapActions button:last-child svg { color: inherit; }
+.mapActions button:last-child:enabled:hover { background: #ffebca; }
+@media (max-width: 750px) {
+  #floorMap { width: min(96vw, 490px); padding: 14px; border-radius: 18px; }
+  .mapHead { margin-bottom: 12px; gap: 8px; }
+  .mapHead .mapDirectory { padding: 0 11px; gap: 5px; font-size: 12px; height: 37px; }
+  .mapHead .mapDirectory svg { display: none; }
+  .mapLocation { font-size: 11px; }
+  .mapTabs { display: flex; gap: 8px; margin-bottom: 10px; }
+  .mapTabs button { flex: 1; font-size: 13px; height: 38px; }
+  .mapTabs [aria-pressed="true"] { background: #34556c; border-color: #91b2c5; }
+  .mapFloors { display: block; }
+  .mapFloors h3,
+  #floorMap[data-hall="1"] section:nth-child(2),
+  #floorMap[data-hall="2"] section:nth-child(1) { display: none; }
+  .mapFoot { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 10px; }
+  .mapDestination { min-height: 46px; }
+  .mapDestination strong { font-size: 15px; }
+  .mapDestination img { width: 48px; height: 42px; }
+  .mapActions button { flex: 1; padding: 0 7px; font-size: 12px; gap: 5px; }
+}
+@media (max-width: 380px) {
+  #floorMap { padding: 10px; }
+  #floorMapTitle { font-size: 16px; }
+  .mapActions svg { display: none; }
+  .mapFloor button { min-width: 30px; min-height: 30px; }
+}
+@media (max-height: 500px) and (min-width: 560px) {
+  #floorMap { padding: 11px 15px; width: min(96vw, max(520px, calc(220dvh - 270px))); }
+  .mapHead { margin-bottom: 6px; }
+  #floorMapTitle { font-size: 16px; margin-bottom: 1px; }
+  .mapLocation { font-size: 11px; }
+  .mapTabs { display: none; }
+  .mapFloors { display: grid; gap: 12px; }
+  #floorMap .mapFloors section:nth-child(n) { display: block; }
+  .mapFloors h3 { display: block; font-size: 11px; margin-bottom: 2px; }
+  .mapFloor button { min-height: 28px; min-width: 28px; }
+  .mapFoot { display: flex; margin-top: 6px; min-height: 40px; }
+  .mapDestination strong { font-size: 13px; }
+  .mapDestination img, .mapActions svg { display: none; }
+  .mapActions button, .mapDirectory { font-size: 12px; height: 36px; padding: 0 12px; }
+}
 </style></head>
 <body>
 <svg style="position:absolute" width="0" height="0"><defs>
 <symbol id="glass" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.3"/><path d="M10 2h4l.6 2.5 1.8.8 2.3-1.2 2.7 2.8-1.3 2.3.7 1.6 2.2.6v3.2l-2.6.6-.8 1.6 1.1 2-2.8 2.5-2.2-1.2-1.6.6-.6 2h-3l-.7-2.2-1.6-.7-2.1 1.1-2.6-2.7 1.2-2.2-.8-1.7-2.1-.6v-3.5l2.3-.7.7-1.6-1-2 2.6-2.6 2.2 1.1 1.4-.6Z"/></symbol>
+<symbol id="mix" viewBox="0 0 24 24"><path d="M5 3v9m0 5v4m7-18v4m0 5v9m7-18v10m0 5v3"/><circle cx="5" cy="14.5" r="2.5"/><circle cx="12" cy="9.5" r="2.5"/><circle cx="19" cy="15.5" r="2.5"/></symbol>
+<symbol id="switchVisitor" viewBox="0 0 24 24"><circle cx="9" cy="7.5" r="4"/><path d="M1.7 20v-1a7.3 5 0 0 1 10.8-4.5M15 11h7l-2.4-2.4M22 18h-7l2.4 2.4"/></symbol>
 <symbol id="flight" viewBox="0 0 24 24"><path d="m3 10 18-7-7 18-3-8-8-3zm8 3L21 3"/></symbol>
 <symbol id="music" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
 <symbol id="muted" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5zM16 10l5 5m0-5-5 5"/></symbol>
@@ -2433,9 +2958,19 @@ h1 {
 <div id="stage"></div><div id="gradient"></div>
 <header>
 <button id="home" title="Hall 1"><i class="exhibitionLogo" aria-hidden="true"></i><span>Live Real Estate <small id="brand">Exhibition</small></span></button>
-<div id="halls"><button id="one"></button><button id="two"></button><button id="insideBrowse"><svg><use href="#glass"/></svg><span></span></button></div><div id="actions"><button id="character"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 6 0 0 1 16 0v3"/></svg><img id="currentPortrait" alt="" hidden><span></span></button><button id="status" aria-label="Live catalogue"><i></i><span></span></button><button id="lang">عربي</button>
+<div id="halls"><button id="one"></button><button id="two"></button><button id="insideBrowse"><svg><use href="#glass"/></svg><span></span></button></div>
+<div id="actions">
+<button id="status" aria-label="Live catalogue"><i></i><span></span></button><button id="lang">عربي</button>
+<button id="quickSearch" aria-haspopup="dialog"><svg><use href="#glass"/></svg></button>
+<button id="character" aria-haspopup="dialog"><svg><use href="#switchVisitor"/></svg><img id="currentPortrait" alt="" hidden><svg class="swap" viewBox="0 0 16 16"><path d="M2 5h12l-3-3M14 11H2l3 3"/></svg><span></span></button>
 <button id="sound" title="Sound"><svg><use href="#muted"/></svg></button>
+<button id="soundSettings" aria-haspopup="dialog"><svg><use href="#mix"/></svg></button>
+<button id="settings" aria-haspopup="dialog"><svg><use href="#gear"/></svg></button>
 <button id="full" title="Full screen"><svg><use href="#expand"/></svg></button></div>
+<button id="pace" aria-pressed="false" title="Fast walk">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h5M1 13h4M4 17h3M10 6l6 6-6 6M16 6l6 6-6 6"/></svg>
+  <span>Fast walk</span>
+</button>
 </header>
 <div id="guide"></div><button id="stopGuide" hidden></button>
 <div id="bottom">
@@ -2448,8 +2983,8 @@ h1 {
 <button id="deck"><svg><use href="#city"/></svg><span></span></button>
 <button id="fly"><svg><use href="#flight"/></svg><span></span></button>
 </nav></div>
-<button id="miso" title="Miso"><i></i><span>Miso</span></button>
 </div>
+<button id="miso" title="Miso" aria-pressed="false"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2"/></svg><span>Miso</span></button>
 <button id="joystick" aria-label="Walk"><i></i></button>
 <button id="skip"></button>
 <div id="detail" hidden>
@@ -2457,10 +2992,26 @@ h1 {
 <div id="controls"><button id="enter"><svg><use href="#walk"/></svg><span></span></button><button id="viewProjects"><svg><use href="#gallery"/></svg><span></span></button><button id="return"><svg><use href="#exit"/></svg><span></span></button><button id="movie"><svg><use href="#play"/></svg><span></span></button>
 <button id="prev" title="Previous"><svg><use href="#next"/></svg></button><button id="nextBtn" title="Next"><svg><use href="#next"/></svg></button></div>
 </div>
-<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" id="credit">© OpenStreetMap contributors</a>
+<dialog id="tourSettings" aria-labelledby="settingsTitle">
+  <button class="close" aria-label="Close">×</button>
+  <h2 id="settingsTitle"></h2>
+  <div class="settingsTabs"><button id="showGeneral"><svg><use href="#gear"/></svg><span></span></button><button id="showMix"><svg><use href="#mix"/></svg><span></span></button></div>
+  <section id="generalControls">
+    <label class="mixRow"><span id="sensitivityLabel"></span><input id="sensitivity" type="range" min="40" max="200" step="5" dir="ltr"><output for="sensitivity"></output></label>
+    <label class="settingChoice"><span id="speedLabel"></span><input id="fastMode" type="checkbox"></label>
+    <label class="settingChoice"><span id="qualityLabel"></span><input id="economy" type="checkbox"></label>
+    <div class="settingChoice"><span id="languageLabel"></span><button id="languageChoice"></button></div>
+    <p id="settingsHint"></p>
+    <div class="mapCredit"><span id="mapLabel"></span> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" dir="ltr">© OpenStreetMap contributors</a></div>
+  </section>
+  <section id="mixControls" hidden>
+    <label class="settingChoice"><span id="soundLabel"></span><input id="soundEnabled" type="checkbox"></label>
+    <div id="mixSliders"></div>
+  </section>
+</dialog>
 <dialog id="directory"><button class="close">×</button>
 <small id="hallLabel"></small><h2 id="listTitle"></h2>
-<div id="search"><input id="query" type="search" autocomplete="off"><div id="filters"><button></button><button></button><button></button></div></div><div id="index"><div id="plans"></div><div id="results"></div></div><div id="catalogueBar"><p id="sample"></p><button id="check"></button><button id="disconnect"></button></div></dialog>
+<div id="search"><input id="query" type="search" autocomplete="off" inputmode="search" enterkeyhint="search"><div id="filters"><button></button><button></button><button></button></div></div><div id="index"><div id="plans"></div><div id="results"></div></div><div id="catalogueBar"><p id="sample"></p><button id="check"></button><button id="disconnect"></button></div></dialog>
 <div id="inside" hidden>
 <div id="boothChip"><img id="boothLogo" alt=""><div><small id="insideNum"></small><strong id="insideName"></strong></div></div>
 <div id="insideActions">
@@ -2500,7 +3051,7 @@ h1 {
     <button id="loadRetry" hidden>Try again</button>
   </div>
 </div>
-<script src="./app.js?v=9d6c306f0e1d"></script>
+<script src="./app.js?v=dcb145c2eebf"></script>
 </body></html>
 
 <!--
