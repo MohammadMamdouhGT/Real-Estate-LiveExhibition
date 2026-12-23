@@ -12,12 +12,12 @@ function localize() {
   $('tag').textContent = tr('DUBAI   /   REAL ESTATE EXHIBITION', 'دبي    /    المعرض العقاري');
   $('welcome').textContent = tr('Enter the exhibition', 'ادخل المعرض');
   $('help').textContent = tr(
-    'Use your Gulf Terminal session token to load the companies, projects and films available to you.',
-    'استخدم رمز جلستك في جلف تيرمينال لعرض الشركات والمشروعات والفيديوهات المتاحة لك.',
+    'Use your Flutter session token to load the companies, projects and films available to you.',
+    'استخدم رمز جلستك في تطبيق Flutter لعرض الشركات والمشروعات والفيديوهات المتاحة لك.',
   );
   $('label').textContent = tr('Session token', 'رمز الجلسة');
   $('token').placeholder = tr('Paste your Flutter access token', 'الصق رمز الوصول من تطبيق فلاتر');
-  $('action').textContent = tr('Connect to Gulf Terminal', 'الاتصال بجلف تيرمينال');
+  $('action').textContent = tr('Enter the live exhibition', 'ادخل المعرض المباشر');
   $('privacy').textContent = tr(
     'Held in memory on this PC. Sent only to gulfterminal.com for read-only requests.',
     'يُحفظ في الذاكرة مؤقتًا على هذا الكمبيوتر، ويُرسل فقط إلى gulfterminal.com لقراءة البيانات.',

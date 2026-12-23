@@ -211,7 +211,7 @@ test('request only the first valid unit and add its newest distinct non-cover im
   );
 });
 
-test('legacy Gulf Terminal artwork uses the HTTPS deployment', () => {
+test('legacy catalogue artwork uses the HTTPS deployment', () => {
   assert.equal(
     single({ coverUrl: 'http://gulfterminal.com/images/logo.jpg' }).logo,
     '/media/image/gulfterminal.com/images/logo.jpg',

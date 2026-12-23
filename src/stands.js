@@ -39,7 +39,8 @@ function paint(ctx, s, pic) {
     dark = '#10232e',
     cream = '#fff8e9';
   rect(0, 0, 218, 420, dark);
-  line('GULF TERMINAL', 110, 22, 14, 177, gold, 800);
+  line('LIVE REAL ESTATE', 110, 12, 15, 194, gold, 800);
+  line('EXHIBITION', 110, 28, 12, 194, cream, 600);
   rect(6, 38, 208, 118, '#0a141c');
   line(s.number, 110, 205, 51, 150, gold, 500);
   const words = s.name.split(' '),

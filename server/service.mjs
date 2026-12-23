@@ -19,7 +19,7 @@ const mime = {
   mp4: 'video/mp4',
   wav: 'audio/wav',
 };
-const cookieName = 'gulf_exhibition';
+const cookieName = 'live_real_estate_exhibition';
 const cookie = (value) =>
   cookieName + '=' + value + '; Path=/; HttpOnly; SameSite=Strict' + (value ? '' : '; Max-Age=0');
 const idle = 20 * 60 * 1000;
@@ -175,7 +175,7 @@ export function makeServer({ api = readApi, stream = sendMedia } = {}) {
     }
     if (!post && path === '/') return file(res, session ? 'dist/index.html' : 'src/connect.html');
     if (!post && publicFiles.has(path)) return file(res, publicFiles.get(path), range);
-    if (!post && path === '/ready') return reply(res, 200, { app: 'GulfLive' });
+    if (!post && path === '/ready') return reply(res, 200, { app: 'Live Real Estate Exhibition' });
     if (post && path === '/api/logout') {
       forget(id);
       res.setHeader('Set-Cookie', cookie(''));

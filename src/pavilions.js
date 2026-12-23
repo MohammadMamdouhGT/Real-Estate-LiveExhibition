@@ -75,6 +75,11 @@ async function loadModel(id, index) {
   return { root, name, width, depth, height, floor };
 }
 
-export async function loadPavilions() {
-  return Promise.all(gallery.map(loadModel));
+export async function loadPavilions(onProgress) {
+  let done = 0;
+  return Promise.all(gallery.map(async (id, index) => {
+    const model = await loadModel(id, index);
+    onProgress?.(++done / gallery.length);
+    return model;
+  }));
 }

@@ -51,6 +51,9 @@
   gap: 10px;
   align-items: center;
 }
+#chooseVisitor .exhibitionLogo {
+  width: clamp(28px, 6vw, 38px);
+}
 #visitBrand {
   color: var(--gold);
   font-size: 12px;

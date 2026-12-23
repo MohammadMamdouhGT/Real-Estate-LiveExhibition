@@ -67,9 +67,9 @@ async function connectLive(tr) {
     $('check').disabled = checking;
     $('disconnect').textContent = tr('Sign out', 'تسجيل الخروج');
     $('hallLabel').textContent = tr(
-      'GULF TERMINAL   /   ' +
+      'LIVE REAL ESTATE EXHIBITION   /   ' +
         (catalog.total > 38 ? 'FIRST 38 OF ' + catalog.total + ' COMPANIES' : '38 BOOTHS'),
-      'جلف تيرمينال   /   ' + (catalog.total > 38 ? 'أول 38 شركة من ' + catalog.total : '٣٨ جناحًا'),
+      'المعرض العقاري المباشر   /   ' + (catalog.total > 38 ? 'أول 38 شركة من ' + catalog.total : '٣٨ جناحًا'),
     );
   }
   const expire = () => {

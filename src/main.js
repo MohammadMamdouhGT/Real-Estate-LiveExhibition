@@ -21,6 +21,7 @@ import { directory, drawPlan } from './directory.js';
 import { loadDesigns } from './designs.js';
 import { makeMiso } from './miso.js';
 import { lighting } from './lighting.js';
+import { createLoading } from './loading.js';
 const $ = (id) => document.getElementById(id),
   body = document.body;
 const clamp = T.MathUtils.clamp,
@@ -54,8 +55,15 @@ function syncAudio() {
     .querySelector('use')
     .setAttribute('href', audible ? '#music' : '#muted');
 }
+const loading = createLoading(tr);
+// Let the browser paint between CPU-heavy scene construction steps.
+const paint = () => document.hidden ? Promise.resolve() :
+  new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
 async function main() {
+  loading.report(2, tr('Opening the directory…', 'جارٍ فتح دليل المعرض…'));
   const showConnection = await connect(tr);
+  loading.report(6, tr('Preparing the skyline…', 'جارٍ تجهيز أفق المدينة…'));
+  await paint();
   const occupied = sites.filter((s) => !s.empty);
   const available = occupied.length ? occupied : sites;
   function nextSlot(from, dir = 1) {
@@ -96,14 +104,23 @@ async function main() {
   scene.add(sun.target);
   const outside = createDistrict(scene, renderer);
   await document.fonts.load('600 18px Manrope');
+  const progress = loading.models();
+  await paint();
+  async function track(name, task) {
+    const result = await task;
+    progress(name);
+    return result;
+  }
   const [pavilions, designs, animateGuests, miso, kiosks, player] = await Promise.all([
-    loadPavilions(),
-    loadDesigns(),
-    createGuests(scene, guests),
-    makeMiso(scene),
-    loadKiosks(),
-    createPlayer(scene),
+    loadPavilions((fraction) => progress('pavilions', fraction)),
+    track('designs', loadDesigns()),
+    createGuests(scene, guests, (fraction) => progress('visitors', fraction)),
+    track('guide', makeMiso(scene)),
+    track('kiosks', loadKiosks()),
+    track('player', createPlayer(scene)),
   ]);
+  loading.report(82, tr('Setting up both halls…', 'جارٍ تجهيز القاعتين…'));
+  await paint();
   const models = [...pavilions.slice(0, 5), ...designs, pavilions[5]];
   for (const m of models)
     m.root.traverse((n) => {
@@ -173,7 +190,6 @@ async function main() {
   function localize() {
     document.documentElement.lang = arabic ? 'ar' : 'en';
     document.documentElement.dir = arabic ? 'rtl' : 'ltr';
-    $('brand').textContent = tr('REAL ESTATE EXHIBITION', 'المعرض العقاري الافتراضي');
     $('character').title = tr('Choose character (C)', 'اختيار الشخصية (C)');
     $('character').setAttribute('aria-label', $('character').title);
     $('character').querySelector('span').textContent = tr('Character', 'الشخصية');
@@ -348,6 +364,8 @@ async function main() {
     active = -1,
     lastStop = '';
   const hotspots = createHotspots(scene, sites);
+  loading.report(90, tr('Preparing the project screens…', 'جارٍ تجهيز شاشات المشروعات…'));
+  await paint();
   const displays = await createDisplays(scene, sites, hotspots.targets, tr, syncAudio);
   const story = portfolio({
     tr,
@@ -834,6 +852,7 @@ async function main() {
     stick.firstChild.style.transform = '';
   };
   addEventListener('keydown', (e) => {
+    if (!$('load').hidden) return;
     if (e.altKey || e.ctrlKey || e.metaKey || document.querySelector('dialog[open]')) return;
     if (e.code === 'Escape' && displays.playing >= 0) {
       if ($('player').classList.contains('large')) displays.expand();
@@ -1136,16 +1155,28 @@ async function main() {
       if (frameNo++ % 2 === 0 || mode === 'focus') drawMap();
       renderView();
       if (frameNo === 1) {
-        $('load').hidden = true;
-        picker.open();
+        loading.report(100, tr('Ready to explore', 'المعرض جاهز'));
+        setTimeout(() => {
+          $('load').hidden = true;
+          picker.open();
+          requestAnimationFrame(frame);
+        }, 300);
+        return;
       }
     }
     if (!document.hidden) story.render();
     requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  loading.report(96, tr('Rendering the first view…', 'جارٍ عرض المشهد الأول…'));
+  await paint();
+  requestAnimationFrame((now) => {
+    try { frame(now); } catch (err) {
+      console.error(err);
+      loading.error();
+    }
+  });
 }
 main().catch((err) => {
   console.error(err);
-  $('loading').textContent = 'Unable to load the exhibition. ' + err.message;
+  loading.error();
 });

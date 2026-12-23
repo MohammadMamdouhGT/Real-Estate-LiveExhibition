@@ -9,14 +9,16 @@ const files = new Map();
 for (const folder of ['assets', 'preview']) {
   const dir = path.join(root, folder);
   for (const file of fs.readdirSync(dir, { recursive: true })) {
-    if (fs.statSync(path.join(dir, file)).isFile() && !file.endsWith('.json') && file !== 'skyline.jpg')
+    if (fs.statSync(path.join(dir, file)).isFile() && !file.endsWith('.json') &&
+        !['skyline.jpg', 'exhibition.png'].includes(file))
       files.set(file.replaceAll('\\', '/'), path.join(dir, file));
   }
 }
-const template = load(path.join(root, 'dist/index.html')).replace(
-  /<title>[^<]*<\/title>/i,
-  '<title>Gulf Terminal · Dubai · Tour preview</title>',
-);
+const inlineImage = (file, mime) =>
+  'data:image/' + mime + ';base64,' + fs.readFileSync(path.join(root, 'assets', file)).toString('base64');
+const template = load(path.join(root, 'dist/index.html'))
+  .replace('./assets/skyline.jpg', inlineImage('skyline.jpg', 'jpeg'))
+  .replaceAll('./assets/exhibition.png', inlineImage('exhibition.png', 'png'));
 const split = template.split(/<script\s+src=["']\/app\.js["']\s*><\/script>/i);
 if (split.length !== 2) throw Error('Expected one application script in dist/index.html.');
 const js = load(path.join(root, 'dist/app.js')).replace(/<\/script/gi, (s) => '<\\/' + s.slice(2));
@@ -25,7 +27,7 @@ const safe = (value) =>
     .replaceAll('<', '\\u003c')
     .replaceAll('\u2028', '\\u2028')
     .replaceAll('\u2029', '\\u2029');
-const output = path.join(root, 'Gulf Terminal - Tour Preview.html');
+const output = path.join(root, 'Live Real Estate Exhibition - Tour Preview.html');
 const handle = fs.openSync(output, 'w');
 const write = (str) => fs.writeFileSync(handle, str, 'utf8');
 try {

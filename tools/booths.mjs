@@ -108,7 +108,7 @@ async function processPavilion(id, number) {
     j = JSON.parse(b.subarray(20, 20 + size)),
     raw = b.subarray(28 + size);
   const out = {
-    asset: { version: '2.0', generator: 'Gulf Terminal pavilion preparation' },
+    asset: { version: '2.0', generator: 'Live Real Estate Exhibition pavilion preparation' },
     scene: 0,
     scenes: [{ nodes: [] }],
     nodes: [],

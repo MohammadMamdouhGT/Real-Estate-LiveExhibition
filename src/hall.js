@@ -10,6 +10,7 @@ const dark = 0x142329,
   led = 0xffdc9f,
   steel = 0x344044,
   ink = 0x12202a;
+const exhibition = 'LIVE REAL ESTATE EXHIBITION';
 function panel(w, h, fn) {
   const c = document.createElement('canvas');
   c.width = w;
@@ -37,8 +38,8 @@ function letters(text, sub, color = '#f7dba1', bg = '#112632') {
     g.fillText(text, w / 2, sub ? 110 : 145, 1460);
     if (sub) {
       g.fillStyle = '#fbf9ec';
-      g.font = '600 39px Manrope, Arial';
-      g.letterSpacing = '10px';
+      g.font = sub === 'EXHIBITION' ? '700 55px Manrope, Arial' : '600 39px Manrope, Arial';
+      g.letterSpacing = sub === 'EXHIBITION' ? '20px' : '10px';
       g.fillText(sub, w / 2, 211, 1400);
     }
   });
@@ -216,11 +217,11 @@ export function buildHall(scene, models, kiosks) {
             : ['HALL   01', 'BOOTHS    01  –  19']
           : z === 12
             ? facing > 0
-              ? ['HALL   01', 'GULF TERMINAL']
+              ? ['HALL   01', exhibition]
               : ['GATE   1', 'MAIN EXIT']
             : facing > 0
               ? ['TERRACE', 'DOWNTOWN DUBAI']
-              : ['HALL   02', 'GULF TERMINAL'];
+              : ['HALL   02', exhibition];
       label(letters(title, sub), 0, 5.48, z + facing * 0.5, 6.77, 1.27, facing > 0 ? 0 : Math.PI);
     }
   }
@@ -230,7 +231,7 @@ export function buildHall(scene, models, kiosks) {
   box(0, 5.37, 14, 17, 0.56, 5.8, dark, 'metal');
   box(0, 5.14, 16.91, 17, 0.072, 0.062, led, 'light');
   box(0, 7.45, 12.42, 14, 3.81, 0.46, dark, 'metal');
-  label(letters('GULF TERMINAL', 'REAL ESTATE VIRTUAL EXHIBITION'), 0, 7.45, 12.68, 13.9, 2.61);
+  label(letters('LIVE REAL ESTATE', 'EXHIBITION'), 0, 7.45, 12.68, 13.9, 2.61);
   label(letters('GATE   1', null, '#ffdc97', null), 0, 5.38, 16.94, 4.3, 0.68);
   for (const side of [-1, 1]) {
     for (const z of [13.1, 16.1]) {

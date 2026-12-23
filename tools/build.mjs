@@ -72,17 +72,17 @@ if (pages) {
   const revision = process.env.GITHUB_SHA || '';
   const shareTags = [
     '<meta name="description" content="' + description + '">',
-    '<meta property="og:title" content="Gulf Terminal · Dubai Real Estate Exhibition">',
+    '<meta property="og:title" content="Live Real Estate Exhibition">',
     '<meta property="og:description" content="' + description + '">',
     '<meta property="og:type" content="website">',
-    '<meta property="og:image" content="https://mohammadmamdouhgt.github.io/Real-Estate-LiveExhibition/assets/tour.jpg">',
-    '<meta property="og:image:alt" content="A visitor exploring Hall 1 of the virtual exhibition">',
+    '<meta property="og:image" content="https://mohammadmamdouhgt.github.io/Real-Estate-LiveExhibition/assets/skyline.jpg?v=2">',
+    '<meta property="og:image:alt" content="Dubai skyline seen from the virtual exhibition terrace">',
     '<meta name="twitter:card" content="summary_large_image">',
     /^[a-f0-9]{40}$/.test(revision) ? '<meta name="revision" content="' + revision + '">' : '',
   ].join('\n');
   const page = html
+    .replace('./assets/skyline.jpg', './assets/skyline.jpg?v=2')
     .replace('<title>', shareTags + '\n<title>')
-    .replace('Dubai · Live exhibition', 'Dubai · Exhibition tour')
     .replace('<script src="/app.js">', '<script src="./app.js?v=' + version + '">');
   if (!page.includes('./app.js?v=')) throw Error('Missing relative Pages script');
   fs.writeFileSync('_site/index.html', page);
@@ -94,4 +94,4 @@ if (pages) {
   fs.writeFileSync('dist/index.html', html);
   fs.writeFileSync('dist/app.js', js);
 }
-console.log('Built Gulf Terminal Live, ' + (js.length / 1e6).toFixed(1) + ' MB JavaScript');
+console.log('Built Live Real Estate Exhibition, ' + (js.length / 1e6).toFixed(1) + ' MB JavaScript');

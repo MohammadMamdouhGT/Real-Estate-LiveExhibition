@@ -1,7 +1,7 @@
 node_modules/
 _site/
 *.zip
-Gulf Terminal - Tour Preview.html
+* - Tour Preview.html
 .env
 .env.*
 *.log

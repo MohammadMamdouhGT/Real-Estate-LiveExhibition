@@ -1,4 +1,4 @@
-# Gulf Terminal Live
+# Live Real Estate Exhibition
 
 [Open the public exhibition](https://mohammadmamdouhgt.github.io/Real-Estate-LiveExhibition/)
 
@@ -14,15 +14,15 @@ This is a separate browser walkthrough of the Dubai exhibition. The included bui
 
 ## Choose a tour
 
-**Preview** works without an account. Run the launcher and choose **Tour all 38 booths with sample data**. It opens a separate, labeled demonstration with 38 companies and 114 sample projects. The optional standalone file **Gulf Terminal - Tour Preview.html** opens directly in a desktop browser. Build it with `node tools/preview.mjs` from a clone. Neither preview requests production data.
+**Preview** works without an account. Run the launcher and choose **Tour all 38 booths with sample data**. It opens a separate, labeled demonstration with 38 companies and 114 sample projects. The optional standalone file **Live Real Estate Exhibition - Tour Preview.html** opens directly in a desktop browser. Build it with `node tools/preview.mjs` from a clone. Neither preview requests production data.
 
 **Live** uses your own authorized Flutter session. The 38 booths stay walkable even if the API supplies fewer companies.
 
 ## Open on Windows
 
-1. If you received the ZIP file, extract the whole folder. Double-click **Start Gulf Live.cmd**. Leave its console open while visiting the halls. It uses the Codex desktop Node runtime on this PC, or Node.js 22.12 or later on PATH.
+1. If you received the ZIP file, extract the whole folder. Double-click **Start Live Real Estate Exhibition.cmd**. Leave its console open while visiting the halls. It uses the Codex desktop Node runtime on this PC, or Node.js 22.12 or later on PATH.
 2. Open [the local exhibition](http://127.0.0.1:47338/) if your browser did not open automatically. Use an up-to-date browser with WebGL 2.
-3. For live data, enter your authorized Gulf Terminal **Flutter session token** in the masked field. A raw token or a value beginning with `Bearer ` works. This is the same access token used by the Unity real API playtest. It is not your account password. Request a current session token from your Flutter or backend team if you do not have one. Keep credentials out of chat, the command line and project files.
+3. For live data, enter your authorized **Flutter session token** in the masked field. A raw token or a value beginning with `Bearer ` works. This is the same access token used by the Unity real API playtest. It is not your account password. Request a current session token from your Flutter or backend team if you do not have one. Keep credentials out of chat, the command line and project files.
 4. Open **Directory** to see the number of companies, projects and company films supplied by the API. Use **Refresh** to check now. Choose **Load changes** to reopen the halls with new data. To change the token, choose **Sign out**.
 5. Close the server window to stop the exhibition. The local server also shuts down after an hour without requests. Reopen the launcher to start again.
 
@@ -59,7 +59,7 @@ Catalogue media is streamed separately without authorization headers or cookies.
 
 The bundled files in **dist** are ready to use. The **server** folder contains the catalogue mapping, HTTPS transport and local session service. The **src** folder contains the interface and 3D experience. Prepared art and libraries are in **assets** and **vendor**. Fixed demo content is under **preview**. The optional art conversion scripts require the original Unity asset folder and additional tooling such as sharp. The included build and normal source rebuild work without them.
 
-Run `"Start Gulf Live.cmd" --test` from this folder in Command Prompt to check booth paths, media mapping, placement, refresh, logout and session isolation with synthetic data. The tests make no production requests. To rebuild with Node.js 22.12 or later, run `npm install`, `npm test` and `npm run build`. Use `npm start` for a console server. Open the loopback address above.
+Run `"Start Live Real Estate Exhibition.cmd" --test` from this folder in Command Prompt to check booth paths, media mapping, placement, refresh, logout and session isolation with synthetic data. The tests make no production requests. To rebuild with Node.js 22.12 or later, run `npm install`, `npm test` and `npm run build`. Use `npm start` for a console server. Open the loopback address above.
 
 ## Credits
 

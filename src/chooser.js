@@ -23,7 +23,7 @@ export function chooser({ player, tr, setArabic, onSelect }) {
   dialog.setAttribute('aria-labelledby', 'visitTitle');
   dialog.setAttribute('aria-describedby', 'visitDescription');
   dialog.innerHTML =
-    '<div class="visitHead"><strong id="visitBrand"></strong><button id="visitLanguage">' +
+    '<div class="visitHead"><i class="exhibitionLogo" aria-hidden="true"></i><strong id="visitBrand"></strong><button id="visitLanguage">' +
     globe +
     '<span></span></button><button id="visitClose" hidden>×</button></div>' +
     '<h2 id="visitTitle"></h2><p id="visitDescription"></p>' +
@@ -62,7 +62,7 @@ export function chooser({ player, tr, setArabic, onSelect }) {
     const rtl = tr(false, true);
     dialog.dir = rtl ? 'rtl' : 'ltr';
     dialog.lang = rtl ? 'ar' : 'en';
-    set('Brand', tr('GULF TERMINAL   /   FREE TOUR', 'جلف تيرمينال   /   جولة مجانية'));
+    set('Brand', tr('LIVE REAL ESTATE EXHIBITION', 'المعرض العقاري المباشر'));
     set('Title', tr('Choose your visitor', 'اختر شخصيتك'));
     set(
       'Description',

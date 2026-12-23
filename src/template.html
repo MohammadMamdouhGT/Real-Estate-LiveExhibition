@@ -1,11 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"/>
-<title>Gulf Terminal · Dubai · Live exhibition</title><style>/*css*/
+<title>Live Real Estate Exhibition</title>
+<link rel="icon" type="image/png" href="./assets/exhibition.png">
+<link rel="apple-touch-icon" href="./assets/exhibition.png">
+<style>/*css*/
 /*inside*/</style></head>
 <body>
 <svg style="position:absolute" width="0" height="0"><defs>
-<symbol id="mark" viewBox="0 0 56 52"><path fill="currentColor" stroke="none" d="M1 22 27 2l27 20-2 4L27 9 3 26zm5 9 7-5v18H6zm11-8 8-6v27h-8zm12-7 8 6v22h-8zm12 10 8 5v13h-8zM4 47h47v3H4z"/></symbol>
 <symbol id="glass" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
 <symbol id="flight" viewBox="0 0 24 24"><path d="m3 10 18-7-7 18-3-8-8-3zm8 3L21 3"/></symbol>
 <symbol id="music" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
@@ -23,7 +25,7 @@
 </defs></svg>
 <div id="stage"></div><div id="gradient"></div>
 <header>
-<button id="home" title="Hall 1"><svg><use href="#mark"/></svg><span>GULF TERMINAL<small id="brand">REAL ESTATE EXHIBITION</small></span></button>
+<button id="home" title="Hall 1"><i class="exhibitionLogo" aria-hidden="true"></i><span>Live Real Estate <small id="brand">Exhibition</small></span></button>
 <div id="halls"><button id="one"></button><button id="two"></button><button id="insideBrowse"><svg><use href="#glass"/></svg><span></span></button></div><div id="actions"><button id="character"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 6 0 0 1 16 0v3"/></svg><img id="currentPortrait" alt="" hidden><span></span></button><button id="status" aria-label="Live catalogue"><i></i><span></span></button><button id="lang">عربي</button>
 <button id="sound" title="Sound"><svg><use href="#muted"/></svg></button>
 <button id="full" title="Full screen"><svg><use href="#expand"/></svg></button></div>
@@ -79,6 +81,17 @@
 </dialog>
 <dialog id="photoViewer"><button class="close" aria-label="Close">×</button><img id="fullCover" alt=""></dialog>
 <dialog id="cinema"><button class="close">×</button><p id="filmLabel"></p><video id="filmVideo" playsinline controls muted></video></dialog>
-<button id="update" hidden></button><div id="load"><svg><use href="#mark"/></svg><h2>GULF TERMINAL</h2><p id="loading">Opening both halls · 38 booths…</p></div>
+<button id="update" hidden></button>
+<div id="load">
+  <div id="splash">
+    <i class="exhibitionLogo" aria-hidden="true"></i>
+    <h1 dir="ltr">Live Real Estate <span>Exhibition</span></h1>
+    <div id="loadMeter">
+      <div id="loadTrack" role="progressbar" aria-labelledby="loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="loadFill"></div></div>
+      <div id="loadInfo"><span id="loading" role="status">Opening the exhibition…</span><b id="loadPercent" dir="ltr">0%</b></div>
+    </div>
+    <button id="loadRetry" hidden>Try again</button>
+  </div>
+</div>
 <script src="/app.js"></script>
 </body></html>

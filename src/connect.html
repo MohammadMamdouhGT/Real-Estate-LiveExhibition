@@ -3,7 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Gulf Terminal · Exhibition access</title>
+    <title>Live Real Estate Exhibition</title>
+    <link rel="icon" type="image/png" href="./assets/exhibition.png">
+    <link rel="apple-touch-icon" href="./assets/exhibition.png">
     <style>
       @font-face {
         font-family: Manrope;
@@ -43,7 +45,7 @@
       }
       #city:before {
         background: url('/skyline.jpg') 50% 50% / cover;
-        transform: scale(1.55) translateX(13%);
+        transform: scale(1.3) translateX(10%);
         filter: saturate(0.82);
       }
       #city:after {
@@ -69,11 +71,16 @@
         align-items: center;
         font-size: 18px;
         font-weight: 800;
-        letter-spacing: 0.14em;
+        letter-spacing: 0.06em;
+        line-height: 1.24;
+        text-transform: uppercase;
       }
-      svg {
-        color: #f5d09a;
-        width: 41px;
+      #brand i {
+        flex: none;
+        aspect-ratio: 1;
+        border-radius: 22%;
+        background: white url('./assets/exhibition.png') 46.6% 28.3% / 150% auto no-repeat;
+        width: 49px;
         display: block;
       }
       button,
@@ -211,8 +218,11 @@
           font-size: 13px;
           gap: 8px;
         }
-        svg {
-          width: 32px;
+        #brand i {
+          width: 36px;
+        }
+        #brand span {
+          max-width: 155px;
         }
         footer span + span {
           display: none;
@@ -232,12 +242,8 @@
     <div id="city"></div>
     <header>
       <div id="brand" dir="ltr">
-        <svg viewBox="0 0 56 52">
-          <path
-            fill="currentColor"
-            d="M1 22 27 2l27 20-2 4L27 9 3 26zm5 9 7-5v18H6zm11-8 8-6v27h-8zm12-7 8 6v22h-8zm12 10 8 5v13h-8zM4 47h47v3H4z"
-          /></svg
-        >GULF TERMINAL
+        <i aria-hidden="true"></i>
+        <span>Live Real Estate Exhibition</span>
       </div>
       <button id="language">عربي</button>
     </header>
@@ -246,7 +252,7 @@
         <div id="tag">DUBAI &nbsp; / &nbsp; REAL ESTATE EXHIBITION</div>
         <h1 id="welcome">Enter the exhibition</h1>
         <p id="help">
-          Use your Gulf Terminal session token to load the companies, projects and films available to you.
+          Use your Flutter session token to load the companies, projects and films available to you.
         </p>
         <form autocomplete="off">
           <label id="label" for="token">Session token</label>
@@ -263,7 +269,7 @@
           />
           <div id="error" hidden role="alert"></div>
           <button id="connect" type="submit">
-            <span id="action">Connect to Gulf Terminal</span><b aria-hidden="true">→</b>
+            <span id="action">Enter the live exhibition</span><b aria-hidden="true">→</b>
           </button>
         </form>
         <small id="privacy"

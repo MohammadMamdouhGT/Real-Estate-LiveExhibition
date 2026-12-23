@@ -1,5 +1,45 @@
 import * as T from '../vendor/three.module.js';
 import { mergeGeometries } from '../vendor/BufferGeometryUtils.js';
+import emblem from './emblem.json' with { type: 'json' };
+
+function entranceEmblem() {
+  const shape = new T.BufferGeometry();
+  for (const name of ['position', 'normal', 'color']) {
+    const { table, keys } = emblem[name];
+    shape.setAttribute(name, new T.Float32BufferAttribute(keys.flatMap((key) => table[key]), 3));
+  }
+  shape.setIndex(emblem.index);
+  // Unity's Arrival Finishes shader uses opaque, linear vertex colours and
+  // fixed daylight. These facets have no metallic or daytime emission term.
+  const finish = new T.ShaderMaterial({
+    vertexColors: true,
+    side: T.DoubleSide,
+    vertexShader: `
+      varying vec3 tint, worldNormal;
+      void main() {
+        tint = color.rgb;
+        worldNormal = normalize(mat3(modelMatrix) * normal);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
+      }`,
+    fragmentShader: `
+      varying vec3 tint, worldNormal;
+      void main() {
+        float light = .72 + .28 * dot(normalize(worldNormal), vec3(-.38, .74, .55));
+        gl_FragColor = vec4(tint * light, 1.);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+  });
+  const crest = new T.Mesh(shape, finish);
+  crest.name = 'Entrance skyline emblem';
+  // Keep the original pivot, with the feet resting on the existing plinth.
+  shape.computeBoundingBox();
+  const scale = 1.54 / (shape.boundingBox.max.x - shape.boundingBox.min.x);
+  crest.scale.setScalar(scale);
+  crest.position.set(-4.56, 0.806 - shape.boundingBox.min.y * scale, 17.4);
+  return crest;
+}
+
 export function makeArrival(scene, box, rod, label, panel) {
   const gold = 0xdbac70,
     light = 0xffe5ad,
@@ -27,7 +67,7 @@ export function makeArrival(scene, box, rod, label, panel) {
       new T.MeshStandardMaterial({ color: gold, metalness: 0.85, roughness: 0.21 }),
     ),
   );
-  // Gate canopy with recessed light coves, fins, and the four tower crest.
+  // Gate canopy with recessed light coves and fins.
   for (let i = -18; i <= 18; i++) {
     box(i * 0.43, 5.036, 14, 0.19, 0.15, 5.74, 0x694534);
     if (i % 6 === 0) box(i * 0.43, 4.955, 14, 0.061, 0.026, 5.6, light, 'light');
@@ -64,47 +104,36 @@ export function makeArrival(scene, box, rod, label, panel) {
         g.fillStyle = j % 2 ? '#163443' : '#d2ac78';
         g.fillRect(0, 0, w, h);
         g.fillStyle = j % 2 ? '#ffe2a8' : '#162a39';
-        g.translate(74, 250);
+        g.translate(w / 2, h / 2);
         g.rotate(-Math.PI / 2);
         g.textAlign = 'center';
-        g.letterSpacing = '5px';
-        g.font = 'bold 37px Manrope';
-        g.fillText('GULF TERMINAL', 0, 12, 448);
+        g.textBaseline = 'middle';
+        g.letterSpacing = '3px';
+        g.font = '800 39px Manrope, Arial';
+        g.fillText('LIVE REAL ESTATE', 0, -21, 448);
+        g.letterSpacing = '9px';
+        g.font = '600 27px Manrope, Arial';
+        g.fillText('EXHIBITION', 0, 25, 448);
       });
       label(flag, x + side * 0.58, 5.1, z, 1.1, 3.6);
     }
   }
   // A freestanding illuminated display, offset from the central carpet.
-  const crest = new T.Group();
+  const crest = entranceEmblem();
   scene.add(crest);
-  crest.position.set(-4.56, 1.47, 17.4);
-  const trim = new T.MeshStandardMaterial({
-    color: 0xd5ad78,
-    roughness: 0.21,
-    metalness: 0.83,
-    emissive: 0x72421a,
-  });
-  for (let i = 0; i < 4; i++) {
-    const h = [0.61, 0.92, 1.08, 0.77][i],
-      m = new T.Mesh(new T.BoxGeometry(0.2, h, 0.29), trim);
-    m.position.set((i - 1.5) * 0.27, h * 0.5 - 0.58, 0);
-    crest.add(m);
-  }
-  for (let d of [-1, 1]) {
-    const m = new T.Mesh(new T.BoxGeometry(0.92, 0.091, 0.29), trim);
-    m.position.set(d * 0.35, 0.48, 0);
-    m.rotation.z = -d * 0.63;
-    crest.add(m);
-  }
-  for (const [y, r, h, c] of [
-    [0.11, 0.93, 0.24, navy],
-    [0.25, 0.89, 0.055, light],
-    [0.51, 0.77, 0.51, navy],
-    [0.78, 0.82, 0.052, gold],
+  for (const [y, r, h, c, finish] of [
+    [0.31, 0.78, 0.62, navy, 'metal'],
+    [0.625, 0.92, 0.065, 0x0654db, 'light'],
+    [0.669, 0.93, 0.035, navy, 'metal'],
+    [0.701, 0.93, 0.029, 0x00b9db, 'light'],
+    [0.739, 0.935, 0.048, 0x073473, 'metal'],
+    [0.779, 0.935, 0.036, 0x00dded, 'light'],
+    [0.788, 0.81, 0.036, 0x081d45, 'metal'],
   ]) {
-    box(-4.56, y, 17.4, r, h, r, c, c === light ? 'light' : 'metal', 0, rod);
+    box(-4.56, y, 17.4, r, h, r, c, finish, 0, rod);
   }
   return (t) => {
-    crest.rotation.y = t * 0.26;
+    // The source has a -15° parent yaw and a 24-second spin. Z is mirrored.
+    crest.rotation.y = Math.PI / 12 - (t * Math.PI) / 12;
   };
 }

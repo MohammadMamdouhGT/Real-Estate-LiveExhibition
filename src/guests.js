@@ -144,12 +144,13 @@ function visitor(source, p, i, groundShadow) {
   return { root, update };
 }
 
-export async function createGuests(scene, placements) {
+export async function createGuests(scene, placements, onProgress) {
   const loader = new GLTFLoader();
   const crowd = createCrowd(placements);
   const ids = [...new Set(crowd.people.map((p) => p.style))];
   const extra = ['guests/staff-male', 'guests/staff-female', 'players/adam', 'players/gentleman'];
   const models = {};
+  let done = 0;
   await Promise.all(
     ids.map(async (id) => {
       const file = id < 8 ? 'guests/' + id : extra[id - 8];
@@ -161,6 +162,7 @@ export async function createGuests(scene, placements) {
         node.material.envMapIntensity = 0.44;
         node.material.map.anisotropy = 4;
       });
+        onProgress?.(++done / ids.length);
     }),
   );
   const sh = { geo: new T.PlaneGeometry(1.54, 1.28).rotateX(-Math.PI / 2), mat: shadowMaterial() };
