@@ -32,7 +32,17 @@ export function asset(name) {
   if (/^\/media\/[a-f0-9]{64}$/.test(name)) return name;
   if (!/^[a-zA-Z0-9_./ -]+$/.test(name) || name.includes('..') || name.startsWith('/'))
     throw Error('Unrecognized asset');
-  return '/assets/' + name;
+  return './assets/' + name;
+}
+
+// Some static hosts serve .gz as an already decoded HTTP response.
+export async function modelBytes(name) {
+  const response = await fetch(asset(name));
+  if (!response.ok) throw Error('Missing model ' + name);
+  const file = await response.blob();
+  const [a, b] = new Uint8Array(await file.slice(0, 2).arrayBuffer());
+  if (a !== 31 || b !== 139) return file.arrayBuffer();
+  return new Response(file.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 }
 export function logoFor(img, site) {
   img.hidden = !site.logo;

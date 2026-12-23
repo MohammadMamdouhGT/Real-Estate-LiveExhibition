@@ -1,8 +1,7 @@
 import * as T from '../vendor/three.module.js';
-import { asset } from './asset.js';
+import { modelBytes } from './asset.js';
 export async function makeMiso(scene) {
-  const raw = await fetch(asset('miso.bin.gz'));
-  const buf = await new Response(raw.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  const buf = await modelBytes('miso.bin.gz');
   const view = new DataView(buf);
   const root = new T.Group(),
     parts = {};

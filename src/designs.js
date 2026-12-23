@@ -1,6 +1,6 @@
 import * as T from '../vendor/three.module.js';
 import { mergeGeometries } from '../vendor/BufferGeometryUtils.js';
-import { asset } from './asset.js';
+import { asset, modelBytes } from './asset.js';
 
 const names = [
   'Residential Towers',
@@ -61,17 +61,10 @@ function display(group, id, x, y, z, w, h, depth, map, metal) {
 }
 export async function loadDesigns() {
   const loader = new T.TextureLoader();
-  const [response, atlas] = await Promise.all([
-    fetch(asset('designs/series.bin.gz')),
+  const [buf, atlas] = await Promise.all([
+    modelBytes('designs/series.bin.gz'),
     loader.loadAsync(asset('designs/atlas.png')),
   ]);
-  if (!response.ok) throw Error('Missing local designs');
-  const raw = await response.blob(),
-    sig = new Uint8Array(await raw.slice(0, 2).arrayBuffer());
-  const buf =
-    sig[0] === 31 && sig[1] === 139
-      ? await new Response(raw.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
-      : await raw.arrayBuffer();
   const headerSize = new DataView(buf).getUint32(0, true);
   const { geometries, items } = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, headerSize)));
   const offset = 4 + Math.ceil(headerSize / 4) * 4;

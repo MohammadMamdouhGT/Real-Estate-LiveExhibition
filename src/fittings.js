@@ -1,9 +1,8 @@
 import * as T from '../vendor/three.module.js';
-import { asset } from './asset.js';
+import { modelBytes } from './asset.js';
 
 export async function loadKiosks() {
-  const r = await fetch(asset('booths/kiosks.bin.gz'));
-  const source = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json();
+  const source = JSON.parse(new TextDecoder().decode(await modelBytes('booths/kiosks.bin.gz')));
   const materials = {
     'Graphite anodised housing': new T.MeshStandardMaterial({
       color: 0x203344,

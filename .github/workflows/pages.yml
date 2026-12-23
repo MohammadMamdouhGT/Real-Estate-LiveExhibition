@@ -1,0 +1,72 @@
+name: Publish exhibition
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: exhibition-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run build:pages
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exhibition
+          path: _site/
+          retention-days: 1
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: gh-pages
+          path: published
+      - uses: actions/download-artifact@v4
+        with:
+          name: exhibition
+          path: site
+      - name: Update the Pages branch
+        run: |
+          test -s site/index.html
+          test -s site/app.js
+          test -s site/assets/catalogue.json
+          touch site/.nojekyll
+          rsync -a --delete --exclude='.git' site/ published/
+          cd published
+          git add -A
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Publish exhibition from ${GITHUB_SHA}"
+            git push origin HEAD:gh-pages
+          fi
+      # A push made with GITHUB_TOKEN does not itself start a Pages build.
+      - name: Request publication at the existing Pages URL
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

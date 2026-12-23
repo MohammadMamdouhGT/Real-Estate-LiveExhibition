@@ -4,26 +4,34 @@ const post = (path) =>
   fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
 
 export async function connect(tr) {
-  if (location.pathname === '/preview')
-    globalThis.__previewCatalogue = await (await fetch('/sample/catalogue.json')).json();
-  if (globalThis.__previewCatalogue) {
-    assignCatalogue(globalThis.__previewCatalogue);
-    $('check').hidden = true;
-    $('disconnect').hidden = location.protocol === 'file:';
-    $('disconnect').onclick = () => location.replace('/');
-    $('status').dataset.state = 'preview';
-    const render = () => {
-      $('status').querySelector('span').textContent = tr('Preview', 'معاينة');
-      $('disconnect').textContent = tr('Live sign-in', 'الدخول المباشر');
-      $('status').title = tr('Sample companies · Directory', 'شركات تجريبية · الدليل');
-      $('hallLabel').textContent = tr(
-        'OFFLINE PREVIEW   /   SAMPLE COMPANIES & PROJECTS',
-        'معاينة محلية   /   شركات ومشروعات تجريبية',
-      );
-    };
-    render();
-    return render;
+  // The Pages bundle is compiled without the server session code.
+  if (!__PAGES__ && !globalThis.__previewCatalogue && location.pathname !== '/preview')
+    return connectLive(tr);
+  let catalogue = __PAGES__ ? null : globalThis.__previewCatalogue;
+  if (!catalogue) {
+    const response = await fetch(__PAGES__ ? './assets/catalogue.json' : '/sample/catalogue.json');
+    if (!response.ok) throw Error('The sample catalogue is unavailable.');
+    catalogue = await response.json();
   }
+  assignCatalogue(catalogue);
+  $('check').hidden = true;
+  $('disconnect').hidden = __PAGES__ || location.protocol === 'file:';
+  if (!$('disconnect').hidden) $('disconnect').onclick = () => location.replace('/');
+  $('status').dataset.state = 'preview';
+  const render = () => {
+    $('status').querySelector('span').textContent = tr('Preview', 'معاينة');
+    if (!$('disconnect').hidden) $('disconnect').textContent = tr('Live sign-in', 'الدخول المباشر');
+    $('status').title = tr('Sample companies · Directory', 'شركات تجريبية · الدليل');
+    $('hallLabel').textContent = tr(
+      'TOUR PREVIEW   /   SAMPLE COMPANIES & PROJECTS',
+      'معاينة الجولة   /   شركات ومشروعات تجريبية',
+    );
+  };
+  render();
+  return render;
+}
+
+async function connectLive(tr) {
   const r = await fetch('/api/catalogue');
   if (!r.ok) {
     location.replace('/');

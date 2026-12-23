@@ -1,5 +1,15 @@
 # Gulf Terminal Live
 
+[Open the public exhibition](https://mohammadmamdouhgt.github.io/Real-Estate-LiveExhibition/)
+
+The public tour uses the sample catalogue in English and Arabic. Visitors can enter both halls and all 38 booths without signing in. Live company data remains available through the local server.
+
+## Publishing updates
+
+Each push to `main` runs [Publish exhibition](https://github.com/MohammadMamdouhGT/Real-Estate-LiveExhibition/actions/workflows/pages.yml). It tests the project, rebuilds the public tour from source, publishes the output to `gh-pages` and requests a Pages build. The public URL stays the same. Keep the Pages source set to `gh-pages` at the root. The branch holds generated files only.
+
+Edit the web source, assets or sample catalogue and push those changes to `main`. Local files and edits in the separate Unity project do not sync automatically. To check the static build locally, run `npm install` and `npm run build:pages`, then serve `_site/` with a local HTTP server. Keep tokens and private data out of the public repository.
+
 This is a separate browser walkthrough of the Dubai exhibition. The included build runs without Unity. It reads the production catalogue used by Real Estate Booths. The original project and the earlier walkthroughs are independent.
 
 ## Choose a tour

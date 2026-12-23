@@ -6,6 +6,7 @@
     "start": "node server/start.mjs",
     "preview": "node tools/preview.mjs",
     "build": "node tools/build.mjs",
+    "build:pages": "node tools/build.mjs --pages",
     "test": "node tools/check.mjs && node tools/interactions.mjs && node --test tools/*.test.mjs"
   },
   "devDependencies": {

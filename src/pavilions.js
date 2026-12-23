@@ -1,6 +1,6 @@
 import * as T from '../vendor/three.module.js';
 import { GLTFLoader } from '../vendor/GLTFLoader.js';
-import { asset } from './asset.js';
+import { asset, modelBytes } from './asset.js';
 
 const gallery = ['Marina', 'Aurelia', 'Meridian', 'Azure', 'Coastal', 'Forum'];
 const platformHeights = [0.22, 0.19, 0.15, 0.28, 0.29, 0.21];
@@ -34,14 +34,7 @@ function prepareMaterial(m) {
 }
 
 async function loadModel(id, index) {
-  const r = await fetch(asset('booths/' + id + '.glb.gz'));
-  if (!r.ok) throw new Error('Missing pavilion ' + id);
-  const file = await r.blob();
-  const signature = new Uint8Array(await file.slice(0, 2).arrayBuffer());
-  const raw =
-    signature[0] === 31 && signature[1] === 139
-      ? await new Response(file.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
-      : await file.arrayBuffer();
+  const raw = await modelBytes('booths/' + id + '.glb.gz');
   const { scene } = await new GLTFLoader().parseAsync(raw, '');
   scene.traverse((o) => {
     if (o.isMesh) {
