@@ -1,8 +1,0 @@
-node_modules/
-*.zip
-Gulf Terminal - Tour Preview.html
-.env
-.env.*
-*.log
-.DS_Store
-Thumbs.db
