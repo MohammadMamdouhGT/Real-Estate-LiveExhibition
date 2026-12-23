@@ -44,8 +44,11 @@ function letters(text, sub, color = '#f7dba1', bg = '#112632') {
     }
   });
 }
-export function buildHall(scene, models, kiosks) {
+export function buildHall(scene, models, kiosks, camera) {
   const floor = tileFloor(scene);
+  // The marble shader samples four textures. Let opaque furniture and booths
+  // fill their depth first so hidden floor fragments can be discarded early.
+  floor.renderOrder = 5;
   const batches = new Map(),
     o = new T.Object3D(),
     doors = [];
@@ -246,7 +249,7 @@ export function buildHall(scene, models, kiosks) {
       box(2.13 * side, 1.028, z, 0.065, 0.09, 0.065, brass, 'metal', 0, rod);
     }
   }
-  const arrival = makeArrival(scene, box, rod, label, panel, letters);
+  makeArrival(scene, box, rod, label, panel);
   createPalms(
     scene,
     [-1, 1].flatMap((s) =>
@@ -273,18 +276,22 @@ export function buildHall(scene, models, kiosks) {
     });
     scene.add(mesh);
   }
-  let time = 0;
+  const doorOpen = new Map();
   return {
     floor,
     hit: stands.hit,
-    animate(dt, p) {
-      arrival((time += dt));
-      floor.visible = p.z < 24 && p.z > -161 && p.y < 14;
-      stands.update(p);
+    animate(dt, p, visitor = p, onDoor) {
+      floor.visible = p.z < 37 && p.z > -176 && p.y < 14;
+      stands.update(p, camera);
       doors.forEach((door, i) => {
         const open =
-          (Math.abs(p.z - door.position.z) < 5 && Math.abs(p.x) < 5) ||
+          (Math.abs(visitor.z - door.position.z) < 5 && Math.abs(visitor.x) < 5) ||
           (Math.abs(door.position.z - 12) < 1 && gateBusy());
+        if (open !== doorOpen.get(door.position.z)) {
+          if (doorOpen.has(door.position.z) && Math.hypot(visitor.x, visitor.z - door.position.z) < 9)
+            onDoor?.(open);
+          doorOpen.set(door.position.z, open);
+        }
         door.position.x = T.MathUtils.lerp(
           door.position.x,
           (i % 2 ? 1 : -1) * (open ? 4.55 : 1.5),

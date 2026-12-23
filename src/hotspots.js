@@ -1,12 +1,14 @@
 import * as T from '../vendor/three.module.js';
+import { kioskLayout } from './kioskLayout.js';
 
 // Authored coordinates in the five GLBs, before normalization. Width, height
 // and depth follow the centre point. Each screen's Z sits just proud of its frame.
+// Exclude the original kiosk boxes. Their replacement controls have dedicated
+// targets and should never be obscured by a floating Projects badge.
 const original = {
   1: {
     model: [[-0.35, 1.16, 0.55, 2.45, 1.98, 1.49]],
     projects: [
-      [-3.1, 0.99, 2.44, 1.41, 1.61, 0.92],
       [4.15, 2.39, 0.31, 0.96, 2.46, 0.09],
       [4.72, 2.45, -1.7, 0.085, 1.66, 2.8],
       [5.02, 2.43, -1.56, 0.085, 1.73, 2.7],
@@ -16,16 +18,12 @@ const original = {
     model: [[0, 2.0, 0.55, 6.65, 3.73, 4.12]],
     projects: [
       [-5.1, 0.919, 4.43, 4.02, 1.59, 1.62],
-      [4.9, 1.17, 4.12, 0.92, 1.92, 0.47],
       [-3.7, 1.17, -0.76, 0.92, 1.92, 0.47],
     ],
   },
   3: {
     model: [[-1.35, 1.26, 0, 4.43, 2.23, 3.02]],
-    projects: [
-      [-4.5, 1.09, 3.12, 0.94, 1.91, 0.82],
-      [3.92, 1.03, 3.15, 3.08, 1.71, 1.46],
-    ],
+    projects: [[3.92, 1.03, 3.15, 3.08, 1.71, 1.46]],
   },
   4: {
     model: [
@@ -33,7 +31,6 @@ const original = {
       [-2.38, 1, -1.84, 2.43, 1.41, 1.37],
     ],
     projects: [
-      [-3.51, 1.04, 2.13, 0.81, 1.61, 0.51],
       [2.72, 1.01, 2.28, 2.77, 1.43, 1.1],
       [0.77, 0.985, 2.25, 0.43, 1.41, 0.4],
       [-3.67, 2.53, -3.03, 1.56, 1.82, 0.1],
@@ -49,7 +46,7 @@ const original = {
       1.48,
     ]),
     projects: [
-      ...[-4.16, -1.13, 1.91, 4.94].map((x) => [x, 0.95, 2.57, 0.99, 1.32, 0.66]),
+      ...[-1.13, 1.91, 4.94].map((x) => [x, 0.95, 2.57, 0.99, 1.32, 0.66]),
       [1.65, 2.66, -3.247, 1.45, 0.9, 0.05],
     ],
   },
@@ -163,7 +160,8 @@ export function createHotspots(scene, sites) {
     mesh.rotation.set(extra.pitch || 0, s.a, 0, 'YXZ');
     mesh.userData = { index: s.i, kind, target };
     mesh.updateMatrixWorld();
-    scene.add(mesh);
+    // These stationary proxies are picked directly. Keeping them outside
+    // the scene avoids visiting every invisible hit surface on every render.
     groups[s.i].push(mesh);
     hit.push(mesh);
   }
@@ -187,17 +185,15 @@ export function createHotspots(scene, sites) {
     }
     const d = s.display;
     register(s, 'screen', d, d.width, d.height, 0);
-    register(
-      s,
-      'screen',
-      { ...s.front(s.kioskFront + 0.109, s.kioskSide), y: s.deckY + 1.64 },
-      2.092,
-      1.177,
-      0,
-      0,
-      { kioskScreen: true, pitch: -0.139626 },
-    );
-    register(s, 'kiosk', { ...s.kiosk, y: s.deckY + 1.17 }, 2.29, 2.34, 0.18);
+    const { screen, button, frame } = kioskLayout(s);
+    register(s, 'screen', screen, screen.width, screen.height, 0, 0, {
+      kioskScreen: true, pitch: screen.pitch,
+    });
+    register(s, 'kiosk', button, button.width, button.height, 0, 0, {
+      startExploring: true, pitch: button.pitch,
+    });
+    register(s, 'kiosk', frame, frame.width, frame.height, frame.depth, 0, { pitch: frame.pitch });
+    register(s, 'kiosk', { ...s.kiosk, y: s.deckY + 0.34 }, 0.64, 0.68, 0.3);
     register(s, 'kiosk', { ...s.kiosk, y: s.deckY + 2.85 }, 1.3, 1.08, 0.47, 0, { sign: true });
     register(s, 'kiosk', { ...s.front(0.6, s.lanternSide), y: 4.57 }, 1.5, 1.86, 1.5, 0, { sign: true });
   }
@@ -307,8 +303,8 @@ export function createHotspots(scene, sites) {
     }
   }
 
-  // Physical signage belongs to the kiosk. A thin, nearer hit plane covers its
-  // moving poster only. Occlusion is checked on demand, never for every frame.
+  // The screen and button sit on separate planes in front of the kiosk frame.
+  // Occlusion is checked on demand, never for every frame.
   const occlusion = new T.Raycaster();
   function getHit(raycaster) {
     if (!live) return null;
@@ -324,8 +320,16 @@ export function createHotspots(scene, sites) {
     const front = (eye.x - s.x) * s.nx + (eye.z - s.z) * s.nz;
     if (current < 0 && front < -1.2 && kind !== 'kiosk') return null;
     occlusion.ray.copy(raycaster.ray);
-    // The space between miniature towers can reveal an active display.
-    // Don't let the coarse footprint intercept a click through that gap.
+    // Desk/miniature footprints may overlap a kiosk. Prefer a visible control
+    // over those coarse boxes, but respect an actual mesh blocking the view.
+    const kioskControl =
+      (kind === 'model' || kind === 'projects') &&
+      !badges.includes(first.object) &&
+      picks.find(({ object, distance }) => {
+        const t = object.userData.target;
+        return t.index === index && distance <= 16 && (t.startExploring || t.kioskScreen);
+      });
+    // The space between miniature towers can reveal a wall display, too.
     const screen =
       kind === 'model' &&
       raycaster.ray.direction.y > 0.16 &&
@@ -333,11 +337,12 @@ export function createHotspots(scene, sites) {
       picks.find(
         (p) => p.object.userData.kind === 'screen' && p.object.userData.index === index && p.distance <= 16,
       );
-    occlusion.far = Math.max(0, (screen || first).distance - 0.075);
+    const control = kioskControl || screen || first;
+    occlusion.far = Math.max(0, control.distance - 0.075);
     const blockers = occlusion.intersectObject(roots[index], true);
     const blocker = blockers.find(({ object }) => object.visible && !object.material.transparent);
     if (blocker && blocker.distance < first.distance - 0.075) return null;
-    return !blocker && screen ? screen : first;
+    return blocker ? first : control;
   }
   return { hit, targets, update, getHit };
 }

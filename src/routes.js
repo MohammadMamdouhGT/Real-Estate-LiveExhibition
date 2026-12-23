@@ -23,9 +23,24 @@ export function createRoutes(rects, padding = 0.36, graph = true) {
     block(2.5 - padding, 56, z - 0.5, z + 0.5);
   }
 
+  // The walking camera, Miso and crowd probe the same static floor dozens of
+  // times per frame. Include the far edge in the 8 m cell index so that
+  // contact still counts even when a wall ends exactly on a cell boundary.
+  const columns = 14, rows = 26;
+  const column = (x) => Math.floor((x + 56) / 8);
+  const row = (z) => Math.floor((z + 174) / 8);
+  const cells = graph ? null : Array.from({ length: columns * rows }, () => []);
+  if (cells) {
+    for (const wall of walls) {
+      const x0 = Math.max(0, column(wall.left)), x1 = Math.min(columns - 1, column(wall.right));
+      const z0 = Math.max(0, row(wall.back)), z1 = Math.min(rows - 1, row(wall.front));
+      for (let j = z0; j <= z1; j++) for (let i = x0; i <= x1; i++) cells[j * columns + i].push(wall);
+    }
+  }
   function canEnter(x, z) {
     if (!(Math.abs(x) <= 55 - padding && z >= -172.8 && z <= 32)) return false;
-    for (const b of walls) if (x >= b.left && x <= b.right && z >= b.back && z <= b.front) return false;
+    const nearby = cells ? cells[row(z) * columns + column(x)] : walls;
+    for (const b of nearby) if (x >= b.left && x <= b.right && z >= b.back && z <= b.front) return false;
     return true;
   }
 

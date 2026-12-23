@@ -1,5 +1,6 @@
 import * as T from '../vendor/three.module.js';
 import { modelBytes } from './asset.js';
+import { createMisoFlight } from './misoFlight.js';
 export async function makeMiso(scene) {
   const buf = await modelBytes('miso.bin.gz');
   const view = new DataView(buf);
@@ -56,19 +57,6 @@ export async function makeMiso(scene) {
   for (const [name, m] of Object.entries(parts)) (/Eye|Smile|Ear/.test(name) ? parts.Head : root).add(m);
   scene.add(root);
   root.visible = false;
-  return {
-    root,
-    update(t) {
-      parts.Head.rotation.y = Math.sin(t * 1.6) * 0.22;
-      parts.Head.rotation.z = 0.11 * Math.sin(t * 1.3);
-      parts.Paw_L.rotation.z = 0.5 + 0.52 * Math.sin(5 * t);
-      parts.Paw_R.rotation.z = -0.1 - 0.14 * Math.sin(4 * t);
-      parts.Eye_R.scale.y = parts.Eye_L.scale.y = Math.max(
-        0.08,
-        Math.min(1, Math.abs(Math.sin(t * 1.13)) * 16),
-      );
-      parts.Ear_R.rotation.z = -0.17 * Math.sin(3 * t);
-      parts.Tail.rotation.y = Math.sin(t * 3) * 0.48;
-    },
-  };
+  root.name = 'Miso';
+  return { root, update: createMisoFlight(root, parts) };
 }

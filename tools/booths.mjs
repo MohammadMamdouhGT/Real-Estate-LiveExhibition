@@ -190,6 +190,10 @@ async function processPavilion(id, number) {
       m = parent.clone().multiply(local),
       normal = new T.Matrix3().getNormalMatrix(m);
     for (const c of n.children || []) visit(c, m);
+    // The live bilingual button is rendered by displays.js. Exclude the
+    // original blank enamel/brass insert before batching by material, or it
+    // sits in front of the button and hides its text on several pavilions.
+    if (/^Start_Exploring_(?:Button|Label)(?:_\d+)?$/.test(n.name)) return;
     for (const prim of j.meshes[n.mesh]?.primitives || []) {
       const obj = authored(number, n.name);
       if (!obj) {

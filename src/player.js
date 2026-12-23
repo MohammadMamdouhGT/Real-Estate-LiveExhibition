@@ -1,6 +1,7 @@
 import * as T from '../vendor/three.module.js';
 import { GLTFLoader } from '../vendor/GLTFLoader.js';
 import { asset } from './asset.js';
+import { prepareVisitorTexture } from './visitorTexture.js';
 
 // The stable first card ID was retained when its visual changed to Delegate.
 export const roster = ['adam', 'khalid', 'youssef', 'salma', 'nour', 'mariam'].map((id, index) => ({
@@ -201,7 +202,7 @@ function fitPass(body, pass) {
   body.add(badge);
 }
 
-function avatar(person, gltf) {
+function avatar(person, gltf, gl) {
   const rig = gltf.scene;
   const mixer = new T.AnimationMixer(rig);
   const action = (name) => mixer.clipAction(T.AnimationClip.findByName(gltf.animations, name)).play();
@@ -215,7 +216,7 @@ function avatar(person, gltf) {
     mesh.frustumCulled = false;
     mesh.receiveShadow = true;
     mesh.castShadow = false;
-    mesh.material.map.anisotropy = 8;
+    prepareVisitorTexture(mesh.material.map, gl);
     mesh.material.envMapIntensity = 0.52;
     mesh.material.roughness = 0.78;
   });
@@ -258,7 +259,7 @@ function avatar(person, gltf) {
   return { rig, update };
 }
 
-export async function createPlayer(scene) {
+export async function createPlayer(scene, gl) {
   const root = new T.Group(),
     loader = new GLTFLoader(),
     models = new Map();
@@ -280,7 +281,7 @@ export async function createPlayer(scene) {
         if (!models.has(id)) {
           const pending = loader
             .loadAsync(asset('players/' + id + '.glb'))
-            .then((file) => avatar(person, file))
+            .then((file) => avatar(person, file, gl))
             .catch((e) => {
               models.delete(id);
               throw e;

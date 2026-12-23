@@ -2,6 +2,7 @@ import { installDisplays } from './fittings.js';
 import * as T from '../vendor/three.module.js';
 import { buildings, sites } from './sites.js';
 import { asset } from './asset.js';
+import { isCompact } from './quality.js';
 
 const night = 0x132932,
   ink = 0x0c191f,
@@ -77,29 +78,30 @@ function paint(ctx, s, pic) {
 // One shared texture and a single set of sign faces per hall. Give every face
 // its own outward-facing UVs so artwork reads correctly from all four aisles.
 function signsForHall(scene, hall, panel) {
-  const tex = panel(2048, 2560, () => {});
+  const scale = isCompact() ? 0.5 : 1;
+  const tex = panel(2048 * scale, 2560 * scale, (ctx) => ctx.scale(scale, scale));
   tex.anisotropy = 4;
   const ctx = tex.image.getContext('2d');
-  const pending = sites
-    .filter((s) => s.hall === hall)
-    .map((s) => {
-      paint(ctx, s, null);
-      if (!s.logo) return;
-      const img = new Image();
-      img.src = asset(s.logo);
-      return img.decode().then(
-        () => {
-          if (img.width && img.height) {
-            paint(ctx, s, img);
-            tex.needsUpdate = true;
-          }
-        },
-        () => {},
-      );
-    });
-  Promise.all(pending).then(() => {
-    tex.needsUpdate = true;
-  });
+  // Keep the placeholder labels usable while logos arrive. Coalesce completions
+  // so a burst of downloads doesn't upload the full atlas every frame.
+  let uploadPending = false;
+  for (const s of sites) {
+    if (s.hall !== hall) continue;
+    paint(ctx, s, null);
+    if (!s.logo) continue;
+    const img = new Image();
+    img.src = asset(s.logo);
+    img.decode().then(() => {
+      if (!img.width || !img.height) return;
+      paint(ctx, s, img);
+      if (uploadPending) return;
+      uploadPending = true;
+      setTimeout(() => {
+        tex.needsUpdate = true;
+        uploadPending = false;
+      }, 100);
+    }, () => {});
+  }
   const faces = [],
     uv = [],
     indices = [];
@@ -180,8 +182,8 @@ function distanceGeometry(mesh, cache) {
 export function buildStands(scene, models, box, label, panel, materials, kiosks) {
   const sections = [],
     hit = [],
-    lod = [],
     cache = new Map();
+  const frustum = new T.Frustum(), projection = new T.Matrix4();
   const signs = [null, signsForHall(scene, 1, panel), signsForHall(scene, 2, panel)];
   const hidden = new T.MeshBasicMaterial({ visible: false }),
     cube = new T.BoxGeometry();
@@ -198,15 +200,26 @@ export function buildStands(scene, models, box, label, panel, materials, kiosks)
     root.rotation.y = s.a;
     root.scale.set(sx, sy, sz);
     root.name = 'stand-' + s.i;
-    sections.push([root, s.hall]);
     const details = [];
     root.traverse((mesh) => {
       if (!mesh.isMesh) return;
       const far = distanceGeometry(mesh, cache);
       if (far) details.push({ mesh, near: mesh.geometry, far });
     });
-    if (details.length) lod.push({ x: s.rect.x, z: s.rect.z, details, low: false });
     scene.add(root);
+    // A fixed booth never changes transform. Bake its matrices once, including
+    // both model-detail levels. Bounds include the far mesh's rounded vertices.
+    root.updateWorldMatrix(true, true);
+    const bounds = new T.Box3().setFromObject(root);
+    for (const { mesh, far } of details) {
+      if (!far.boundingBox) far.computeBoundingBox();
+      bounds.union(far.boundingBox.clone().applyMatrix4(mesh.matrixWorld));
+    }
+    root.traverse((node) => {
+      node.matrixAutoUpdate = false;
+      node.matrixWorldAutoUpdate = false;
+    });
+    sections.push({ root, bounds, hall: s.hall, x: s.rect.x, z: s.rect.z, details, low: false });
     function part(side, y, front, w, height, d, color, kind = 'matte') {
       const q = s.front(front, side);
       box(q.x, y, q.z, w, height, d, color, kind, s.a);
@@ -264,18 +277,24 @@ export function buildStands(scene, models, box, label, panel, materials, kiosks)
   let first = true;
   return {
     hit,
-    update(p) {
-      // The centre divider is opaque except for its glass doors.
-      for (const [root, hall] of sections)
-        root.visible = first || (hall === 1 ? p.z > -87 : p.z < -57) || p.y > 13;
-      first = false;
-      for (const entry of lod) {
+    update(p, camera) {
+      if (camera) {
+        projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+        frustum.setFromProjectionMatrix(projection);
+      }
+      for (const entry of sections) {
+        // Submit all casters for the initial shadow bake. Then reject only
+        // whole booths outside the view or already behind the hall divider.
+        const inHall = (entry.hall === 1 ? p.z > -87 : p.z < -57) || p.y > 13;
+        entry.root.visible = first || (inHall && (!camera || frustum.intersectsBox(entry.bounds)));
+        if (!entry.root.visible || !entry.details.length) continue;
         const d = (entry.x - p.x) ** 2 + (entry.z - p.z) ** 2;
         const low = d > (entry.low ? 34 ** 2 : 38 ** 2);
         if (entry.low === low) continue;
         entry.low = low;
         for (const item of entry.details) item.mesh.geometry = low ? item.far : item.near;
       }
+      first = false;
     },
   };
 }

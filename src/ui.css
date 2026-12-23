@@ -149,6 +149,36 @@ nav {
   font-size: 15px;
   padding: 0 18px;
 }
+#pace {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 12px);
+  padding: 0 16px;
+  height: 44px;
+  gap: 7px;
+  color: white;
+  white-space: nowrap;
+  font-size: 13px;
+  border-radius: 24px;
+  background: var(--glass);
+  border: 1px solid #fff3;
+  backdrop-filter: blur(13px);
+}
+#pace svg {
+  color: var(--gold);
+  stroke-width: 2.1;
+}
+#pace:hover { border-color: var(--gold); }
+#pace[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--gold);
+}
+#pace[aria-pressed="true"] svg { color: inherit; }
+.focus #pace, .watching #pace { display: none; }
+@media (max-width: 545px), (max-height: 470px) {
+  #pace { padding: 0; width: 44px; }
+  #pace span { display: none; }
+}
 #bottom,
 #detail {
   bottom: calc(32px + env(safe-area-inset-bottom));
@@ -319,16 +349,6 @@ nav button:hover,
 [hidden] {
   display: none !important;
 }
-#credit {
-  color: white;
-  text-decoration: none;
-  text-shadow: 0 1px 4px #0009;
-  position: fixed;
-  bottom: 4px;
-  right: 10px;
-  font-size: 9px;
-  opacity: 0.85;
-}
 small {
   font-size: 12px;
   font-weight: 800;
@@ -454,30 +474,46 @@ video {
 }
 #load {
   display: grid;
-  place-content: center;
+  grid-template-rows: minmax(0, 1fr);
+  justify-items: center;
   z-index: 100;
-  padding: 18px;
+  overflow: hidden;
+  padding: max(5.5vh, calc(env(safe-area-inset-top, 0px) + 12px)) 18px
+    max(8vh, calc(env(safe-area-inset-bottom, 0px) + 16px));
+  background: #08192b;
+}
+/* Frame the Forum between the title and progress meter. */
+#load::before {
+  content: '';
+  position: absolute;
+  inset: -4% 0;
+  z-index: -1;
   background:
-    radial-gradient(ellipse at 50% 43%, #041c2ead 0%, #05172a6b 50%, #020c1eda 100%),
-    linear-gradient(180deg, #04132b99, #0928384f 55%, #031524a6),
-    #08192b url('./assets/skyline.jpg') center / cover;
+    linear-gradient(180deg, #020c1cf2, #061a30bc 27%, #06142235 46%, #06142221 60%, #031529cf 83%, #020c1cff),
+    url('./assets/exhibition-hall.jpg') center / cover no-repeat;
+}
+@media (orientation: portrait) {
+  #load::before { background-position: center, 22% center; }
 }
 #splash {
+  display: flex;
+  flex-direction: column;
   text-align: center;
   text-shadow: 0 2px 18px #031324cc;
   width: min(430px, 86vw);
 }
+#loadMeter { margin-top: auto; }
 #splash .exhibitionLogo {
-  width: clamp(88px, 16vh, 138px);
+  width: clamp(60px, 14vh, 124px);
   margin-inline: auto;
   box-shadow: 0 10px 56px #03133280, 0 0 48px #5cdff443;
 }
 #splash h1 {
-  font-size: clamp(24px, 7vw, 44px);
+  font-size: clamp(24px, min(7vw, 5.7vh), 44px);
   letter-spacing: -.035em;
   font-weight: 750;
   line-height: 1.2;
-  margin: clamp(10px, 2.5vh, 22px) 0 clamp(28px, 6vh, 56px);
+  margin: clamp(8px, 2vh, 18px) 0 10px;
 }
 #splash h1 span {
   display: block;
@@ -648,9 +684,6 @@ video {
     top: 65px;
     font-size: 12px;
     padding: 8px 13px;
-  }
-  #credit {
-    font-size: 8px;
   }
 }
 @media (max-width: 740px), (max-height: 470px) {

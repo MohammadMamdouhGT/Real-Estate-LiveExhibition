@@ -1,5 +1,6 @@
 import * as T from '../vendor/three.module.js';
 import { asset } from './asset.js';
+import { isCompact } from './quality.js';
 import layout from '../assets/boothDetails/placements.json' with { type: 'json' };
 
 // Width, height and front edge of the integrated headers in the five base
@@ -242,6 +243,7 @@ function header(root, s) {
 // Each group of six booths uses a single dynamic atlas for both printed faces,
 // the name, the logo and the optional offer ticket.
 export function addBoothDetails(scene, sites, tr) {
+  const scale = isCompact() ? 0.5 : 1;
   const trim = new T.MeshStandardMaterial({ roughness: 0.38, metalness: 0.43 });
   const boxes = new T.InstancedMesh(new T.BoxGeometry(), trim, sites.length * 17);
   boxes.name = 'Roll-up frames and illuminated sign housings';
@@ -276,11 +278,14 @@ export function addBoothDetails(scene, sites, tr) {
   for (let first = 0; first < sites.length; first += 6) {
     const list = sites.slice(first, first + 6),
       canvas = document.createElement('canvas');
-    canvas.width = cellW * 3;
-    canvas.height = cellH * Math.ceil(list.length / 3);
+    // Keep layout and UVs in the original design coordinates at both resolutions.
+    const atlasW = cellW * 3, atlasH = cellH * Math.ceil(list.length / 3);
+    canvas.width = atlasW * scale;
+    canvas.height = atlasH * scale;
     const atlas = canvas.getContext('2d'),
       map = new T.CanvasTexture(canvas),
       faces = emptyFaces();
+    atlas.scale(scale, scale);
     map.colorSpace = T.SRGBColorSpace;
     map.anisotropy = 8;
     const mat = new T.MeshBasicMaterial({ map, toneMapped: false, alphaTest: 0.5 });
@@ -291,10 +296,10 @@ export function addBoothDetails(scene, sites, tr) {
         y = Math.floor(i / 3) * cellH,
         loc = layout[s.n - 1];
       const uv = ([u, v, w, h]) => [
-        (x + u + 0.5) / canvas.width,
-        1 - (y + v + h - 0.5) / canvas.height,
-        (w - 1) / canvas.width,
-        (h - 1) / canvas.height,
+        (x + u + 0.5) / atlasW,
+        1 - (y + v + h - 0.5) / atlasH,
+        (w - 1) / atlasW,
+        (h - 1) / atlasH,
       ];
       const stand = scene.getObjectByName('stand-' + s.i);
       stand.updateWorldMatrix(true, true);
@@ -372,42 +377,59 @@ export function addBoothDetails(scene, sites, tr) {
   boxes.count = count;
   scene.add(boxes);
   redraw();
-  const request = (path, done) => {
-    const img = new Image();
-    img.src = asset(path);
-    img
-      .decode()
-      .then(() => {
-        if (img.naturalWidth && img.naturalHeight) done(img);
-      })
-      .catch(() => {});
-  };
-  for (const [idx, file] of ['Property_Poster.png', 'Company_Poster.png'].entries())
-    request('boothDetails/' + file, (img) => {
-      prints[idx] = img;
-      redraw();
+  async function request(path) {
+    try {
+      const img = new Image();
+      img.src = asset(path);
+      await img.decode();
+      if (img.naturalWidth && img.naturalHeight) return img;
+    } catch { /* Keep the existing fallback sign if the media is unavailable. */ }
+  }
+  const pendingRows = new Set();
+  Promise.all(['Property_Poster.png', 'Company_Poster.png'].map((file) => request('boothDetails/' + file)))
+    .then((images) => {
+      prints.push(...images);
+      for (const row of rows) pendingRows.add(row);
     });
   // Request only nearby branding and retain a compact thumbnail instead of
   // keeping every full-size API image alive for the duration of a visit.
+  const thumbs = new Map(), jobs = [];
+  let inFlight = 0;
   function thumbnail(row, key, path) {
     if (!path) return;
-    request(path, (img) => {
-      const ratio = Math.min(1, 480 / Math.max(img.width, img.height));
-      const c = document.createElement('canvas');
+    if (!thumbs.has(path)) {
+      thumbs.set(path, new Promise((resolve) => jobs.push({ path, resolve })));
+    }
+    thumbs.get(path).then((image) => {
+      if (!image) return;
+      row[key] = image;
+      pendingRows.add(row);
+    });
+  }
+  async function decode({ path, resolve }) {
+    inFlight++;
+    let c;
+    try {
+      const img = await request(path);
+      if (!img) return;
+      const ratio = Math.min(1, (480 * scale) / Math.max(img.width, img.height));
+      c = document.createElement('canvas');
       c.width = Math.max(1, Math.round(img.width * ratio));
       c.height = Math.max(1, Math.round(img.height * ratio));
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      row[key] = c;
-      drawCell(row, tr, prints);
-    });
+    } catch {
+      c = null;
+    } finally {
+      inFlight--;
+      resolve(c);
+    }
   }
-  let clock = 0,
-    lastUpload = -1;
+  let clock = 0, lastUpload = -1, nextBatch = 0;
   return (dt, camera) => {
     clock += dt;
     if (lang !== tr('en', 'ar')) {
       lang = tr('en', 'ar');
-      redraw();
+      for (const row of rows) pendingRows.add(row);
     }
     for (const row of rows) {
       if (row.requested) continue;
@@ -416,13 +438,26 @@ export function addBoothDetails(scene, sites, tr) {
       thumbnail(row, 'logo', row.s.logo);
       thumbnail(row, 'cover', row.s.projects[0]?.cover);
     }
-    if (clock - lastUpload > 0.16) {
-      lastUpload = clock;
-      for (const b of batches)
+    // A hall transfer can reveal dozens of logos at once. Share identical
+    // images and pace decoding, canvas text and large texture uploads.
+    while (jobs.length && inFlight < (scale < 1 ? 2 : 4)) decode(jobs.shift());
+    let painted = 0;
+    for (const row of pendingRows) {
+      drawCell(row, tr, prints);
+      pendingRows.delete(row);
+      if (++painted === 3) break;
+    }
+    if (clock - lastUpload >= 0.045) {
+      for (let i = 0; i < batches.length; i++) {
+        const b = batches[nextBatch];
+        nextBatch = (nextBatch + 1) % batches.length;
         if (b.dirty) {
           b.map.needsUpdate = true;
           b.dirty = false;
+          lastUpload = clock;
+          break;
         }
+      }
     }
     const pulse = 0.5 - 0.5 * Math.cos((clock * 2 * Math.PI) / 1.5),
       dy = 0.25 * unit * Math.sin(clock * 2 * Math.PI * 0.65);

@@ -146,8 +146,20 @@ export function createCrowd(placements, random = Math.random) {
   }
   const halls = [1, 2].map((hall) => roamingHall(hall, people, random));
   for (const hall of halls) people.push(...hall.walkers);
+  // A manual step or camera probe may start inside a personal space after
+  // fast travel. Always allow it to move out, never further into the person.
+  function canPass(oldX, oldZ, x, z, radius = 0.6) {
+    for (const person of people) {
+      const dx = x - person.x, dz = z - person.z;
+      if (Math.abs(dx) >= radius || Math.abs(dz) >= radius) continue;
+      const gap = dx * dx + dz * dz;
+      if (gap < radius * radius && gap < (oldX - person.x) ** 2 + (oldZ - person.z) ** 2) return false;
+    }
+    return true;
+  }
   return {
     people,
+    canPass,
     advance(dt, player) {
       // Split long steps for consistent steering on slow machines.
       for (const h of halls) {
@@ -217,7 +229,9 @@ function roamingHall(hall, guests, random) {
     const arriving = i < arrivals;
     let start;
     if (arriving) {
-      start = { x: (i % 2 ? -1 : 1) * (0.5 + random() * 0.85), z: 13.4 + 1.54 * i + random() * 0.32 };
+      // The flight ends at z=22. Keep the landing and camera approach clear,
+      // with alternating arrivals already walking ahead towards Gate 1.
+      start = { x: (i % 2 ? -1 : 1) * (0.94 + random() * 0.59), z: 12.36 + 0.61 * i + random() * 0.22 };
     } else {
       let n = starts.findIndex(
         (p) =>
@@ -329,7 +343,7 @@ function roamingHall(hall, guests, random) {
       if (along < 1.35) pace = Math.min(pace, 1 - 0.7 * weight);
     }
     for (const q of walkers) if (q !== p) reserve(q, p.style === q.style ? 1.65 : 1.02);
-    if (player && !p.pass) reserve(player, 1.32);
+    if (player && !p.pass) reserve(player, 1.45);
     if (p.pass && player && Math.abs(player.x - p.x) < 1.03 && player.z + 0.97 > p.z) {
       avoid = 0;
     }

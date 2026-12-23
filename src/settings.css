@@ -1,0 +1,213 @@
+/* The toolbar leaves a separate landing area for both thumbs. */
+html, body { overscroll-behavior: none; }
+body {
+  --edge: max(clamp(18px, 3.2vw, 58px), calc(env(safe-area-inset-left, 0px) + 6px),
+    calc(env(safe-area-inset-right, 0px) + 6px));
+  -webkit-user-select: none;
+}
+#actions { gap: 7px; }
+#actions #character { position: relative; }
+#actions #character .swap {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  padding: 2px;
+  top: -2px;
+  inset-inline-start: 29px;
+  border: 1px solid #152934;
+  background: var(--gold);
+  color: var(--ink);
+  stroke-width: 1.9;
+  border-radius: 50%;
+}
+#currentPortrait[hidden] + .swap { display: none; }
+#actions #sound[aria-pressed=true], #chooseVisitor #visitSound[aria-pressed=true] {
+  color: #76e3dd;
+  border-color: #72e4dd94;
+}
+#chooseVisitor #visitSound { flex: none; width: 38px; padding: 0; }
+#skip { bottom: calc(25px + env(safe-area-inset-bottom, 0px)); }
+/* Keep the source of the WebGL video texture in the inline layout on iOS. */
+#player:not(.large) #kioskVideo {
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  left: 50%;
+  top: 50%;
+  width: 2px;
+  height: 2px;
+  opacity: .01;
+}
+#player .playerBar { max-width: calc(100vw - 2 * var(--edge)); }
+#tourSettings[open], #chooseVisitor[open], #directory[open], #floorMap[open] {
+  max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 18px);
+  top: env(safe-area-inset-top, 0px);
+  bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (min-width: 941px) and (min-height: 541px) {
+  [dir=rtl] #bottom #radar { margin-inline-start: auto; }
+}
+#tourSettings {
+  width: min(458px, 94vw);
+  padding: clamp(18px, 4vw, 28px);
+  background: linear-gradient(155deg, #183749, #0b1e2e 60%);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+#tourSettings .close { top: 16px; inset-inline: auto 16px; }
+#tourSettings h2 { margin: 0 0 20px; font-size: 26px; line-height: 1.35; }
+.settingsTabs, .settingChoice, .mixRow { display: flex; align-items: center; gap: 10px; }
+.settingsTabs {
+  background: #05152294;
+  padding: 5px;
+  border-radius: 99px;
+  margin-bottom: 12px;
+}
+.settingsTabs button { border-radius: inherit; height: 42px; flex: 1; }
+.settingsTabs button[aria-pressed=true] { color: var(--ink); background: var(--gold); }
+.settingsTabs svg { width: 19px; }
+.settingChoice, .mixRow {
+  justify-content: space-between;
+  min-height: 50px;
+  font-size: 14px;
+  border-bottom: 1px solid #fff1;
+}
+.mixRow { display: grid; grid-template-columns: 32% 1fr 43px; }
+.mixRow output { color: var(--gold); text-align: end; font-variant-numeric: tabular-nums; }
+.mixRow input {
+  min-width: 0;
+  width: 100%;
+  height: 36px;
+  margin: 0;
+  cursor: pointer;
+  touch-action: none;
+  accent-color: #78dfd8;
+}
+.settingChoice input {
+  appearance: none;
+  width: 43px;
+  height: 25px;
+  flex: none;
+  margin: 0;
+  padding: 3px;
+  border-radius: 30px;
+  background: #526671;
+  cursor: pointer;
+}
+.settingChoice input:before {
+  content: '';
+  display: block;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: white;
+  transition: margin-inline-start .16s;
+}
+.settingChoice input:checked { background: #19847f; }
+.settingChoice input:checked:before { margin-inline-start: 18px; }
+#languageChoice { padding: 8px 14px; border-radius: 26px; background: #ffffff16; color: var(--gold); }
+#settingsHint, .mapCredit { color: #c0d5df; font-size: 13px; line-height: 1.65; }
+#settingsHint { margin: 17px 0; }
+.mapCredit a { color: #9de6f1; display: inline-block; margin-inline: 4px; }
+
+/* Transparent balloon and a distinct return control when Miso is airborne. */
+body #miso {
+  position: fixed;
+  width: 76px;
+  height: 76px;
+  margin: 0;
+  bottom: calc(54px + env(safe-area-inset-bottom, 0px));
+  right: var(--edge);
+  border: 1px solid #b9f7ffcb;
+  background: radial-gradient(circle at 38% 30%, #eaffff26 0%, #60d9ff0d 48%, #42bce844 76%, #c2f8ff7a 99%);
+  box-shadow: inset 1px 2px 6px #ffffff9c, inset -4px -5px 11px #6febff6b, 0 8px 20px #00172645;
+  animation: balloonFloat 3.6s ease-in-out infinite;
+}
+#miso:before, #miso:after { content: ''; position: absolute; pointer-events: none; }
+#miso:before {
+  inset: 4%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse 18% 7% at 47% 9%, #fff9 10%, transparent 100%),
+    radial-gradient(circle at 23% 22%, #fffc 2%, transparent 5%);
+  transform: rotate(-24deg);
+  border-bottom: 2px solid #87eeff8c;
+}
+#miso:after { inset: -2px; border-radius: 50%; border: 2px solid #c3faff; opacity: 0; }
+#miso i { width: 92%; height: 92%; filter: drop-shadow(0 2px 3px #10253b7a); }
+#miso span { bottom: -17px; font-size: 11px; padding: 3px 11px; }
+body #miso.on { background: #112736b8; border-color: var(--gold); animation: none; }
+#miso.on i, #miso:not(.on) svg { display: none; }
+body #miso.on:after { animation: balloonPop .38s ease-out; }
+#miso svg { height: 48%; width: 48%; color: var(--gold); }
+body:is(.film,.focus,.clean,.watching) #miso { display: none; }
+body.indoors #miso { bottom: calc(133px + env(safe-area-inset-bottom, 0px)); }
+@keyframes balloonFloat { 0%,100% { transform: translateY(3px); } 50% { transform: translateY(-4px); } }
+@keyframes balloonPop { from { opacity: .95; } to { transform: scale(1.55); opacity: 0; } }
+
+@media (max-width: 1490px) {
+  #actions #character { width: 44px; padding: 0; }
+  #character span, #status span { display: none; }
+  #actions #status { width: 36px; height: 36px; padding: 0; }
+}
+@media (max-width: 1240px), (max-height: 540px) {
+  #halls { top: calc(100% + 10px); }
+  #guide, #stopGuide, #update { top: calc(142px + env(safe-area-inset-top, 0px)); }
+  #actions #status[data-state='preview'] { display: none; }
+}
+@media (max-width: 1000px), (max-height: 570px) {
+  #actions { gap: 5px; }
+  #actions #character, #actions button { width: 40px; height: 40px; }
+  #actions #character .swap { inset-inline-start: 25px; }
+  #guide, #stopGuide, #update { top: calc(116px + env(safe-area-inset-top, 0px)); }
+  body #miso { width: 62px; height: 62px; bottom: calc(41px + env(safe-area-inset-bottom, 0px)); }
+  body.indoors #miso { bottom: calc(161px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 780px), (max-height: 540px) {
+  #home span, #actions #status, #actions #lang { display: none; }
+  #pace { width: 42px; height: 42px; padding: 0; }
+  #pace span { display: none; }
+  #bottom #mainbar { left: 50%; transform: translateX(-50%); }
+  #mainbar nav button { width: 44px; height: 42px; }
+  #mainbar nav span { display: none; }
+  #query { font-size: 16px; }
+  #guide, #stopGuide { max-width: 82vw; }
+  #tourSettings .mixRow { font-size: 13px; }
+}
+@media (max-width: 480px) {
+  body #miso { bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
+  body.indoors #miso { bottom: calc(183px + env(safe-area-inset-bottom, 0px)); }
+  #actions #character, #actions button { height: 44px; width: 44px; }
+  #actions { gap: 4px; }
+  #actions #character .swap { inset-inline-start: 28px; }
+  #actions svg { width: 20px; }
+  #chooseVisitor #visitBrand { display: none; }
+  #chooseVisitor .visitHead .exhibitionLogo { margin-inline-end: auto; }
+  #guide, #stopGuide, #update { top: calc(124px + env(safe-area-inset-top, 0px)); }
+  .indoors #boothChip { margin-inline: 0; margin-left: 72px; max-width: calc(100vw - 118px); }
+  [dir='rtl'] .indoors #boothChip { margin-left: 72px; }
+  #inside { bottom: calc(15px + env(safe-area-inset-bottom, 0px)); }
+  .indoors #halls #insideBrowse { display: none; }
+}
+@media (max-width: 365px) {
+  #actions #character, #actions button { width: 39px; height: 39px; }
+  #actions #character .swap { inset-inline-start: 24px; }
+  #halls button { padding-inline: 9px; }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #inside { left: calc(var(--edge) + 82px); bottom: calc(13px + env(safe-area-inset-bottom, 0px)); }
+  body.indoors #miso { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+  #guide, #stopGuide { max-width: 50vw; font-size: 12px; }
+  #halls button { min-height: 30px; }
+  #insideActions { min-width: 0; }
+  #boothChip { min-width: 0; }
+  #insideActions button { padding: 7px; }
+  #insideActions button span { font-size: 11px; }
+  dialog:not(#floorMap) { max-width: calc(100vw - 2 * var(--edge)); }
+}
+@media (max-height: 380px) and (orientation: landscape) {
+  body #miso { width: 52px; height: 52px; }
+  #guide, #stopGuide { top: calc(110px + env(safe-area-inset-top, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body #miso, body #miso.on:after { animation: none; }
+}

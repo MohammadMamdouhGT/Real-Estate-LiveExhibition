@@ -1,4 +1,5 @@
 import * as T from '../vendor/three.module.js';
+import { isCompact, renderScale } from './quality.js';
 import { RoomEnvironment } from '../vendor/RoomEnvironment.js';
 import parts from './modelParts.json' with { type: 'json' };
 
@@ -38,6 +39,7 @@ function extract(root, spans) {
 // A render-target texture from the hall cannot be sampled by the viewer's
 // separate WebGL context. Create its own reflection probe only on first use.
 export function modelView(container, models, environment) {
+  const compact = isCompact();
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(34, 1, 0.01, 90);
   const stage = new T.Group(),
@@ -196,7 +198,7 @@ export function modelView(container, models, environment) {
     container.append(strip);
   }
   function initialize() {
-    renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+    renderer = new T.WebGLRenderer({ antialias: !compact, alpha: true });
     renderer.setClearColor(0x000000, 0);
     renderer.toneMapping = T.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.04;
@@ -217,7 +219,7 @@ export function modelView(container, models, environment) {
     sun.castShadow = true;
     Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4.75, bottom: -3, near: 0.2, far: 18 });
     sun.shadow.camera.updateProjectionMatrix();
-    sun.shadow.mapSize.set(1536, 1536);
+    sun.shadow.mapSize.setScalar(compact ? 768 : 1536);
     sun.shadow.normalBias = 0.004;
     sun.shadow.bias = -0.00015;
     const rim = new T.DirectionalLight(0xafddff, 1.65);
@@ -315,8 +317,8 @@ export function modelView(container, models, environment) {
       width = w;
       height = h;
       camera.aspect = w / h;
-      renderer.setPixelRatio(Math.min(2, devicePixelRatio, Math.sqrt(1800000 / (w * h))));
-      renderer.setSize(w, h, false);
+      renderer.setDrawingBufferSize(w, h, compact ? renderScale(w, h, devicePixelRatio, true, true)
+        : Math.min(2, devicePixelRatio, Math.sqrt(1800000 / (w * h))));
       dirty = true;
     }
     const now = performance.now();

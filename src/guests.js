@@ -3,6 +3,7 @@ import { GLTFLoader } from '../vendor/GLTFLoader.js';
 import { clone } from '../vendor/SkeletonUtils.js';
 import { asset } from './asset.js';
 import { createCrowd } from './crowd.js';
+import { isCompact } from './quality.js';
 
 const sizes = [1.83, 1.8, 1.69, 1.66, 1.78, 1.7, 1.855, 1.72, 1.82, 1.7, 1.78, 1.73];
 // Average planted-foot translation sampled from the original Walking clips, in m/s.
@@ -46,18 +47,31 @@ function shoeProbes(mesh) {
 }
 const feet = new WeakMap();
 const heights = new WeakMap();
+
+// Three asks for a bone palette on every draw. With detached binding, a
+// visitor can move around the hall without changing that palette until the
+// next sampled pose. Skip the redundant matrix multiplies and texture upload.
+class VisitorSkeleton extends T.Skeleton {
+  poseChanged = true;
+  update() {
+    if (!this.poseChanged) return;
+    super.update();
+    this.poseChanged = false;
+  }
+}
+
 function visitor(source, p, i, groundShadow) {
   const root = new T.Group(),
     rig = clone(source.scene);
-  root.add(rig);
   root.name = p.staff ? 'Receptionist ' + p.staff.number : 'Visitor ' + (i + 1);
   root.userData.walking = !!p.walk;
   let body;
   rig.traverse((m) => {
     if (m.isSkinnedMesh) {
       body = m;
-      m.frustumCulled = true;
-      m.boundingSphere = new T.Sphere(new T.Vector3(0, 0.92, 0), 1.36);
+      // The GLB armatures are scaled by 0.01. A mesh-local fixed sphere
+      // can shrink to centimetres at the feet and clip a visible torso.
+      m.frustumCulled = false;
       m.castShadow = false;
       m.receiveShadow = true;
     }
@@ -73,7 +87,7 @@ function visitor(source, p, i, groundShadow) {
   const idle = idleClip && mixer.clipAction(idleClip).setEffectiveWeight(0).play();
   const offset = (i * 0.618 + 0.19) % 1;
   mixer.setTime(0);
-  root.updateMatrixWorld(true);
+  rig.updateMatrixWorld(true);
   const hips = rig.getObjectByName('Hips');
   hips.getWorldPosition(hip);
   // The chat clip was captured off-centre. Keep only the actor's live sway.
@@ -88,6 +102,17 @@ function visitor(source, p, i, groundShadow) {
   }
   const scale = (p.height || sizes[p.style] || 1.75) / heights.get(clip);
   root.scale.setScalar(scale);
+  // These GLBs have one skin, bound at identity. Keep bones in rig space
+  // so the renderer moves the mesh without traversing the full armature a
+  // second time, including for visitors behind the camera. The mixer owns
+  // the rig and the skin continues to use the exact same bones and material.
+  body.bindMode = T.DetachedBindMode;
+  body.skeleton = new VisitorSkeleton(body.skeleton.bones, body.skeleton.boneInverses);
+  // Sorting needs a centre even when frustumCulled is off. Avoid skinning
+  // every vertex to obtain it the first time each person comes into view.
+  body.boundingSphere = new T.Sphere(new T.Vector3(0, 0.95, 0), 1.72);
+  root.add(body);
+  body.updateMatrixWorld(true);
   action.time = offset * clip.duration;
   if (idle) idle.time = offset * idleClip.duration;
   const sh = new T.Mesh(groundShadow.geo, groundShadow.mat);
@@ -97,6 +122,7 @@ function visitor(source, p, i, groundShadow) {
     gap = 0,
     travelled = 0,
     greeting = false,
+    onScreen = false,
     blend = 1;
   function update(dt, time, player, view) {
     const r2 = player ? (p.x - player.x) ** 2 + (p.z - player.z) ** 2 : 4;
@@ -118,8 +144,16 @@ function visitor(source, p, i, groundShadow) {
     gap += dt;
     travelled += p.travel || 0;
     if (view) view.body.center.set(p.x, root.position.y + 0.95, p.z);
-    root.visible = r2 > 0.24 && r2 < 33 * 33 && (!view || view.frustum.intersectsSphere(view.body));
-    if (!root.visible || (gap < (r2 > 24 * 24 ? 0.12 : r2 > 15 * 15 ? 0.06 : 0.019) && dt !== 0)) return;
+    // Keep the entire silhouette drawn regardless of distance and proximity.
+    // Only pose evaluation is staggered in distant rows, never movement.
+    const entering = !onScreen;
+    root.visible = onScreen = !view || view.frustum.intersectsSphere(view.body);
+    if (!onScreen) return;
+    const interval = r2 > 45 * 45 ? 0.18 : r2 > 24 * 24 ? 0.09 : r2 > 15 * 15 ? 0.055 : 0;
+    // Spread distant poses over frames instead of updating a whole row at
+    // once. A newly visible visitor always catches up immediately.
+    if (!entering && interval && dt !== 0 &&
+        Math.floor(time / interval + offset) === Math.floor((time - gap) / interval + offset)) return;
     if (p.walk) {
       // Use distance actually covered, so foot motion follows avoidance and braking.
       action.timeScale = travelled / Math.max(0.00001, gap * strides[p.style] * scale);
@@ -132,27 +166,30 @@ function visitor(source, p, i, groundShadow) {
     } else action.timeScale = 0.83 + 0.26 * offset;
     mixer.update(gap);
     travelled = gap = 0;
-    root.updateMatrixWorld(true);
+    rig.updateMatrixWorld(true);
+    body.skeleton.poseChanged = true;
     let low = Infinity;
     for (let idx of probes) {
-      body.getVertexPosition(idx, foot).applyMatrix4(body.matrixWorld);
+      body.getVertexPosition(idx, foot);
       low = Math.min(low, foot.y);
     }
-    if (Number.isFinite(low)) rig.position.y += (root.position.y + 0.002 - low) / scale;
+    if (Number.isFinite(low)) body.position.y = 0.002 / scale - low;
   }
   update(0, 0, null);
   return { root, update };
 }
 
-export async function createGuests(scene, placements, onProgress) {
-  const loader = new GLTFLoader();
+export async function createGuests(scene, placements, onProgress, loader = new GLTFLoader()) {
   const crowd = createCrowd(placements);
   const ids = [...new Set(crowd.people.map((p) => p.style))];
   const extra = ['guests/staff-male', 'guests/staff-female', 'players/adam', 'players/gentleman'];
   const models = {};
-  let done = 0;
-  await Promise.all(
-    ids.map(async (id) => {
+  let next = 0, done = 0;
+  // Limit simultaneous GLB parses and full-resolution texture decodes. Start
+  // another request as soon as one finishes, even if an earlier one is slow.
+  async function loadModels() {
+    while (next < ids.length) {
+      const id = ids[next++];
       const file = id < 8 ? 'guests/' + id : extra[id - 8];
       models[id] = await loader.loadAsync(asset(file + '.glb'));
       models[id].scene.traverse((node) => {
@@ -160,17 +197,28 @@ export async function createGuests(scene, placements, onProgress) {
         node.material.roughness = 0.83;
         node.material.metalness = 0;
         node.material.envMapIntensity = 0.44;
-        node.material.map.anisotropy = 4;
       });
-        onProgress?.(++done / ids.length);
-    }),
-  );
+      onProgress?.(0.8 * (++done / ids.length));
+    }
+  }
+  await Promise.all(Array.from({ length: isCompact() ? 3 : 6 }, loadModels));
   const sh = { geo: new T.PlaneGeometry(1.54, 1.28).rotateX(-Math.PI / 2), mat: shadowMaterial() };
-  const people = crowd.people.map((p, i) => visitor(models[p.style], p, i, sh));
+  // Building all the animation mixers at once can stall the loading UI.
+  const people = [];
+  let deadline = performance.now() + 9;
+  for (const p of crowd.people) {
+    people.push(visitor(models[p.style], p, people.length, sh));
+    if (performance.now() >= deadline && globalThis.document?.hidden === false) {
+      onProgress?.(0.8 + 0.2 * people.length / crowd.people.length);
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      deadline = performance.now() + 9;
+    }
+  }
   for (const person of people) scene.add(person.root);
+  onProgress?.(1);
   const view = { frustum: new T.Frustum(), body: new T.Sphere(new T.Vector3(), 1.72) };
   const matrix = new T.Matrix4();
-  return (dt, t, player, camera) => {
+  function animateGuests(dt, t, player, camera) {
     crowd.advance(dt, player);
     if (camera) {
       camera.updateMatrixWorld();
@@ -178,5 +226,7 @@ export async function createGuests(scene, placements, onProgress) {
       view.frustum.setFromProjectionMatrix(matrix);
     }
     for (const person of people) person.update(dt, t, player, camera ? view : null);
-  };
+  }
+  animateGuests.canPass = crowd.canPass;
+  return animateGuests;
 }

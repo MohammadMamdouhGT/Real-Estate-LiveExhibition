@@ -2,6 +2,11 @@
 <html lang="en">
 <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"/>
 <title>Live Real Estate Exhibition</title>
+<meta name="theme-color" content="#0b1924">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Live Real Estate Exhibition">
 <link rel="icon" type="image/png" href="./assets/exhibition.png">
 <link rel="apple-touch-icon" href="./assets/exhibition.png">
 <style>/*css*/
@@ -9,6 +14,9 @@
 <body>
 <svg style="position:absolute" width="0" height="0"><defs>
 <symbol id="glass" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.3"/><path d="M10 2h4l.6 2.5 1.8.8 2.3-1.2 2.7 2.8-1.3 2.3.7 1.6 2.2.6v3.2l-2.6.6-.8 1.6 1.1 2-2.8 2.5-2.2-1.2-1.6.6-.6 2h-3l-.7-2.2-1.6-.7-2.1 1.1-2.6-2.7 1.2-2.2-.8-1.7-2.1-.6v-3.5l2.3-.7.7-1.6-1-2 2.6-2.6 2.2 1.1 1.4-.6Z"/></symbol>
+<symbol id="mix" viewBox="0 0 24 24"><path d="M5 3v9m0 5v4m7-18v4m0 5v9m7-18v10m0 5v3"/><circle cx="5" cy="14.5" r="2.5"/><circle cx="12" cy="9.5" r="2.5"/><circle cx="19" cy="15.5" r="2.5"/></symbol>
+<symbol id="switchVisitor" viewBox="0 0 24 24"><circle cx="9" cy="7.5" r="4"/><path d="M1.7 20v-1a7.3 5 0 0 1 10.8-4.5M15 11h7l-2.4-2.4M22 18h-7l2.4 2.4"/></symbol>
 <symbol id="flight" viewBox="0 0 24 24"><path d="m3 10 18-7-7 18-3-8-8-3zm8 3L21 3"/></symbol>
 <symbol id="music" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
 <symbol id="muted" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5zM16 10l5 5m0-5-5 5"/></symbol>
@@ -26,9 +34,19 @@
 <div id="stage"></div><div id="gradient"></div>
 <header>
 <button id="home" title="Hall 1"><i class="exhibitionLogo" aria-hidden="true"></i><span>Live Real Estate <small id="brand">Exhibition</small></span></button>
-<div id="halls"><button id="one"></button><button id="two"></button><button id="insideBrowse"><svg><use href="#glass"/></svg><span></span></button></div><div id="actions"><button id="character"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 6 0 0 1 16 0v3"/></svg><img id="currentPortrait" alt="" hidden><span></span></button><button id="status" aria-label="Live catalogue"><i></i><span></span></button><button id="lang">عربي</button>
+<div id="halls"><button id="one"></button><button id="two"></button><button id="insideBrowse"><svg><use href="#glass"/></svg><span></span></button></div>
+<div id="actions">
+<button id="status" aria-label="Live catalogue"><i></i><span></span></button><button id="lang">عربي</button>
+<button id="quickSearch" aria-haspopup="dialog"><svg><use href="#glass"/></svg></button>
+<button id="character" aria-haspopup="dialog"><svg><use href="#switchVisitor"/></svg><img id="currentPortrait" alt="" hidden><svg class="swap" viewBox="0 0 16 16"><path d="M2 5h12l-3-3M14 11H2l3 3"/></svg><span></span></button>
 <button id="sound" title="Sound"><svg><use href="#muted"/></svg></button>
+<button id="soundSettings" aria-haspopup="dialog"><svg><use href="#mix"/></svg></button>
+<button id="settings" aria-haspopup="dialog"><svg><use href="#gear"/></svg></button>
 <button id="full" title="Full screen"><svg><use href="#expand"/></svg></button></div>
+<button id="pace" aria-pressed="false" title="Fast walk">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h5M1 13h4M4 17h3M10 6l6 6-6 6M16 6l6 6-6 6"/></svg>
+  <span>Fast walk</span>
+</button>
 </header>
 <div id="guide"></div><button id="stopGuide" hidden></button>
 <div id="bottom">
@@ -41,8 +59,8 @@
 <button id="deck"><svg><use href="#city"/></svg><span></span></button>
 <button id="fly"><svg><use href="#flight"/></svg><span></span></button>
 </nav></div>
-<button id="miso" title="Miso"><i></i><span>Miso</span></button>
 </div>
+<button id="miso" title="Miso" aria-pressed="false"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2"/></svg><span>Miso</span></button>
 <button id="joystick" aria-label="Walk"><i></i></button>
 <button id="skip"></button>
 <div id="detail" hidden>
@@ -50,10 +68,26 @@
 <div id="controls"><button id="enter"><svg><use href="#walk"/></svg><span></span></button><button id="viewProjects"><svg><use href="#gallery"/></svg><span></span></button><button id="return"><svg><use href="#exit"/></svg><span></span></button><button id="movie"><svg><use href="#play"/></svg><span></span></button>
 <button id="prev" title="Previous"><svg><use href="#next"/></svg></button><button id="nextBtn" title="Next"><svg><use href="#next"/></svg></button></div>
 </div>
-<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" id="credit">© OpenStreetMap contributors</a>
+<dialog id="tourSettings" aria-labelledby="settingsTitle">
+  <button class="close" aria-label="Close">×</button>
+  <h2 id="settingsTitle"></h2>
+  <div class="settingsTabs"><button id="showGeneral"><svg><use href="#gear"/></svg><span></span></button><button id="showMix"><svg><use href="#mix"/></svg><span></span></button></div>
+  <section id="generalControls">
+    <label class="mixRow"><span id="sensitivityLabel"></span><input id="sensitivity" type="range" min="40" max="200" step="5" dir="ltr"><output for="sensitivity"></output></label>
+    <label class="settingChoice"><span id="speedLabel"></span><input id="fastMode" type="checkbox"></label>
+    <label class="settingChoice"><span id="qualityLabel"></span><input id="economy" type="checkbox"></label>
+    <div class="settingChoice"><span id="languageLabel"></span><button id="languageChoice"></button></div>
+    <p id="settingsHint"></p>
+    <div class="mapCredit"><span id="mapLabel"></span> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" dir="ltr">© OpenStreetMap contributors</a></div>
+  </section>
+  <section id="mixControls" hidden>
+    <label class="settingChoice"><span id="soundLabel"></span><input id="soundEnabled" type="checkbox"></label>
+    <div id="mixSliders"></div>
+  </section>
+</dialog>
 <dialog id="directory"><button class="close">×</button>
 <small id="hallLabel"></small><h2 id="listTitle"></h2>
-<div id="search"><input id="query" type="search" autocomplete="off"><div id="filters"><button></button><button></button><button></button></div></div><div id="index"><div id="plans"></div><div id="results"></div></div><div id="catalogueBar"><p id="sample"></p><button id="check"></button><button id="disconnect"></button></div></dialog>
+<div id="search"><input id="query" type="search" autocomplete="off" inputmode="search" enterkeyhint="search"><div id="filters"><button></button><button></button><button></button></div></div><div id="index"><div id="plans"></div><div id="results"></div></div><div id="catalogueBar"><p id="sample"></p><button id="check"></button><button id="disconnect"></button></div></dialog>
 <div id="inside" hidden>
 <div id="boothChip"><img id="boothLogo" alt=""><div><small id="insideNum"></small><strong id="insideName"></strong></div></div>
 <div id="insideActions">

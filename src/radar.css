@@ -1,0 +1,255 @@
+/* The minimap stays north-up in both languages. Leave room for the thumbstick. */
+#radar {
+  width: clamp(174px, 15.8vw, 222px);
+  height: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0;
+  margin-bottom: 0;
+  padding: 1px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0b1c2bf5;
+  border: 1px solid #e6cf9975;
+  box-shadow: 0 6px 26px #01101f66;
+}
+#radar canvas {
+  grid-column: 1 / -1;
+  min-width: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 6 / 5;
+  border-radius: 0;
+  background: #0b1c2b;
+}
+#radar span {
+  position: static;
+  padding: 6px 9px;
+  border: 0;
+  background: none;
+  font-size: 12px;
+}
+#radar span svg { color: #66ffdf; }
+#radar > svg {
+  width: 15px;
+  height: 15px;
+  margin-inline-end: 12px;
+  color: var(--gold);
+}
+#radar:hover { background: #1f435a; }
+.indoors:not(.watching,.clean,.focus,.film) #bottom { display: flex; }
+.indoors #mainbar { display: none; }
+.indoors #radar { bottom: 90px; }
+@media (pointer: coarse), (max-width: 940px) {
+  #radar {
+    position: absolute;
+    left: 0;
+    bottom: 110px;
+    width: 152px;
+  }
+  .indoors #radar { bottom: 198px; }
+}
+@media (max-width: 740px) {
+  #radar {
+    width: 139px;
+    bottom: 84px;
+    border-radius: 13px;
+  }
+  #radar span { font-size: 11px; padding: 4px 7px; }
+  .indoors #radar { bottom: 169px; }
+}
+@media (max-height: 540px) {
+  #radar, .indoors #radar {
+    width: 128px;
+    bottom: 92px;
+    position: absolute;
+    left: 0;
+  }
+}
+@media (max-height: 370px) {
+  #radar, .indoors #radar { width: 109px; bottom: 82px; }
+}
+/* Use one reference point for the joystick and the map. This also keeps the
+   left-hand controls clear of iPhone sensor housings in either orientation. */
+@media (pointer: coarse) {
+  #radar, #joystick {
+    --stick-size: 92px;
+    --stick-y: 19px;
+  }
+  .indoors :is(#radar, #joystick) { --stick-y: 110px; }
+  body :is(#radar, #joystick), body.indoors :is(#radar, #joystick) {
+    position: fixed;
+    left: max(18px, calc(env(safe-area-inset-left, 0px) + 6px));
+  }
+  body #joystick, body.indoors #joystick {
+    width: var(--stick-size);
+    height: var(--stick-size);
+    bottom: calc(var(--stick-y) + env(safe-area-inset-bottom, 0px));
+  }
+  body #radar, body.indoors #radar {
+    bottom: calc(var(--stick-y) + var(--stick-size) + 14px + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (pointer: coarse) and (max-width: 740px) {
+  #radar, #joystick { --stick-size: 74px; }
+  .indoors :is(#radar, #joystick) { --stick-y: 103px; }
+}
+@media (pointer: coarse) and (max-width: 480px) and (orientation: portrait) {
+  #radar, #joystick { --stick-y: 90px; }
+}
+@media (pointer: coarse) and (max-height: 540px) and (orientation: landscape) {
+  #radar, #joystick { --stick-size: 74px; }
+  .indoors :is(#radar, #joystick) { --stick-y: 19px; }
+}
+#floorMap {
+  --map-edge: max(18px, calc(env(safe-area-inset-left, 0px) + 6px), calc(env(safe-area-inset-right, 0px) + 6px));
+  width: min(1090px, 96vw, max(755px, calc(220dvh - 510px)));
+  max-width: calc(100vw - 2 * var(--map-edge));
+  max-height: 96dvh;
+  padding: 22px;
+  background: #102739;
+  border-color: #577184;
+  overscroll-behavior: contain;
+}
+#floorMap .close {
+  position: static;
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+.mapHead, .mapFoot, .mapDestination, .mapActions, .mapLocation {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mapHead { margin-bottom: 17px; }
+#floorMapTitle {
+  margin: 0 0 5px;
+  font-size: clamp(19px, 2.5vw, 27px);
+  font-weight: 750;
+  line-height: 1.2;
+}
+.mapLocation {
+  color: #c5e6eb;
+  gap: 8px;
+  font-size: 13px;
+}
+.mapLocation::before, .mapHere::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: #66ffdf;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #66ffdf25;
+}
+.mapDirectory, .mapActions button, .mapTabs button {
+  font-size: 14px;
+  height: 43px;
+  padding: 0 16px;
+  border-radius: 28px;
+  border: 1px solid #ffffff42;
+  white-space: nowrap;
+}
+.mapDirectory { margin-inline-start: auto; }
+.mapDirectory svg, .mapActions svg { width: 17px; height: 17px; color: var(--gold); }
+.mapDirectory:hover, .mapActions button:enabled:hover { background: #ffffff17; }
+.mapTabs { display: none; }
+.mapFloors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.mapFloors h3 {
+  font-size: 13px;
+  font-weight: 750;
+  color: #c7dce9;
+  margin: 0 0 8px;
+}
+.mapFloor {
+  position: relative;
+  border-radius: 14px;
+  background: #0b1c2b;
+  border: 1px solid #7995ab57;
+  aspect-ratio: 6 / 5;
+}
+.mapFloor canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
+.mapFloor button {
+  position: absolute;
+  min-width: 34px;
+  min-height: 34px;
+  transform: translate(-50%, -50%);
+  border-radius: 5px;
+}
+.mapFloor button:hover, .mapFloor button:focus-visible {
+  outline: 2px solid var(--gold);
+  background: #fff2;
+}
+.mapFoot {
+  margin-top: 15px;
+  justify-content: space-between;
+  min-height: 58px;
+}
+.mapDestination, .mapDestination > div { min-width: 0; }
+.mapDestination small { font-size: 12px; letter-spacing: .5px; }
+.mapDestination strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 3px;
+  font-size: 17px;
+}
+.mapDestination img {
+  width: 60px;
+  height: 49px;
+  background: #fff;
+  border-radius: 9px;
+  object-fit: contain;
+  padding: 3px;
+}
+.mapActions { gap: 7px; }
+.mapActions button:disabled { opacity: 0.44; cursor: default; }
+.mapActions button:last-child { background: var(--gold); color: var(--ink); border-color: transparent; }
+.mapActions button:last-child svg { color: inherit; }
+.mapActions button:last-child:enabled:hover { background: #ffebca; }
+@media (max-width: 750px) {
+  #floorMap { width: min(96vw, 490px); padding: 14px; border-radius: 18px; }
+  .mapHead { margin-bottom: 12px; gap: 8px; }
+  .mapHead .mapDirectory { padding: 0 11px; gap: 5px; font-size: 12px; height: 37px; }
+  .mapHead .mapDirectory svg { display: none; }
+  .mapLocation { font-size: 11px; }
+  .mapTabs { display: flex; gap: 8px; margin-bottom: 10px; }
+  .mapTabs button { flex: 1; font-size: 13px; height: 38px; }
+  .mapTabs [aria-pressed="true"] { background: #34556c; border-color: #91b2c5; }
+  .mapFloors { display: block; }
+  .mapFloors h3,
+  #floorMap[data-hall="1"] section:nth-child(2),
+  #floorMap[data-hall="2"] section:nth-child(1) { display: none; }
+  .mapFoot { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 10px; }
+  .mapDestination { min-height: 46px; }
+  .mapDestination strong { font-size: 15px; }
+  .mapDestination img { width: 48px; height: 42px; }
+  .mapActions button { flex: 1; padding: 0 7px; font-size: 12px; gap: 5px; }
+}
+@media (max-width: 380px) {
+  #floorMap { padding: 10px; }
+  #floorMapTitle { font-size: 16px; }
+  .mapActions svg { display: none; }
+  .mapFloor button { min-width: 30px; min-height: 30px; }
+}
+@media (max-height: 500px) and (min-width: 560px) {
+  #floorMap { padding: 11px 15px; width: min(96vw, max(520px, calc(220dvh - 270px))); }
+  .mapHead { margin-bottom: 6px; }
+  #floorMapTitle { font-size: 16px; margin-bottom: 1px; }
+  .mapLocation { font-size: 11px; }
+  .mapTabs { display: none; }
+  .mapFloors { display: grid; gap: 12px; }
+  #floorMap .mapFloors section:nth-child(n) { display: block; }
+  .mapFloors h3 { display: block; font-size: 11px; margin-bottom: 2px; }
+  .mapFloor button { min-height: 28px; min-width: 28px; }
+  .mapFoot { display: flex; margin-top: 6px; min-height: 40px; }
+  .mapDestination strong { font-size: 13px; }
+  .mapDestination img, .mapActions svg { display: none; }
+  .mapActions button, .mapDirectory { font-size: 12px; height: 36px; padding: 0 12px; }
+}

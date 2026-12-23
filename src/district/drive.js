@@ -201,8 +201,10 @@ export function createTraffic(scene, random) {
     cars.length,
     'Car shadows',
   );
+  // Include the full 3.04 × 6.08 m shadow and its offset from the body.
+  const bounds = new T.Sphere(new T.Vector3(), 4);
   const matrix = new T.Matrix4();
-  function update(elapsed, focus) {
+  function update(elapsed, view) {
     for (const fleet of batches) fleet.count = 0;
     shadows.count = 0;
     for (let i = 0; i < cars.length; i++) {
@@ -213,7 +215,6 @@ export function createTraffic(scene, random) {
         a = points[j],
         b = points[j + 1];
       if (a.z < -154 && Math.abs(a.x) < 37) continue;
-      if (focus && (a.x - focus.x) ** 2 + (a.z - focus.z) ** 2 > 460 ** 2) continue;
       const m = points[Math.max(0, j - 1)],
         p = points[Math.min(count, j + 2)];
       const dx = (b.x - m.x) * (1 - f) + (p.x - a.x) * f,
@@ -221,14 +222,20 @@ export function createTraffic(scene, random) {
       const k = offset / Math.hypot(dx, dz);
       const x = a.x + f * (b.x - a.x) - k * dz,
         z = a.z + f * (b.z - a.z) + k * dx;
+      bounds.center.set(x, 0.75, z);
+      if (view && !view.intersectsSphere(bounds)) continue;
       matrix.makeRotationY(Math.atan2(-dx, -dz) + (speed < 0 ? Math.PI : 0)).setPosition(x, -0.018, z);
       const fleet = batches[type];
       fleet.setMatrixAt(fleet.count++, matrix);
       matrix.setPosition(x + 0.18, -0.009, z - 0.15);
       shadows.setMatrixAt(shadows.count++, matrix);
     }
-    for (const fleet of batches) fleet.instanceMatrix.needsUpdate = true;
-    shadows.instanceMatrix.needsUpdate = true;
+    for (const fleet of batches) {
+      fleet.visible = fleet.count > 0;
+      if (fleet.visible) fleet.instanceMatrix.needsUpdate = true;
+    }
+    shadows.visible = shadows.count > 0;
+    if (shadows.visible) shadows.instanceMatrix.needsUpdate = true;
   }
   update(0);
   return update;

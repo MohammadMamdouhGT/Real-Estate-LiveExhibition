@@ -1,49 +1,9 @@
 import * as T from '../vendor/three.module.js';
 import { mergeGeometries } from '../vendor/BufferGeometryUtils.js';
-import emblem from './emblem.json' with { type: 'json' };
-
-function entranceEmblem() {
-  const shape = new T.BufferGeometry();
-  for (const name of ['position', 'normal', 'color']) {
-    const { table, keys } = emblem[name];
-    shape.setAttribute(name, new T.Float32BufferAttribute(keys.flatMap((key) => table[key]), 3));
-  }
-  shape.setIndex(emblem.index);
-  // Unity's Arrival Finishes shader uses opaque, linear vertex colours and
-  // fixed daylight. These facets have no metallic or daytime emission term.
-  const finish = new T.ShaderMaterial({
-    vertexColors: true,
-    side: T.DoubleSide,
-    vertexShader: `
-      varying vec3 tint, worldNormal;
-      void main() {
-        tint = color.rgb;
-        worldNormal = normalize(mat3(modelMatrix) * normal);
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
-      }`,
-    fragmentShader: `
-      varying vec3 tint, worldNormal;
-      void main() {
-        float light = .72 + .28 * dot(normalize(worldNormal), vec3(-.38, .74, .55));
-        gl_FragColor = vec4(tint * light, 1.);
-        #include <tonemapping_fragment>
-        #include <colorspace_fragment>
-      }`,
-  });
-  const crest = new T.Mesh(shape, finish);
-  crest.name = 'Entrance skyline emblem';
-  // Keep the original pivot, with the feet resting on the existing plinth.
-  shape.computeBoundingBox();
-  const scale = 1.54 / (shape.boundingBox.max.x - shape.boundingBox.min.x);
-  crest.scale.setScalar(scale);
-  crest.position.set(-4.56, 0.806 - shape.boundingBox.min.y * scale, 17.4);
-  return crest;
-}
 
 export function makeArrival(scene, box, rod, label, panel) {
   const gold = 0xdbac70,
-    light = 0xffe5ad,
-    navy = 0x0d2431;
+    light = 0xffe5ad;
   const ropeCurve = new T.CatmullRomCurve3(
     [0, 0.25, 0.5, 0.75, 1].map((t) => new T.Vector3(0, 0.99 - 0.29 * 4 * t * (1 - t), t * 2.42)),
   );
@@ -118,22 +78,4 @@ export function makeArrival(scene, box, rod, label, panel) {
       label(flag, x + side * 0.58, 5.1, z, 1.1, 3.6);
     }
   }
-  // A freestanding illuminated display, offset from the central carpet.
-  const crest = entranceEmblem();
-  scene.add(crest);
-  for (const [y, r, h, c, finish] of [
-    [0.31, 0.78, 0.62, navy, 'metal'],
-    [0.625, 0.92, 0.065, 0x0654db, 'light'],
-    [0.669, 0.93, 0.035, navy, 'metal'],
-    [0.701, 0.93, 0.029, 0x00b9db, 'light'],
-    [0.739, 0.935, 0.048, 0x073473, 'metal'],
-    [0.779, 0.935, 0.036, 0x00dded, 'light'],
-    [0.788, 0.81, 0.036, 0x081d45, 'metal'],
-  ]) {
-    box(-4.56, y, 17.4, r, h, r, c, finish, 0, rod);
-  }
-  return (t) => {
-    // The source has a -15° parent yaw and a 24-second spin. Z is mirrored.
-    crest.rotation.y = Math.PI / 12 - (t * Math.PI) / 12;
-  };
 }

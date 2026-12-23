@@ -10,14 +10,14 @@ for (const folder of ['assets', 'preview']) {
   const dir = path.join(root, folder);
   for (const file of fs.readdirSync(dir, { recursive: true })) {
     if (fs.statSync(path.join(dir, file)).isFile() && !file.endsWith('.json') &&
-        !['skyline.jpg', 'exhibition.png'].includes(file))
+        !['skyline.jpg', 'exhibition-hall.jpg', 'exhibition.png'].includes(file))
       files.set(file.replaceAll('\\', '/'), path.join(dir, file));
   }
 }
 const inlineImage = (file, mime) =>
   'data:image/' + mime + ';base64,' + fs.readFileSync(path.join(root, 'assets', file)).toString('base64');
 const template = load(path.join(root, 'dist/index.html'))
-  .replace('./assets/skyline.jpg', inlineImage('skyline.jpg', 'jpeg'))
+  .replace('./assets/exhibition-hall.jpg', inlineImage('exhibition-hall.jpg', 'jpeg'))
   .replaceAll('./assets/exhibition.png', inlineImage('exhibition.png', 'png'));
 const split = template.split(/<script\s+src=["']\/app\.js["']\s*><\/script>/i);
 if (split.length !== 2) throw Error('Expected one application script in dist/index.html.');

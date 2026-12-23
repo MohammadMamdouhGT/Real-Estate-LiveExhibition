@@ -1,5 +1,6 @@
 import * as T from '../vendor/three.module.js';
 import { modelBytes } from './asset.js';
+import { kioskScale as k } from './kioskLayout.js';
 
 export async function loadKiosks() {
   const source = JSON.parse(new TextDecoder().decode(await modelBytes('booths/kiosks.bin.gz')));
@@ -21,14 +22,17 @@ export async function loadKiosks() {
   const templates = {};
   for (const [id, parts] of Object.entries(source)) {
     const model = new T.Group();
-    const k = 84 / 215.775;
     for (const { name, pos, normal, idx } of parts) {
       const g = new T.BufferGeometry();
       g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
       g.setAttribute('normal', new T.Float32BufferAttribute(normal, 3));
+      // Mirroring Unity's Z axis reverses the winding of each face. Keep the
+      // outward face visible so the screen and button sit on a solid fascia.
+      for (let i = 0; i < idx.length; i += 3) [idx[i + 1], idx[i + 2]] = [idx[i + 2], idx[i + 1]];
       g.setIndex(idx);
       g.scale(k, k, -k);
       const item = new T.Mesh(g, materials[name]);
+      item.name = name;
       item.castShadow = true;
       model.add(item);
     }

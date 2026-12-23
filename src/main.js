@@ -1,7 +1,9 @@
 import { createPlayer } from './player.js';
 import { chooser } from './chooser.js';
-import { followCamera } from './followCamera.js';
+import { followCamera, gate, landCamera } from './followCamera.js';
+import { lookAround, walkSpeed, walkStep } from './tourControls.js';
 import { loadKiosks } from './fittings.js';
+import { frameKiosk } from './kioskView.js';
 import { addBoothDetails } from './boothDetails.js';
 import * as T from '../vendor/three.module.js';
 import { RoomEnvironment } from '../vendor/RoomEnvironment.js';
@@ -10,6 +12,7 @@ import { asset, logoFor } from './asset.js';
 import { createDistrict, flight } from './district.js';
 import { loadPavilions } from './pavilions.js';
 import { createGuests } from './guests.js';
+import { prepareVisitorTexture } from './visitorTexture.js';
 import { buildHall } from './hall.js';
 import { guests } from './crowd.js';
 import { sites } from './sites.js';
@@ -18,8 +21,14 @@ import { createHotspots } from './hotspots.js';
 import { createDisplays } from './displays.js';
 import { portfolio } from './portfolio.js';
 import { directory, drawPlan } from './directory.js';
+import { createRadar } from './radar.js';
+import { createTourAudio } from './audio.js';
+import { createSettings } from './settings.js';
+import { isCompact, renderScale, frameBudget, drawingBuffer } from './quality.js';
+import { misoBalloon } from './misoBalloon.js';
 import { loadDesigns } from './designs.js';
 import { makeMiso } from './miso.js';
+import { companionSlot } from './misoFlight.js';
 import { lighting } from './lighting.js';
 import { createLoading } from './loading.js';
 const $ = (id) => document.getElementById(id),
@@ -28,33 +37,10 @@ const clamp = T.MathUtils.clamp,
   lerp = T.MathUtils.lerp;
 const sync = (name, on) => body.classList.toggle(name, on);
 const tr = (en, ar) => (arabic ? ar : en);
-let arabic = sessionStorage.getItem('lang') === 'ar',
-  audible = false;
-const music = new Audio(asset('Halls.wav')),
-  people = new Audio(asset('ExhibitionCrowd.wav'));
-music.loop = people.loop = true;
-music.volume = 0.22;
-people.volume = 0.18;
-let played = [];
-function fx(name, volume = 0.5) {
-  if (!audible) return;
-  const a = new Audio(asset(name + '.wav'));
-  a.volume = volume;
-  a.play().catch(() => {});
-  played = played.filter((x) => !x.ended);
-  played.push(a);
-}
-const voice = (name) => fx((arabic ? 'ar' : 'en') + '_' + name, 0.76);
-function syncAudio() {
-  const active = audible && !document.hidden && !$('cinema').open && $('kioskVideo').paused;
-  for (const a of [music, people])
-    if (active) a.play().catch(() => {});
-    else a.pause();
-  if (!active) for (const a of played) a.pause();
-  $('sound')
-    .querySelector('use')
-    .setAttribute('href', audible ? '#music' : '#muted');
-}
+let arabic = false;
+try { arabic = sessionStorage.getItem('lang') === 'ar'; } catch {}
+const audio = createTourAudio(() => arabic ? 'ar' : 'en');
+const { fx, voice, syncAudio } = audio;
 const loading = createLoading(tr);
 // Let the browser paint between CPU-heavy scene construction steps.
 const paint = () => document.hidden ? Promise.resolve() :
@@ -73,8 +59,11 @@ async function main() {
         : available.findLast((s) => s.i < from) || available.at(-1)
     ).i;
   }
-  const renderer = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-  const canvas = renderer.domElement;
+  const compact = isCompact();
+  const renderer = new T.WebGLRenderer({
+    antialias: !compact, powerPreference: compact ? 'default' : 'high-performance',
+  });
+  const canvas = renderer.domElement, gl = renderer.getContext();
   $('stage').append(canvas);
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.02;
@@ -95,14 +84,14 @@ async function main() {
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
   sun.castShadow = true;
-  sun.shadow.mapSize.set(3072, 3072);
+  sun.shadow.mapSize.setScalar(compact ? 1024 : 3072);
   Object.assign(sun.shadow.camera, { left: -114, right: 114, top: 112, bottom: -112, near: 20, far: 325 });
   sun.shadow.camera.updateProjectionMatrix();
   sun.shadow.normalBias = 0.026;
   sun.shadow.bias = -0.0002;
   sun.target.position.set(0, 0, -72);
   scene.add(sun.target);
-  const outside = createDistrict(scene, renderer);
+  const outside = await createDistrict(scene, renderer);
   await document.fonts.load('600 18px Manrope');
   const progress = loading.models();
   await paint();
@@ -117,32 +106,48 @@ async function main() {
     createGuests(scene, guests, (fraction) => progress('visitors', fraction)),
     track('guide', makeMiso(scene)),
     track('kiosks', loadKiosks()),
-    track('player', createPlayer(scene)),
+    track('player', createPlayer(scene, gl)),
   ]);
   loading.report(82, tr('Setting up both halls…', 'جارٍ تجهيز القاعتين…'));
   await paint();
+  // Send each shared visitor texture to the GPU once during loading, so a
+  // camera turn never has to upload a full row of newly visible outfits.
+  const atlases = new Set();
+  scene.traverse((mesh) => {
+    if (mesh.isSkinnedMesh && mesh.material.map) atlases.add(mesh.material.map);
+  });
+  let uploaded = 0;
+  for (const map of atlases) {
+    prepareVisitorTexture(map, gl);
+    renderer.initTexture(map);
+    if (++uploaded % (compact ? 2 : 4) === 0) {
+      loading.report(82 + Math.round(4 * uploaded / atlases.size));
+      await paint();
+    }
+  }
+  atlases.clear();
   const models = [...pavilions.slice(0, 5), ...designs, pavilions[5]];
   for (const m of models)
     m.root.traverse((n) => {
       if (n.isMesh) n.castShadow = !n.material.transparent;
     });
-  const hall = buildHall(scene, models, kiosks);
+  const hall = buildHall(scene, models, kiosks, camera);
   const updateDetails = addBoothDetails(scene, sites, tr);
-  const followBody = followCamera(player);
+  const followBody = followCamera(player, animateGuests.canPass);
+  const balloon = misoBalloon($('miso'), miso.root, camera, fx);
   let character = 'solo',
     firstSelection = true;
   renderer.shadowMap.needsUpdate = true;
-  const attendees = scene.children.filter((obj) => obj.name.startsWith('Visitor '));
-  const renderView = lighting(renderer, scene, camera);
+  const renderView = compact ? () => renderer.render(scene, camera) : lighting(renderer, scene, camera);
   const home = { x: -16.24, y: 1.69, z: -6.7, yaw: -0.128, pitch: 0.079 };
   const deck = { x: 0, y: 1.8, z: -169.8, yaw: -0.121, pitch: 0.29 };
-  const gate = { x: 0, y: 1.65, z: 22, yaw: 0, pitch: 0.061 };
   function startingView(hall) {
     const assigned = occupied.filter((s) => s.hall === hall);
     if (assigned.length && assigned.length < 7) return assigned[0].view;
     return hall === 1 ? home : { ...home, x: 16.8, z: home.z - 84, yaw: 0.027 };
   }
   const p = { ...startingView(1) };
+  const walkable = (x, z) => canEnter(x, z) && animateGuests.canPass(p.x, p.z, x, z);
   let desiredZoom = 1,
     route = [],
     mode = 'walk',
@@ -155,16 +160,42 @@ async function main() {
     flightTime = 0;
   let drag = null,
     clock = 0,
-    prev = 0,
+    prev = null,
     frameNo = 0,
     mutedTip = false,
     joystick = [0, 0],
     step = 0,
     speechAt = 0;
   const held = new Set();
+  let fastWalk = false, shiftHeld = false;
+  const fast = () => fastWalk || shiftHeld;
+  const pace = $('pace');
+  function setShift(pressed) {
+    shiftHeld = pressed;
+    pace.setAttribute('aria-pressed', String(fast()));
+  }
+  pace.onclick = () => {
+    fastWalk = !fastWalk;
+    pace.setAttribute('aria-pressed', String(fast()));
+    if (guide < 0)
+      say(fast() ? tr('Fast walk on', 'المشي السريع مفعّل') : tr('Normal walk', 'المشي العادي'), 1.4);
+  };
   const aim = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
   const currentName = (s) => (arabic ? s.ar : s.name);
+  const settings = createSettings({ tr, audio, resize: size, pause: clearInput,
+    language: () => setArabic(!arabic),
+    setFast: (on) => { fastWalk = on; setShift(false); },
+    isFast: () => fastWalk,
+  });
+  let watching = false, watchedSite, watchWidth, watchHeight;
+  const budget = frameBudget();
+  const setBuffer = drawingBuffer(renderer);
+  function resolution() {
+    setBuffer(innerWidth, innerHeight,
+      renderScale(innerWidth, innerHeight, devicePixelRatio, compact, settings.economy, budget.level));
+  }
   function size() {
+    watchedSite = null;
     const aspect = innerWidth / innerHeight;
     camera.aspect = aspect;
     camera.fov =
@@ -174,10 +205,13 @@ async function main() {
           ? 85
           : 68;
     camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(1.65, devicePixelRatio, Math.sqrt(2050000 / (innerWidth * innerHeight))));
-    renderer.setSize(innerWidth, innerHeight, false);
+    resolution();
   }
-  addEventListener('resize', size);
+  let pendingResize = false;
+  addEventListener('resize', () => {
+    pendingResize = true;
+    budget.reset();
+  });
   size();
   function say(s, d = 2.2) {
     $('guide').textContent = s;
@@ -194,6 +228,9 @@ async function main() {
     $('character').setAttribute('aria-label', $('character').title);
     $('character').querySelector('span').textContent = tr('Character', 'الشخصية');
     $('lang').textContent = tr('عربي', 'EN');
+    pace.querySelector('span').textContent = tr('Fast walk', 'مشي سريع');
+    pace.setAttribute('aria-label', tr('Fast walk', 'مشي سريع'));
+    pace.title = tr('Toggle fast walk or hold Shift', 'تبديل المشي السريع أو اضغط مطولًا على Shift');
     for (const [id, en, ar] of [
       ['browse', 'Directory', 'الدليل'],
       ['insideBrowse', 'Directory', 'الدليل'],
@@ -221,11 +258,12 @@ async function main() {
           'لا توجد شركات حاليًا   ·   يمكنك استكشاف القاعتين',
         )
       : tr(
-          'WASD to walk inside   ·   Drag to look   ·   Select a booth',
-          'ادخل أي جناح واختر شاشة أو مجسّمًا',
+          'WASD to walk   ·   Shift to speed up   ·   Drag to look',
+          'تحرّك باستخدام WASD   ·   اضغط Shift للإسراع   ·   اسحب للنظر',
         );
     $('skip').textContent = tr('Skip flight', 'تخطي الجولة');
-    $('videoProjects').textContent = tr('Start exploring', 'ابدأ الاستكشاف');
+    $('videoProjects').setAttribute('aria-label', tr('Start exploring', 'ابدأ الاستكشاف'));
+    $('videoProjects').replaceChildren(displays.buttonArtwork);
     $('listTitle').textContent = tr('Exhibition directory', 'دليل المعرض');
     showConnection();
     $('one').textContent = tr('Hall 1', 'القاعة ١');
@@ -242,7 +280,7 @@ async function main() {
 
     $('miso').querySelector('span').textContent = tr('Miso', 'ميسو');
     $('full').title = tr('Full screen', 'ملء الشاشة');
-    $('sound').title = tr('Sound', 'الصوت');
+    settings.localize();
     if (mode === 'focus') {
       const s = sites[focus];
       $('title').textContent = currentName(s);
@@ -263,6 +301,7 @@ async function main() {
     sync('focus', mode === 'focus');
     $('detail').hidden = mode !== 'focus';
     $('miso').classList.toggle('on', leading);
+    $('miso').setAttribute('aria-pressed', String(leading));
     localize();
     size();
   }
@@ -343,6 +382,8 @@ async function main() {
   }
   function beginFlight() {
     end();
+    clearInput();
+    audio.setHall(0);
     mode = 'flight';
     flightTime = 0;
     quiet();
@@ -351,9 +392,12 @@ async function main() {
   }
   function land() {
     end();
+    clearInput();
     Object.assign(p, gate);
+    step = 0;
+    lastStop = '';
+    drawMap();
     say(tr('Gate 1    ·    Enter the exhibition', 'البوابة ١    ·    ادخل المعرض'));
-    go({ x: 0, y: 1.69, z: 6, yaw: 0, pitch: 0.066 }, 3.25, () => go({ ...home, x: 0, z: 1, yaw: 0 }, 1.37));
   }
   function tour() {
     if (autoIndex >= 0) stopFocus();
@@ -415,6 +459,7 @@ async function main() {
     story.open(sites[i], kind, offset);
   }
   function stopRoute() {
+    if (leading) balloon.recall();
     landing = null;
     guided = false;
     route = [];
@@ -422,6 +467,7 @@ async function main() {
     leading = false;
     $('stopGuide').hidden = true;
     $('miso').classList.remove('on');
+    $('miso').setAttribute('aria-pressed', 'false');
   }
   function pose(q) {
     return { ...q, y: ground(q) + 1.68 };
@@ -466,7 +512,10 @@ async function main() {
   }
   function arrive() {
     const { i, kind, to } = landing;
-    if (guided) voice('Arrived');
+    if (guided) {
+      fx('MisoCheer', 0.23);
+      if (sites[i].empty) voice('Arrived');
+    }
     stopRoute();
     lastStop = kind;
     active = -2;
@@ -511,7 +560,11 @@ async function main() {
       arrive();
       return;
     }
-    if (guided) voice('Follow');
+    if (guided) {
+      balloon.release();
+      fx('MisoLaunch', 0.32);
+      voice('Follow');
+    }
     refresh();
     roomUI();
     const first = route[0];
@@ -522,7 +575,7 @@ async function main() {
     visitSpot(i, 'entry', true);
   }
   function follow(dt) {
-    let left = dt * (character !== 'solo' ? 2.44 : boothAt(p, 1.6) >= 0 ? 2.4 : guided ? 5.65 : 4.2);
+    let left = dt * walkSpeed(character === 'solo', boothAt(p, 1.6) >= 0, fast(), true, guided);
     while (route.length) {
       const q = route[0],
         d = Math.hypot(q.x - p.x, q.z - p.z);
@@ -551,7 +604,7 @@ async function main() {
   const list = directory(tr, select, guideTo, currentName, (i) => visitSpot(i, 'entry', false, true));
   function openList(hall = 0) {
     displays.stop();
-    held.clear();
+    clearInput();
     list(hall);
   }
   const video = $('filmVideo');
@@ -604,7 +657,15 @@ async function main() {
   $('status').onclick = () => openList();
   $('browse').onclick = () => openList();
   $('insideBrowse').onclick = () => openList();
-  $('radar').onclick = () => openList(p.z < -72 ? 2 : 1);
+  $('quickSearch').onclick = () => {
+    openList();
+    $('query').focus({ preventScroll: true });
+  };
+  $('radar').onclick = createRadar({
+    tr, currentName, select, guideTo, enter: (i) => visitSpot(i, 'entry', false, true), openList,
+    state: () => ({ p, route, guide, focus }),
+    pause: () => { displays.stop(); clearInput(); },
+  });
   $('one').onclick = () => changeHall(1);
   $('two').onclick = () => changeHall(2);
   $('stopGuide').onclick = end;
@@ -621,7 +682,8 @@ async function main() {
   $('prev').onclick = () => select(nextSlot(focus, -1), autoIndex >= 0);
   function setArabic(value) {
     arabic = value;
-    sessionStorage.setItem('lang', arabic ? 'ar' : 'en');
+    syncAudio();
+    try { sessionStorage.setItem('lang', arabic ? 'ar' : 'en'); } catch {}
     active = -2;
     roomUI();
     $('guide').textContent = '';
@@ -664,23 +726,24 @@ async function main() {
     picker.open();
   };
   $('sound').onclick = () => {
-    audible = !audible;
-    syncAudio();
-    if (audible) fx('MisoChirp', 0.26);
+    audio.toggle();
+    if (audio.enabled) fx('MisoChirp', 0.26);
   };
   $('full').onclick = () =>
     document.fullscreenElement
       ? document.exitFullscreen()
       : document.documentElement.requestFullscreen().catch(() => say('F11'));
-  $('full').hidden = !document.fullscreenEnabled;
+  $('full').hidden = !document.fullscreenEnabled || !document.documentElement.requestFullscreen;
   $('miso').querySelector('i').style.backgroundImage = 'url(' + asset('wave.png') + ')';
   $('miso').onclick = () => {
-    leading = !leading;
-    if (!leading) {
+    if (leading) {
       stopRoute();
       motion = null;
       say(tr('Guide off', 'إيقاف المرشد'));
     } else {
+      leading = true;
+      balloon.release();
+      fx('MisoPop', 0.48);
       voice('Hello');
       say(tr('Choose a destination in the directory', 'اختر وجهتك من دليل المعرض'), 3);
     }
@@ -761,7 +824,7 @@ async function main() {
     true,
   );
   canvas.onpointerdown = (e) => {
-    if (mode === 'flight') return;
+    if (mode === 'flight' || drag || e.button !== 0) return;
     canvas.setPointerCapture(e.pointerId);
     rayAt(e);
     const hit = hotspots.getHit(ray);
@@ -769,8 +832,9 @@ async function main() {
     drag = {
       x: e.clientX,
       y: e.clientY,
-      a: p.yaw,
-      b: p.pitch,
+      id: e.pointerId,
+      lastX: e.clientX,
+      lastY: e.clientY,
       moved: false,
       offset: target?.offset || 0,
       hit,
@@ -784,7 +848,7 @@ async function main() {
     };
   };
   canvas.onpointermove = (e) => {
-    if (!drag) return;
+    if (drag?.id !== e.pointerId) return;
     const dx = e.clientX - drag.x,
       dy = e.clientY - drag.y;
     if (!drag.moved && Math.hypot(dx, dy) < 5) return;
@@ -792,11 +856,12 @@ async function main() {
     drag.moved = true;
     if (drag.swipe) return;
     input();
-    p.yaw = drag.a - dx * 0.0043;
-    p.pitch = clamp(drag.b + dy * 0.0035, -1.12, 1.28);
+    lookAround(p, (e.clientX - drag.lastX) * settings.sensitivity, (e.clientY - drag.lastY) * settings.sensitivity);
+    drag.lastX = e.clientX;
+    drag.lastY = e.clientY;
   };
   canvas.onpointerup = (e) => {
-    if (!drag) return;
+    if (drag?.id !== e.pointerId) return;
     sceneTap = true;
     const d = drag;
     drag = null;
@@ -829,8 +894,11 @@ async function main() {
       else select(id);
     } else if (mode === 'focus') stopFocus();
   };
-  canvas.onlostpointercapture = () => (drag = null);
+  canvas.onpointercancel = canvas.onlostpointercapture = (e) => {
+    if (drag?.id === e.pointerId) drag = null;
+  };
   const stick = $('joystick');
+  let stickId = null;
   function steer(e) {
     const r = stick.getBoundingClientRect(),
       x = (e.clientX - r.left - r.width / 2) / 32,
@@ -840,16 +908,22 @@ async function main() {
     stick.firstChild.style.transform = 'translate(' + joystick[0] * 24 + 'px,' + joystick[1] * 24 + 'px)';
   }
   stick.onpointerdown = (e) => {
+    if (stickId !== null || e.button !== 0) return;
     input();
     stick.setPointerCapture(e.pointerId);
+    stickId = e.pointerId;
     steer(e);
   };
   stick.onpointermove = (e) => {
-    if (stick.hasPointerCapture(e.pointerId)) steer(e);
+    if (e.pointerId === stickId) steer(e);
   };
-  stick.onlostpointercapture = () => {
+  function releaseStick() {
+    stickId = null;
     joystick = [0, 0];
     stick.firstChild.style.transform = '';
+  }
+  stick.onpointerup = stick.onpointercancel = stick.onlostpointercapture = (e) => {
+    if (e.pointerId === stickId) releaseStick();
   };
   addEventListener('keydown', (e) => {
     if (!$('load').hidden) return;
@@ -876,6 +950,10 @@ async function main() {
       return;
     }
     if (mode === 'flight') return;
+    if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') {
+      if (!shiftHeld) setShift(true);
+      return;
+    }
     if (
       [
         'KeyW',
@@ -886,11 +964,10 @@ async function main() {
         'ArrowDown',
         'ArrowRight',
         'ArrowLeft',
-        'ShiftLeft',
-        'ShiftRight',
       ].includes(e.code)
     ) {
       e.preventDefault();
+      if (shiftHeld !== e.shiftKey) setShift(e.shiftKey);
       input();
       held.add(e.code);
     }
@@ -900,6 +977,8 @@ async function main() {
       return;
     }
     if (e.code === 'KeyC') $('character').click();
+    if (e.code === 'KeyB') $('radar').click();
+    if (e.code === 'Slash') { e.preventDefault(); $('quickSearch').click(); }
     if (e.code === 'KeyP') openProjects(active >= 0 ? active : focus);
     if (e.code === 'KeyV' && active >= 0) visitSpot(active, lastStop === 'screen' ? 'model' : 'screen');
     if (e.code === 'Digit1') changeHall(1);
@@ -911,10 +990,22 @@ async function main() {
     if (e.code === 'KeyT') tour();
     if (e.code === 'KeyE') openList();
   });
-  addEventListener('keyup', (e) => held.delete(e.code));
-  addEventListener('blur', () => held.clear());
+  addEventListener('keyup', (e) => {
+    held.delete(e.code);
+    if (shiftHeld && !e.shiftKey) setShift(false);
+  });
+  function clearInput() {
+    held.clear();
+    setShift(false);
+    releaseStick();
+    drag = null;
+  }
+  addEventListener('blur', clearInput);
   document.addEventListener('visibilitychange', () => {
+    prev = null;
+    budget.reset();
     if (document.hidden) {
+      clearInput();
       $('kioskVideo').pause();
       $('filmVideo').pause();
     }
@@ -923,10 +1014,12 @@ async function main() {
 
   function move(dt) {
     if (mode === 'flight') {
+      if (flightTime < 3.35 && flightTime + dt >= 3.35) fx('MisoTrill', 0.23);
       flightTime += dt;
       const shot = flight(flightTime / 6);
       camera.position.set(...shot.eye);
       camera.lookAt(...shot.look);
+      landCamera(camera, flightTime / 6, character !== 'solo');
       if (flightTime >= 6) land();
       return;
     }
@@ -964,37 +1057,18 @@ async function main() {
       p.yaw += (key('ArrowRight') - key('ArrowLeft')) * dt * 1.44;
       const right = key('KeyD') - key('KeyA') + joystick[0],
         forward = key('KeyW') + key('ArrowUp') - key('KeyS') - key('ArrowDown') - joystick[1];
-      const ds =
-        ((character !== 'solo'
-          ? key('ShiftLeft') || key('ShiftRight')
-            ? 2.44
-            : 1.88
-          : boothAt(p, 0.6) >= 0
-            ? 2.3
-            : key('ShiftLeft') || key('ShiftRight')
-              ? 7.8
-              : 4.45) *
-          dt) /
-        Math.max(1, Math.hypot(right, forward));
-      const dx = (Math.sin(p.yaw) * forward + Math.cos(p.yaw) * right) * ds,
-        dz = (-Math.cos(p.yaw) * forward + Math.sin(p.yaw) * right) * ds;
-      const slices = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.2));
-      for (let j = 0; j < slices; j++) {
-        if (canEnter(p.x + dx / slices, p.z)) p.x += dx / slices;
-        if (canEnter(p.x, p.z + dz / slices)) p.z += dz / slices;
-      }
+      const speed = walkSpeed(character === 'solo', boothAt(p, 0.6) >= 0, fast());
+      walkStep(p, right, forward, speed * dt, walkable);
       const walked = Math.hypot(p.x - oldX, p.z - oldZ);
       step += walked;
-      if (step > 1.95) {
-        step = 0;
-        fx(clock % 1 < 0.5 ? 'FootstepImpact' : 'FootstepImpact2', 0.18);
-      }
       const bob = walked > 0 ? 0.019 * Math.sin((step * 4 * Math.PI) / 1.95) : 0;
       p.y = lerp(p.y, 1.68 + ground(p) + bob, 1 - Math.exp(-dt * 12));
     }
-    for (const gate of [12, -72, -156])
-      if (Math.abs(oldZ - gate) >= 4.9 && Math.abs(p.z - gate) < 4.9 && Math.abs(p.x) < 5)
-        fx('GlassSlideOpen', 0.45);
+    if (guide >= 0) step += Math.hypot(p.x - oldX, p.z - oldZ);
+    if (step >= 0.975) {
+      step %= 0.975;
+      audio.step();
+    }
     camera.position.set(p.x, p.y, p.z);
     camera.rotation.set(p.pitch, -p.yaw, 0, 'YXZ');
   }
@@ -1017,12 +1091,9 @@ async function main() {
   arrows.frustumCulled = false;
   scene.add(arrows);
   const matrix = new T.Matrix4();
-  function guideView() {
-    miso.root.visible = leading && mode === 'walk';
+  function guideView(dt) {
     arrows.count = 0;
-    let direction = p.yaw,
-      leadX = p.x + 2.2 * Math.sin(p.yaw) + 0.94 * Math.cos(p.yaw),
-      leadZ = p.z - 2.2 * Math.cos(p.yaw) + 0.94 * Math.sin(p.yaw);
+    let ahead;
     if (guide >= 0) {
       let at = p,
         dist = (clock * 1.35) % 1.74,
@@ -1037,10 +1108,8 @@ async function main() {
         }
         const yaw = Math.atan2(dx, -dz);
         if (lead >= 0) {
-          direction = yaw;
           const t = Math.min(1, lead / len);
-          leadX = lerp(at.x, q.x, t);
-          leadZ = lerp(at.z, q.z, t);
+          ahead = { x: lerp(at.x, q.x, t), z: lerp(at.z, q.z, t) };
           lead -= len;
         }
         while (dist < len && arrows.count < 50) {
@@ -1054,38 +1123,46 @@ async function main() {
       }
       arrows.instanceMatrix.needsUpdate = true;
     }
-    if (miso.root.visible) {
-      miso.root.position.set(
-        leadX,
-        ground({ x: leadX, z: leadZ }) + 1.43 + 0.08 * Math.sin(clock * 2.4),
-        leadZ,
-      );
-      miso.root.rotation.y = -direction + 0.23 * Math.sin(clock * 1.6);
-      miso.root.scale.setScalar(0.87);
-      miso.update(clock);
+    // Miso welcomes visitors at the gate, then accompanies them when requested.
+    const welcome = mode === 'flight' && flightTime > 3.35;
+    let slot, scale = 0.87;
+    if (!watching && (welcome || (leading && mode === 'walk'))) {
+      if (ahead && Math.hypot(ahead.x - p.x, ahead.z - p.z) > 1.85) slot = ahead;
+      else {
+        const side = companionSlot(welcome ? gate : p, camera.aspect);
+        if (side.reach >= 0.45) slot = side;
+        scale *= side.reach;
+      }
+      if (welcome) scale *= clamp((5.95 - flightTime) / 0.58, 0, 1);
     }
+    miso.update(dt, clock, slot, camera.position, welcome, scale);
+    balloon.update(dt, leading && !welcome && mode === 'walk' && !watching);
   }
   const radar = $('map').getContext('2d');
+  const misoPortrait = $('miso').querySelector('i');
+  let lastLabel, lastSprite = -1, nextMap = 0;
   function drawMap() {
-    drawPlan(radar, p, route, guide);
+    if (mode === 'walk' && !watching) drawPlan(radar, p, route, guide, tr);
     const h = p.z < -72 ? 2 : 1;
-    $('where').textContent =
+    const label =
       p.z > 12
         ? tr('Gate 1', 'البوابة ١')
         : p.z < -156
           ? tr('Terrace', 'الشرفة')
           : tr('Hall ', 'القاعة ') + h;
-    for (const [id, n] of [
-      ['one', 1],
-      ['two', 2],
-    ]) {
-      $(id).setAttribute('aria-pressed', String(h === n && p.z <= 12 && p.z >= -156));
+    if (label !== lastLabel) {
+      lastLabel = label;
+      $('where').textContent = label;
+      $('one').setAttribute('aria-pressed', String(h === 1 && p.z <= 12));
+      $('two').setAttribute('aria-pressed', String(h === 2 && p.z >= -156));
     }
-    $('miso').querySelector('i').style.backgroundPosition =
-      (Math.floor(clock * 12) % 6) * 20 + '% ' + (Math.floor(clock * 2) % 6) * 20 + '%';
+    const sprite = Math.floor(clock * 12) % 36;
+    if (sprite !== lastSprite && !leading && mode === 'walk') {
+      lastSprite = sprite;
+      misoPortrait.style.backgroundPosition = (sprite % 6) * 20 + '% ' + Math.floor(sprite / 6) * 20 + '%';
+    }
   }
   refresh();
-  let watching = false;
   // The kiosk close-up is a camera override. Player position, heading and
   // zoom are held until the film is closed or walking resumes.
   function kioskCamera() {
@@ -1099,26 +1176,50 @@ async function main() {
       }
       return false;
     }
-    watching = true;
-    sync('watching', true);
-    const eye = kiosk.front(kiosk.kioskFront + 2.48, kiosk.kioskSide);
-    const point = kiosk.front(kiosk.kioskFront + 0.109, kiosk.kioskSide);
-    camera.position.set(eye.x, kiosk.deckY + 1.98, eye.z);
-    camera.lookAt(point.x, kiosk.deckY + 1.64, point.z);
-    const span = Math.max(2.21, 1.88 / camera.aspect);
-    camera.zoom = 1;
-    camera.fov = (2 * Math.atan(span / 3.15) * 180) / Math.PI;
-    camera.updateProjectionMatrix();
+    if (!watching || watchedSite !== kiosk || watchWidth !== innerWidth || watchHeight !== innerHeight) {
+      watching = true;
+      watchedSite = kiosk;
+      watchWidth = innerWidth;
+      watchHeight = innerHeight;
+      sync('watching', true);
+      const placement = frameKiosk(camera, kiosk, innerHeight);
+      const style = $('videoProjects').style;
+      style.left = placement.left + '%';
+      style.top = placement.top + '%';
+      style.width = placement.width + '%';
+    }
     return true;
   }
+  // Track physical entries separately from UI refreshes and film close-ups.
+  let lastHall = 0, lastCompany = -1;
+  function arrivalSound() {
+    if (firstSelection || mode === 'flight') {
+      lastHall = 0;
+      lastCompany = -1;
+      return;
+    }
+    const hallNo = p.z > 12 || p.z < -156 ? 0 : p.z < -72 ? 2 : 1;
+    if (hallNo !== lastHall) audio.setHall(hallNo);
+    const company = boothAt(p);
+    if (company >= 0 && company !== lastCompany && !sites[company].empty) audio.company(sites[company]);
+    else if (hallNo && hallNo !== lastHall) audio.hall(hallNo);
+    lastHall = hallNo;
+    lastCompany = company;
+  }
+  const doorSound = (open) => fx(open ? 'GlassSlideOpen' : 'GlassSlideClose', 0.45);
   function frame(now) {
-    const dt = clamp((now - prev) * 0.001, 0, 0.25);
-    prev = now;
     if (
       !document.hidden &&
       !document.querySelector('dialog[open]') &&
       !$('player').classList.contains('large')
     ) {
+      const elapsed = prev == null ? 0 : (now - prev) * 0.001;
+      prev = now;
+      const dt = clamp(elapsed, 0, 0.1);
+      if (pendingResize) {
+        pendingResize = false;
+        size();
+      } else if (budget.sample(elapsed)) resolution();
       clock += dt;
       if (!kioskCamera()) move(dt);
       followBody(
@@ -1133,17 +1234,19 @@ async function main() {
           !(lastStop === 'screen' && desiredZoom !== 1),
       );
       updateDetails?.(dt, camera);
-      if (clock > speechAt) $('guide').textContent = '';
-      if (clock > 10 && !mutedTip) quiet();
-      outside(clock);
-      hall.animate(dt, camera.position);
-      animateGuests(dt, clock, mode === 'walk' && !watching ? p : camera.position, camera);
-      for (const guest of attendees) {
-        if ((mode === 'focus' || watching) && guest.position.distanceToSquared(camera.position) < 64)
-          guest.visible = false;
+      if (speechAt && clock > speechAt) {
+        speechAt = 0;
+        $('guide').textContent = '';
       }
+      if (clock > 10 && !mutedTip) quiet();
+      camera.updateMatrixWorld();
+      outside(clock, camera);
+      const visitor = mode === 'walk' && !watching ? p : camera.position;
+      animateGuests(dt, clock, visitor, camera);
+      hall.animate(dt, camera.position, visitor, mode === 'walk' && !watching ? doorSound : null);
       roomUI();
-      guideView();
+      arrivalSound();
+      guideView(dt);
       displays.update(dt, camera, landing?.kind === 'screen' ? landing.i : (drag?.wall ?? -1));
       hotspots.update(
         camera,
@@ -1152,9 +1255,12 @@ async function main() {
         arabic,
         watching || body.classList.contains('clean'),
       );
-      if (frameNo++ % 2 === 0 || mode === 'focus') drawMap();
-      renderView();
-      if (frameNo === 1) {
+      if (clock >= nextMap && mode !== 'flight' && !watching && !body.classList.contains('clean')) {
+        nextMap = clock + 1 / 30 - 0.001;
+        drawMap();
+      }
+      renderView(settings.economy ? 3 : budget.level);
+      if (++frameNo === 1) {
         loading.report(100, tr('Ready to explore', 'المعرض جاهز'));
         setTimeout(() => {
           $('load').hidden = true;
@@ -1163,6 +1269,9 @@ async function main() {
         }, 300);
         return;
       }
+    } else if (prev != null) {
+      prev = null;
+      budget.reset();
     }
     if (!document.hidden) story.render();
     requestAnimationFrame(frame);

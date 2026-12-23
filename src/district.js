@@ -3,6 +3,7 @@ import * as T from '../vendor/three.module.js';
 import { createLandmarks } from './district/landmarks.js';
 import { createFountain } from './district/fountain.js';
 import { createPalms } from './district/palms.js';
+import { asset } from './asset.js';
 import raw from './district/city.json' with { type: 'json' };
 
 // Local exhibition coordinates are metres east and south of the exhibition.
@@ -29,9 +30,14 @@ const noise = `
  float rand2(vec2 p){vec3 v=fract(vec3(p.xyx)*.1031);v+=dot(v,v.yzx+33.33);return fract((v.x+v.y)*v.z);}
  float noise(vec2 p){vec2 f=fract(p);f=f*f*(3.-2.*f);vec2 a=floor(p);
  return mix(mix(rand2(a),rand2(a+vec2(1,0)),f.x),mix(rand2(a+vec2(0,1)),rand2(a+1.),f.x),f.y);}`;
-// A procedural blue hour sky, with a band of high cirrus catching the last light.
-function sky(district) {
+// Load before the one-time lake capture so the reflected skyline and sky agree.
+// One linear texture read replaces marching through cloud volumes every frame.
+export async function sky(district, loader = new T.TextureLoader()) {
+  const banks = await loader.loadAsync(asset('clouds.png'));
+  banks.wrapS = T.RepeatWrapping;
+  banks.colorSpace = T.NoColorSpace;
   const mat = new T.ShaderMaterial({
+    uniforms: { banks: { value: banks }, clock: { value: 0 } },
     side: T.BackSide,
     depthWrite: false,
     fog: false,
@@ -39,6 +45,8 @@ function sky(district) {
  gl_Position=projectionMatrix*viewMatrix*vec4(cameraPosition+position,1.);
  gl_Position.z=gl_Position.w;}`,
     fragmentShader: `varying vec3 d;
+ uniform sampler2D banks;
+ uniform float clock;
  ${noise}
  void main(){
  vec3 v=normalize(d);
@@ -46,34 +54,48 @@ function sky(district) {
  vec3 c=mix(vec3(1.,.708,.466),vec3(.728,.609,.644),smoothstep(.0,.21,h));
  c=mix(c,vec3(.212,.36,.588),smoothstep(.12,.52,h));
  c=mix(c,vec3(.045,.102,.256),smoothstep(.36,.95,h));
- // Fold six octaves of wind-sheared cloud cover into two high-altitude layers.
+ // Thin, wind-sheared cirrus above the denser three-dimensional cloud banks.
  vec2 uv=v.xz/(.038+max(h,.028))*vec2(1.91,4.8)+vec2(21.8,12.67);
+ uv.x-=clock*.002;
  uv.y+=1.6*noise(uv*.23+vec2(7.73,.28));
  vec2 w=uv*vec2(.65,1.62);
  mat2 m=mat2(.9397,-.342,.342,.9397);
  float broad=noise(w*.4);
  vec2 q=w*.83;
- float fine=.48*noise(q);
- q=m*q*2.23;fine+=.25*noise(q);q=m*q*2.52;fine+=.14*noise(q);
- q=m*q*2.21;fine+=.08*noise(q);q=m*q*2.29;fine+=.05*noise(q);
+ float fine=.54*noise(q);
+ q=m*q*2.23;fine+=.29*noise(q);q=m*q*2.52;fine+=.17*noise(q);
  float amt=.36*broad+.64*fine;
  float cloud=smoothstep(.47,.735,amt)*smoothstep(.07,.27,h);
  float peach=smoothstep(.54,.92,sun);
  vec3 low=mix(vec3(.77,.616,.61),vec3(1.,.768,.573),peach);
  vec3 high=mix(vec3(.44,.5,.67),vec3(.91,.812,.8),fine);
  vec3 edge=mix(low,high,smoothstep(.23,.73,h));
- c=mix(c,edge,.76*cloud);
- c+=vec3(.92,.43,.18)*(.14*pow(max(0.,sun),16.)+.41*pow(max(0.,sun),132.));
- c+=vec3(1.,.824,.419)*(.33*pow(max(0.,sun),577.)+1.48*smoothstep(.999911,.999945,sun));
+ c=mix(c,edge,.48*cloud);
+ // Equirectangular field. Wrap the gradients as well as longitude at the
+ // rear seam to avoid a dark mip line when looking away from the tower.
+ float bearing=h>.9999?0.:atan(v.x,-v.z);
+ vec2 st=vec2(.5+(bearing-clock*.00063)/6.2831853,asin(min(h,1.))/1.37444679);
+ vec2 dx=dFdx(st),dy=dFdy(st);
+ dx.x-=floor(dx.x+.5);
+ dy.x-=floor(dy.x+.5);
+ vec3 bank=textureGrad(banks,st,dx,dy).rgb*smoothstep(.012,.17,h);
+ float warm=smoothstep(.15,.94,sun);
+ vec3 lit=mix(vec3(.62,.55,.47),vec3(.925,.64,.367),warm);
+ vec3 light=bank.r*vec3(.315,.352,.49)+bank.b*vec3(.19,.157,.126)+bank.g*lit;
+ c=c*(1.-bank.r)+light;
+ c+=vec3(.92,.43,.18)*(.14*pow(max(0.,sun),16.)+.41*pow(max(0.,sun),132.))*(1.-.64*bank.r);
+ c+=vec3(1.,.824,.419)*(.33*pow(max(0.,sun),577.)+1.48*smoothstep(.999911,.999945,sun))*(1.-bank.r);
  c+=vec3((rand2(gl_FragCoord.xy)-.5)/255.);
  gl_FragColor=vec4(c,1.);
  }`,
   });
   const m = new T.Mesh(new T.SphereGeometry(100, 24, 16), mat);
   m.frustumCulled = false;
-  m.renderOrder = -100;
-  m.name = 'Gulf horizon';
+  // Opaque roofs and towers can reject sky fragments before shading.
+  m.renderOrder = 100;
+  m.name = 'Dubai evening sky';
   district.add(m);
+  return (t) => (mat.uniforms.clock.value = t);
 }
 
 function trace(ctx, p) {
@@ -124,6 +146,7 @@ function ground(cityGroup) {
   const tex = new T.CanvasTexture(canvas);
   tex.colorSpace = T.SRGBColorSpace;
   const m = new T.Mesh(new T.PlaneGeometry(3000, 3000), new T.MeshBasicMaterial({ map: tex }));
+  m.renderOrder = 15;
   m.rotation.x = -Math.PI / 2;
   m.position.y = -0.38;
   cityGroup.add(m);
@@ -247,6 +270,7 @@ function lake(group, probe) {
  }`,
   });
   const m = new T.Mesh(g, water);
+  m.renderOrder = 14;
   m.name = 'Burj Lake';
   group.add(m);
   return (t) => (water.uniforms.clock.value = t);
@@ -257,8 +281,11 @@ function buildings(scene) {
     uv = [],
     paint = [],
     norm = [],
-    idx = [],
     rng = random();
+  // Group whole buildings by bearing from the halls. World bounds include every
+  // corner, even where a footprint spans multiple sectors or crosses the seam.
+  const sectors = Array.from({ length: 32 }, () => ({ indices: [], box: new T.Box3() }));
+  const point = new T.Vector3();
   function vertex(x, y, z, u, v, nx, ny, nz, t, k) {
     pos.push(x, y, z);
     uv.push(u, v);
@@ -266,11 +293,18 @@ function buildings(scene) {
     paint.push(t, k);
   }
   for (const b of city.buildings) {
-    const { p, n } = b;
+    const { p } = b;
     if (p.length < 3) continue;
     const base = b.y || -0.12,
       h = b.h || 6 + Math.floor(rng() * 5) * 3.6;
     if (h <= base) continue;
+    const angle = Math.atan2(p[0][1] - Z + 72, p[0][0] - X);
+    const sector = sectors[Math.floor((angle / (2 * Math.PI) + 1) * sectors.length) % sectors.length];
+    const idx = sector.indices;
+    for (const [x, z] of p) {
+      sector.box.expandByPoint(point.set(x - X, Math.min(base, base * 0.86), z - Z));
+      sector.box.expandByPoint(point.set(x - X, h * 0.86, z - Z));
+    }
     const tint = rng(),
       kind = h > 60 ? 1 + Math.floor(rng() * 3) : 0;
     let perimeter = 0;
@@ -308,7 +342,22 @@ function buildings(scene) {
     ['paint', paint, 2],
   ])
     geom.setAttribute(name, new T.Float32BufferAttribute(values, size));
-  geom.setIndex(idx);
+  // Repeat the index ring once so even a view crossing the seam uses one
+  // draw. Vertex attributes stay shared and stationary on the GPU.
+  const total = sectors.reduce((n, s) => n + s.indices.length, 0);
+  const index = pos.length / 3 >= 65535 ? new Uint32Array(2 * total) : new Uint16Array(2 * total);
+  let offset = 0;
+  for (const s of sectors) {
+    index.set(s.indices, offset);
+    s.count = s.indices.length;
+    offset += s.count;
+    s.end = offset;
+    s.indices = null;
+    s.box.expandByScalar(0.01);
+  }
+  index.copyWithin(total, 0, total);
+  geom.setIndex(new T.BufferAttribute(index, 1));
+  geom.setDrawRange(0, total);
   const facades = new T.ShaderMaterial({
     side: T.DoubleSide,
     vertexShader: `attribute vec2 paint;varying vec2 tint,grid;varying vec3 p,n;
@@ -382,7 +431,25 @@ function buildings(scene) {
   });
   const mesh = new T.Mesh(geom, facades);
   mesh.name = 'Downtown • map geometry';
+  mesh.renderOrder = 13;
   scene.add(mesh);
+  return (frustum) => {
+    // Skip the largest consecutive arc wholly outside the camera. Keep all
+    // other sectors, including any occluded gaps between visible regions.
+    let gap = 0, longest = 0, start = 0;
+    if (frustum) {
+      for (const sector of sectors) sector.visible = sector.count && frustum.intersectsBox(sector.box);
+      for (let i = 0; i < sectors.length * 2 && longest < total; i++) {
+        const s = sectors[i % sectors.length];
+        gap = s.visible ? 0 : gap + s.count;
+        if (gap > longest) {
+          longest = gap;
+          start = s.end;
+        }
+      }
+    }
+    geom.setDrawRange(start, total - longest);
+  };
 }
 
 // A canopy is four crossed, alpha-cut sprays of individual leaves. The light
@@ -637,16 +704,16 @@ function capture(scene, renderer) {
   renderer.shadowMap.needsUpdate = shadows;
   return target;
 }
-export function createDistrict(scene, renderer) {
+export async function createDistrict(scene, renderer) {
   const g = new T.Group();
   g.name = 'Dubai • blue hour';
   scene.add(g);
   const mapGroup = new T.Group();
   mapGroup.position.set(-X, 0, -Z);
   g.add(mapGroup);
-  sky(g);
+  const drift = await sky(g);
   ground(mapGroup);
-  buildings(mapGroup);
+  const skyline = buildings(mapGroup);
   grounds(g);
   const landmarks = new T.Group();
   createLandmarks(landmarks);
@@ -657,10 +724,25 @@ export function createDistrict(scene, renderer) {
   const drive = createTraffic(g, random);
   const water = lake(mapGroup, reflectionView),
     show = createFountain(mapGroup);
-  return (t) => {
+  // Draw expensive distant shaders only after opaque booth and roof surfaces.
+  // Transparent windows and the fountain remain in Three's transparent pass.
+  g.traverse((o) => {
+    if (o.isMesh && !o.material.transparent && !o.renderOrder) o.renderOrder = 10;
+  });
+  const frustum = new T.Frustum(), projection = new T.Matrix4();
+  let firstFrame = true;
+  return (t, camera) => {
+    const view = camera && !firstFrame ? frustum : null;
+    firstFrame = false;
+    if (view) {
+      projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+      frustum.setFromProjectionMatrix(projection);
+    }
+    skyline(view);
+    drift(t);
     water(t);
     show(t);
-    drive(t);
+    drive(t, view);
   };
 }
 const path = new T.CatmullRomCurve3(

@@ -21,18 +21,39 @@
   display: none;
 }
 #videoProjects {
-  color: var(--ink);
-  background: var(--gold);
-  font-size: 14px;
-  border-radius: 30px;
-  padding: 11px 21px;
-  margin: 10px auto 0;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  min-height: 44px;
+  min-width: min(154px, 70vw);
+  border-radius: 99px;
+}
+#videoProjects canvas {
+  display: block;
+  pointer-events: none;
+  width: 100%;
+  height: auto;
+  border-radius: 99px;
+}
+#videoProjects:hover {
+  filter: brightness(1.12);
 }
 #player.large #videoProjects {
   display: none;
 }
 #player:not(.large) {
-  bottom: calc(5.7% + env(safe-area-inset-bottom));
+  inset: 0;
+  width: 100%;
+  transform: none;
+  pointer-events: none;
+}
+#player:not(.large) .playerBar {
+  position: absolute;
+  width: min(536px, 96vw);
+  bottom: calc(clamp(8px, 3vh, 32px) + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: auto;
 }
 @media (max-width: 1080px) {
   #insideBrowse span {
@@ -40,9 +61,12 @@
   }
 }
 @media (max-height: 520px) {
-  #videoProjects {
+  .watching #halls {
     display: none;
   }
+}
+@media (max-height: 380px) {
+  .watching header { display: none; }
 }
 #controls #enter,
 #insideProjects,
@@ -173,10 +197,6 @@
 }
 #player {
   position: fixed;
-  bottom: calc(138px + env(safe-area-inset-bottom));
-  width: min(536px, 93vw);
-  left: 50%;
-  transform: translateX(-50%);
   z-index: 4;
 }
 #player.large {
@@ -465,9 +485,6 @@
     padding: 10px 14px;
     gap: 7px;
   }
-  #player {
-    bottom: 173px;
-  }
   .indoors #joystick {
     bottom: 110px;
   }
@@ -636,9 +653,6 @@
   }
   #insideActions svg {
     display: none;
-  }
-  #player {
-    bottom: 93px;
   }
   .indoors #joystick {
     bottom: 18px;

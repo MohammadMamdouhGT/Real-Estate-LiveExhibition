@@ -18,6 +18,7 @@ const mime = {
   glb: 'model/gltf-binary',
   mp4: 'video/mp4',
   wav: 'audio/wav',
+  mp3: 'audio/mpeg',
 };
 const cookieName = 'live_real_estate_exhibition';
 const cookie = (value) =>

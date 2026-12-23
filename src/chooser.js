@@ -23,7 +23,7 @@ export function chooser({ player, tr, setArabic, onSelect }) {
   dialog.setAttribute('aria-labelledby', 'visitTitle');
   dialog.setAttribute('aria-describedby', 'visitDescription');
   dialog.innerHTML =
-    '<div class="visitHead"><i class="exhibitionLogo" aria-hidden="true"></i><strong id="visitBrand"></strong><button id="visitLanguage">' +
+    '<div class="visitHead"><i class="exhibitionLogo" aria-hidden="true"></i><strong id="visitBrand"></strong><button id="visitSound"><svg><use href="#muted"/></svg></button><button id="visitLanguage">' +
     globe +
     '<span></span></button><button id="visitClose" hidden>×</button></div>' +
     '<h2 id="visitTitle"></h2><p id="visitDescription"></p>' +
@@ -141,6 +141,7 @@ export function chooser({ player, tr, setArabic, onSelect }) {
     localize();
   };
   get('Solo').onclick = () => choose('solo');
+  get('Sound').onclick = () => document.getElementById('sound').click();
   get('Close').onclick = () => {
     if (selected && !busy) dialog.close();
   };

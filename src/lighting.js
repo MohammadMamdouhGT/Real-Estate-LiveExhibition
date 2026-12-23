@@ -29,6 +29,7 @@ export function lighting(renderer, scene, camera) {
   const geo = new T.PlaneGeometry(2, 2),
     uvStep = new T.Vector2(),
     bufferSize = new T.Vector2();
+  const taps = { value: 12 };
   const vertexShader = 'varying vec2 st;void main(){st=uv;gl_Position=vec4(position.xy,0.,1.);}';
   function pass(fragmentShader) {
     const uniforms = {
@@ -37,6 +38,7 @@ export function lighting(renderer, scene, camera) {
       glow: { value: blur.texture },
       stepUV: { value: uvStep },
       invProj: { value: camera.projectionMatrixInverse },
+      taps,
     };
     const m = new T.ShaderMaterial({
       uniforms,
@@ -50,18 +52,20 @@ export function lighting(renderer, scene, camera) {
     return quad;
   }
   const highlights = pass(`
- varying vec2 st;uniform vec2 stepUV;uniform sampler2D image;
+ varying vec2 st;uniform vec2 stepUV;uniform sampler2D image;uniform int taps;
  void main(){
    vec3 sum=vec3(0.);
-   for(int i=0;i<4;i++)for(int j=0;j<4;j++){
-     vec3 v=textureLod(image,st+(vec2(i,j)-1.5)*stepUV,0.).rgb;
+   int side=taps>=10?4:2;
+   for(int i=0;i<side;i++)for(int j=0;j<side;j++){
+     vec2 offset=(vec2(i,j)+.5)*(4./float(side))-2.;
+     vec3 v=textureLod(image,st+offset*stepUV,0.).rgb;
      float peak=max(v.r,max(v.g,v.b));
      sum+=min(v,vec3(4.))*smoothstep(.77,1.7,peak);
    }
-   gl_FragColor=vec4(sum*.0625,1.);
+   gl_FragColor=vec4(sum/float(side*side),1.);
  }`);
   const output = pass(`
- varying vec2 st; uniform sampler2D image,depth,glow;uniform vec2 stepUV;uniform mat4 invProj;
+ varying vec2 st; uniform sampler2D image,depth,glow;uniform vec2 stepUV;uniform mat4 invProj;uniform int taps;
  vec3 point(vec2 p){
    float d=textureLod(depth,p,0.).x;
    vec4 q=invProj*vec4(p*2.-1.,d*2.-1.,1.);
@@ -75,14 +79,14 @@ export function lighting(renderer, scene, camera) {
    vec2 dir=vec2(cos(angle),sin(angle));
    float ao=0.;
    float scale=min(48.,.31/(-p.z*invProj[1][1]*stepUV.y));
-   for(int i=0;i<12;i++){
-     float t=(float(i)+.5)/12.;
+   for(int i=0;i<taps;i++){
+     float t=(float(i)+.5)/float(taps);
      vec3 v=point(st+stepUV*dir*(1.6+t*t*scale))-p;
      float l=length(v);
      ao+=max(dot(n,v)/max(.001,l)-.095,0.)*(1.-smoothstep(.07,.78,l));
      dir=mat2(-.7374,.6755,-.6755,-.7374)*dir;
    }
-   return 1.-min(.53,ao*.152)*(1.-smoothstep(25.,46.,-p.z));
+   return 1.-min(.53,ao*1.824/float(taps))*(1.-smoothstep(25.,46.,-p.z));
  }
  void main(){
   vec3 c=texture2D(image,st).rgb;
@@ -115,7 +119,11 @@ export function lighting(renderer, scene, camera) {
     }`;
     m.needsUpdate = true;
   });
-  return () => {
+  // Changing a uniform keeps the grading consistent and avoids a shader
+  // compilation stall if the GPU gets busy during the tour.
+  const sampleCounts = [12, 9, 7, 5];
+  return (level = 0) => {
+    taps.value = sampleCounts[level];
     const { x: w, y: h } = renderer.getDrawingBufferSize(bufferSize);
     if (hdr.width !== w || hdr.height !== h) {
       hdr.setSize(w, h);

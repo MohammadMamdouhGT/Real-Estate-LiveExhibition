@@ -1,6 +1,7 @@
 import * as T from '../vendor/three.module.js';
 import { asset } from './asset.js';
 import { ensurePhotos, projectsFor } from './projects.js';
+import { isCompact } from './quality.js';
 
 const $ = (id) => document.getElementById(id);
 const wrap = (i, n) => (n ? ((i % n) + n) % n : 0);
@@ -27,6 +28,12 @@ function texture(w, h, paint) {
   map.anisotropy = 4;
   return map;
 }
+function screenTexture(w, h, small) {
+  if (!small) return texture(w, h);
+  const map = texture(w / 2, Math.round(h / 2));
+  map.image.getContext('2d').scale(map.image.width / w, map.image.height / h);
+  return map;
+}
 function cover(g, pic, w, h) {
   const k = Math.max(w / pic.naturalWidth, h / pic.naturalHeight);
   const u = pic.naturalWidth * k,
@@ -35,6 +42,7 @@ function cover(g, pic, w, h) {
 }
 
 export async function createDisplays(scene, sites, targets, tr, syncAudio) {
+  const compact = isCompact();
   const screens = [];
   const slides = sites.map(() => ({ anchor: 0, walls: [] }));
   const v = $('kioskVideo');
@@ -44,10 +52,9 @@ export async function createDisplays(scene, sites, targets, tr, syncAudio) {
     videoTexture = null,
     language = tr('en', 'ar');
 
-  // Each physical screen owns one reusable canvas, regardless of catalogue size.
+  // Keep text, arrows and play symbols in the same coordinates at both resolutions.
   function paint(d, pic = null) {
-    const { site, target, map, page } = d;
-    const { width: w, height: h } = map.image;
+    const { site, target, map, page, w, h } = d;
     const g = map.image.getContext('2d');
     const rtl = tr(false, true);
     const company = tr(site.name, site.ar || site.name);
@@ -174,6 +181,17 @@ export async function createDisplays(scene, sites, targets, tr, syncAudio) {
     queue.set(d, d.revision);
     pump();
   }
+  // Keep a single poster per screen. Preserve the current frame while the
+  // close-up artwork decodes and leave an active video texture untouched.
+  function resizePoster(d, small) {
+    const old = d.map;
+    d.map = screenTexture(d.w, d.h, small);
+    d.map.image.getContext('2d').drawImage(old.image, 0, 0, d.w, d.h);
+    if (d.mesh.material.map === old) d.mesh.material.map = d.map;
+    old.dispose();
+    old.image.width = old.image.height = 0;
+    if (!small && d.ready) d.requested = d.ready = false;
+  }
   function select(d, page, photo = 0, fetchNow = true) {
     d.seconds = 0;
     const index = wrap(page, projectsFor(d.site).length);
@@ -226,20 +244,48 @@ export async function createDisplays(scene, sites, targets, tr, syncAudio) {
   );
   symbol.visible = false;
   scene.add(symbol);
+  const englishButton = await image('start-exploring.png');
   const buttons = new Map();
   function actionTexture() {
-    const title = tr('START EXPLORING  →', '←  ابدأ الاستكشاف');
+    const title = tr('START EXPLORING', 'ابدأ الاستكشاف');
     if (buttons.has(title)) return buttons.get(title);
     buttons.set(
       title,
-      texture(640, 142, (g) => {
-        g.fillStyle = '#c02c3b';
-        g.fillRect(0, 0, 640, 142);
-        g.fillStyle = 'white';
-        g.font = '800 48px Manrope,Tahoma';
+      texture(1006, 178, (g) => {
+        const rtl = tr(false, true);
+        g.beginPath();
+        g.roundRect(0, 0, 1006, 178, 89);
+        g.clip();
+        if (englishButton && !rtl) {
+          g.drawImage(englishButton, -9, -9);
+          return;
+        }
+        const red = g.createLinearGradient(0, 0, 0, 178);
+        red.addColorStop(0, '#ff7266');
+        red.addColorStop(0.5, '#f00');
+        red.addColorStop(1, '#c00000');
+        g.fillStyle = red;
+        g.fillRect(0, 0, 1006, 178);
+        g.fillStyle = '#fff';
+        g.direction = rtl ? 'rtl' : 'ltr';
+        g.font = '800 64px Manrope,Tahoma';
         g.textAlign = 'center';
         g.textBaseline = 'middle';
-        g.fillText(title, 320, 72, 598);
+        g.fillText(title, rtl ? 567 : 439, 90, 610);
+        g.translate(rtl ? 184 : 822, 89);
+        if (rtl) g.scale(-1, 1);
+        g.beginPath();
+        g.arc(0, 0, 49, 0, Math.PI * 2);
+        g.fill();
+        g.strokeStyle = '#cd0b0b';
+        g.lineWidth = 8;
+        g.beginPath();
+        g.moveTo(-20, 0);
+        g.lineTo(15, 0);
+        g.moveTo(0, -16);
+        g.lineTo(16, 0);
+        g.lineTo(0, 16);
+        g.stroke();
       }),
     );
     return buttons.get(title);
@@ -258,23 +304,24 @@ export async function createDisplays(scene, sites, targets, tr, syncAudio) {
   for (const site of sites) {
     const state = slides[site.i];
     for (const target of targets[site.i]) {
+      if (target.startExploring) {
+        const button = plane(target, actionTexture());
+        button.name = 'Start exploring';
+        button.material.alphaTest = 0.5;
+        button.visible = !site.empty;
+        state.button = button;
+        continue;
+      }
       if (target.kind !== 'screen') continue;
-      const w = target.kioskScreen ? 512 : 768;
-      const map = texture(w, Math.round((w * target.height) / target.width));
-      const d = { site, target, map, mesh: plane(target, map), revision: 0 };
+      const w = target.kioskScreen ? 512 : 768,
+        h = Math.round((w * target.height) / target.width);
+      const map = screenTexture(w, h, compact);
+      const d = { site, target, w, h, map, mesh: plane(target, map), revision: 0 };
       if (target.kioskScreen) state.kiosk = d;
       else state.walls.push(d);
       select(d, target.offset || 0, 0, false);
       screens.push(d);
     }
-    const q = site.front(site.kioskFront + 0.22, site.kioskSide);
-    const button = plane(
-      { ...q, y: site.deckY + 0.68, width: 1.1, height: 0.245, yaw: site.a },
-      actionTexture(),
-    );
-    button.name = 'Start exploring';
-    button.visible = !site.empty;
-    state.button = button;
   }
 
   // Wall clocks run independently so a panel with more photos can finish its
@@ -349,6 +396,7 @@ export async function createDisplays(scene, sites, targets, tr, syncAudio) {
   }
   function stop() {
     if (!current) return;
+    slides[current.site.i].button.visible = !current.site.empty;
     restorePoster();
     current = null;
     v.pause();
@@ -391,6 +439,8 @@ export async function createDisplays(scene, sites, targets, tr, syncAudio) {
     if (current !== next) {
       stop();
       current = next;
+      // The close-up uses one accessible HTML control over this exact spot.
+      slides[current.site.i].button.visible = false;
       current.failed = false;
       request(next);
       v.muted = true;
@@ -433,6 +483,9 @@ export async function createDisplays(scene, sites, targets, tr, syncAudio) {
     v.muted = !v.muted;
     controls();
   };
+  v.addEventListener('volumechange', () => {
+    if (current) controls();
+  });
   $('videoSeek').oninput = () => {
     v.currentTime = Number($('videoSeek').value);
   };
@@ -452,6 +505,9 @@ export async function createDisplays(scene, sites, targets, tr, syncAudio) {
     toggle,
     expand,
     focusWall,
+    get buttonArtwork() {
+      return actionTexture().image;
+    },
     get playing() {
       return current?.site.i ?? -1;
     },
@@ -469,8 +525,11 @@ export async function createDisplays(scene, sites, targets, tr, syncAudio) {
       for (const d of screens) {
         delta.subVectors(d.mesh.position, camera.position);
         const dist = delta.length();
+        // Separate thresholds avoid reallocating on every step at the boundary.
+        if (compact && dist > 12 && d.map.image.width === d.w) resizePoster(d, true);
         if (dist > 28 || forward.dot(delta) < dist * 0.4 || delta.x * d.site.nx + delta.z * d.site.nz > 0)
           continue;
+        if (compact && dist < 8 && d.map.image.width < d.w) resizePoster(d, false);
         request(d);
         if (d.target.kioskScreen || !d.ready || hold === d.site.i || dist > 16) continue;
         if ((d.seconds += dt) >= 8) advance(d);
